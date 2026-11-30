@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineAstra · Portaria IoT</title>
+<style>
+:root{color-scheme:dark;--bg:#101011;--panel:#19191b;--line:#343436;--ink:#eee9dd;--muted:#a6a29a;--red:#df3f3b;--green:#a6cfa1;--radius:12px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e5b66d;outline-offset:3px}button,input,select{border:1px solid var(--line);border-radius:7px}button{padding:12px 17px;background:#242426;color:var(--ink);font-weight:650}button:hover:not(:disabled){border-color:var(--muted)}button.primary{background:var(--red);border-color:var(--red);color:white}input,select{padding:12px;background:#111113;color:var(--ink);width:100%;min-width:0}label{display:grid;gap:7px;font-size:13px;color:var(--muted)}a{color:#ee9f84}h1,h2,p{margin:0}h1{font-family:Georgia,serif;font-size:clamp(36px,5vw,64px);font-weight:400;letter-spacing:-2px}h2{font-size:19px}small{font-size:12px;color:var(--muted)}.wrap{max-width:1320px;margin:auto;padding:0 42px}.top{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:1px solid var(--line);gap:20px}.brand{font-size:24px;font-weight:850;letter-spacing:-1px}.brand b{color:var(--red)}.tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}.status{display:flex;gap:9px;align-items:center;font-size:12px;color:var(--muted)}.dot{height:7px;width:7px;display:inline-block;border-radius:50%;background:#777}.dot.online{background:var(--green)}.hero{display:flex;align-items:flex-end;justify-content:space-between;padding:40px 0 30px;gap:25px}.hero p{margin-top:12px;color:var(--muted);max-width:560px;line-height:1.65}.modes{display:flex;padding:4px;border:1px solid var(--line);border-radius:9px;gap:4px;flex-shrink:0}.modes button{border:0;background:transparent;font-size:13px}.modes button[aria-pressed=true]{background:var(--ink);color:#161616}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px}.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}.panel-head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px}.panel-body{padding:24px}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:9px}.machine{position:relative;display:grid;justify-items:center;padding:32px 22px 26px;background:radial-gradient(ellipse at 50% 40%,#29292b 0,transparent 70%)}.gate{width:min(100%,370px);background:linear-gradient(120deg,#373739,#232326 60%);border:1px solid #555558;border-radius:16px 16px 7px 7px;padding:32px 26px 26px;box-shadow:0 20px 45px #0007}.gate-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px;font-size:10px;letter-spacing:2px}.power{display:flex;align-items:center;gap:6px}.power i{height:5px;width:5px;background:#a6cfa1;box-shadow:0 0 8px #a6cfa1;display:block;border-radius:50%}.lcd{background:#abb499;border:6px solid #171918;border-radius:4px;padding:18px 12px;color:#182519;box-shadow:inset 0 2px 8px #0004;min-height:105px;display:grid;align-content:center;gap:8px;font:19px/1.3 "Courier New",monospace;letter-spacing:.5px}.lcd div{white-space:nowrap}.reader-row{display:flex;align-items:center;justify-content:space-between;margin-top:30px}.reader{display:grid;place-items:center;width:94px;height:91px;border:1px solid #555;border-radius:9px;background:#131315;position:relative}.reader svg{width:48px;height:48px;opacity:.7}.reader:after{content:"";position:absolute;left:10px;right:10px;top:44px;height:1px;background:#d64540;box-shadow:0 0 8px #f44}.lamp-wrap{display:grid;justify-items:center;gap:10px}.lamp{width:32px;height:32px;border-radius:50%;background:#401e1e;border:3px solid #151515;box-shadow:0 0 0 1px #555}.lamp.on{background:#ff5049;box-shadow:0 0 25px #f4474099,0 0 0 1px #555}.lamp.pulse{animation:breathe 2.4s ease-in-out infinite}.lamp.blink{animation:blink .9s steps(1) infinite}.lamp.fast{animation:blink .2s steps(1) infinite}@keyframes breathe{0%,100%{background:#401e1e;box-shadow:none}50%{background:#ff5049;box-shadow:0 0 28px #f44740aa}}@keyframes blink{0%,49%{background:#ff5049;box-shadow:0 0 25px #f4474099}50%,100%{background:#401e1e;box-shadow:none}}.sensor{display:flex;justify-content:center;gap:12px;border-top:1px solid #444;margin-top:28px;padding-top:20px}.sensor i{height:23px;width:23px;background:radial-gradient(circle,#1c1c1e 40%,#656569 44%,#27272a 67%,#929296 70%,#434347 80%);border-radius:50%}.machine-caption{margin-top:24px;text-align:center;font-size:12px;color:var(--muted)}.sensor-controls{padding:20px 24px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px}.sensor-controls button{font-size:12px}.flow{margin:0;padding:18px 24px;display:flex;gap:8px;list-style:none;border-top:1px solid var(--line);justify-content:space-between}.flow li{font-size:10px;color:var(--muted)}.flow li.active{color:#f38475}.form{display:grid;gap:16px}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.note{line-height:1.7;font-size:13px;color:var(--muted)}.notice{padding:12px 14px;border:1px solid #6b5134;border-radius:7px;background:#2a2119;color:#efc192;font-size:12px;line-height:1.6;margin-bottom:20px}.connection{margin-top:20px;padding-top:20px;border-top:1px dashed var(--line)}.connection summary{cursor:pointer;font-size:13px;margin-bottom:15px}.connection form{display:grid;gap:12px}.account{margin:14px 0;font-size:13px;color:var(--green)}.feedback{min-height:23px;line-height:1.6;font-size:13px;margin-top:14px;color:#efb7a1;overflow-wrap:anywhere}.logs{margin:24px 0 34px}.log-list{height:160px;overflow:auto;padding:0 24px;list-style:none;margin:0}.log-list li{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid #303032;font-size:12px;line-height:1.5}.log-list time{color:var(--muted);font-variant-numeric:tabular-nums}.footer{padding:0 0 30px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}[hidden]{display:none!important}.pill{padding:5px 8px;font-size:10px;border:1px solid #4c4339;border-radius:4px;color:#d6ba8e}.hw{line-height:1.7;color:var(--muted);font-size:12px;margin-top:10px}#remaining{font-variant-numeric:tabular-nums;color:#f39d89;font-size:12px;min-height:18px;margin-top:16px}
+@media(max-width:900px){.wrap{padding:0 22px}.grid{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.panel-body{padding:20px}.top{padding:20px 0}.hero{padding-top:28px}.logs{margin-top:20px}}@media(max-width:460px){.top>.tag{display:none}.sensor-controls{padding:15px;gap:8px}.sensor-controls button{padding:11px 8px}.gate{padding:24px 18px}.panel-head{padding:17px}.row{flex-wrap:wrap}.row>*{flex-basis:100%}.footer{gap:15px}.flow{padding:16px}.lcd{font-size:17px}}@media(prefers-reduced-motion:reduce){.lamp.pulse,.lamp.blink,.lamp.fast{animation:none;background:#ff5049}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><div class="brand">CineAstra<b>✦</b></div><span class="tag">Portaria · IoT</span><div class="status"><i class="dot" id="bridge-dot"></i><span id="bridge-status">Prévia local</span></div></header>
+<div class="hero"><div><div class="eyebrow">Controle de entrada</div><h1>Bem-vindo ao cinema</h1><p>Acompanhe o leitor, o display e a passagem. Cada QR Code corresponde a um ingresso.</p></div><div class="modes" aria-label="Modo da prévia"><button id="demo-mode" aria-pressed="true">Demonstração</button><button id="real-mode" aria-pressed="false">Backend real</button></div></div>
+<main class="grid">
+<section class="panel" aria-labelledby="device-title"><div class="panel-head"><h2 id="device-title">Display e sensores</h2><span class="pill" id="state-label">NORMAL</span></div>
+<div class="machine"><div class="gate"><div class="gate-top"><span>CINEASTRA</span><span class="power"><i></i>ON</span></div><div class="lcd" role="status" aria-live="polite"><div id="lcd1">Bem-vindo</div><div id="lcd2">Leia seu QR Code</div></div><div class="reader-row"><div class="reader" aria-label="Leitor QR Code"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 4h14v14H4zM30 4h14v14H30zM4 30h14v14H4zM25 25h8v8h11v11H30v-7h-5zM24 4v9M4 24h14M38 24h6"/></svg></div><div class="lamp-wrap"><div class="lamp" id="lamp" role="img" aria-label="LED vermelho apagado"></div><small>LED vermelho</small></div></div><div class="sensor" aria-hidden="true"><i></i><i></i></div></div><p class="machine-caption" id="machine-caption">Simulação do fluxo no navegador</p></div>
+<div class="sensor-controls"><button id="presence" aria-pressed="false">Sensor 1 · Aproximar pessoa</button><button id="passage" disabled>Sensor 2 · Simular passagem</button></div>
+<ol class="flow"><li data-step="NORMAL" class="active">01 · QR Code</li><li data-step="PROCESSANDO">02 · Processando</li><li data-step="LIBERADO">03 · Liberação</li><li data-step="FECHADO">04 · Passagem</li></ol></section>
+<section class="panel" aria-labelledby="read-title"><div class="panel-head"><h2 id="read-title">Leitura do ingresso</h2><span class="tag" id="mode-label">Demonstração</span></div><div class="panel-body">
+<div class="notice" id="demo-note">Modo demonstrativo. Não consulta nem altera pedidos do backend.</div>
+<div class="notice" id="real-note" hidden>O teste real registra a entrada e utiliza o ingresso no backend. Os sensores desta prévia são simulados; o estado físico do ESP32 aparece abaixo.</div>
+<form id="read-form" class="form"><label>Conteúdo do QR Code<input id="code" autocomplete="off" placeholder="Na demonstração, use qualquer texto" maxlength="2048" required></label>
+<label id="demo-result-label">Resultado da demonstração<select id="demo-result"><option value="approved">Ingresso disponível</option><option value="denied">Ingresso negado</option><option value="offline">Backend sem resposta</option></select></label>
+<button class="primary" id="read-button">Ler QR Code</button></form>
+<div id="remaining" role="status"></div><p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+<p class="note" id="hint">O processamento dura ao menos 5 segundos. Após liberar, simule a passagem pelo sensor 2.</p>
+<div class="connection" id="real-tools" hidden><p class="account" id="account">Entre com uma conta da equipe.</p><details id="login-details" open><summary>Conectar funcionário</summary><form id="login-form"><label>E-mail<input type="email" id="email" autocomplete="username" required></label><label>Senha<input type="password" id="password" autocomplete="current-password" required></label><button id="login-button">Entrar na portaria</button></form><details class="connection"><summary>Usar accessToken do backend</summary><form id="token-form"><label>Token do funcionário<input type="password" id="token" autocomplete="off" required></label><button>Conectar token</button></form></details></details>
+<div class="row" style="margin-top:16px"><label>Documento de meia conferido<select id="half"><option value="CIE">CIE · Estudante</option><option value="PCD">PCD</option><option value="ID_JOVEM">ID Jovem</option><option value="IDOSO">Idoso</option></select></label><button id="half-button">Autorizar uma leitura</button></div><p class="hw" id="half-info">A autorização vale por 30 segundos e uma tentativa.</p><button id="logout" style="margin-top:14px">Sair da portaria</button><p class="hw" id="device-status">ESP32 aguardando conexão.</p></div>
+</div></section>
+</main>
+<section class="panel logs" aria-labelledby="logs-title"><div class="panel-head"><h2 id="logs-title">Atividade</h2><small id="log-source">Demonstração</small></div><ul class="log-list" id="logs" aria-label="Eventos recentes"></ul></section>
+<footer class="footer"><span>CineAstra · ESP32 + Espruino</span><span>Portaria geral · sem sessão fixa</span></footer></div>
+<script>
+const $ = id => document.getElementById(id);
+let mode = 'demo', state = 'NORMAL', presence = false, started = 0, pending = false;
+let decision = null, online = false, account = null, localEvents = [], busy = false;
+const serverAvailable = location.protocol === 'http:' || location.protocol === 'https:';
+const lines = {NORMAL:['Bem-vindo','Leia seu QR Code'],PROCESSANDO:['Processando','Aguarde...'],LIBERADO:['Acesso liberado','Pode passar'],NEGADO:['Acesso negado','Tente novamente'],FECHADO:['Catraca fechada','Passagem feita']};
+function render() {
+  $('lcd1').textContent = lines[state][0]; $('lcd2').textContent = lines[state][1]; $('state-label').textContent = state;
+  $('lamp').className = 'lamp' + (state === 'PROCESSANDO' ? ' pulse' : state === 'LIBERADO' ? ' blink' : state === 'FECHADO' ? ' fast' : state === 'NORMAL' && presence ? ' on' : '');
+  $('lamp').setAttribute('aria-label', 'LED vermelho: ' + (state === 'PROCESSANDO' ? 'pulsando suavemente' : state === 'LIBERADO' || state === 'FECHADO' ? 'piscando' : state === 'NORMAL' && presence ? 'aceso' : 'apagado'));
+  $('presence').setAttribute('aria-pressed', String(presence)); $('presence').textContent = presence ? 'Sensor 1 · Afastar pessoa' : 'Sensor 1 · Aproximar pessoa';
+  $('passage').disabled = state !== 'LIBERADO'; $('read-button').disabled = state !== 'NORMAL' || (mode === 'real' && (!online || !account));
+  $('read-button').textContent = mode === 'real' ? 'Validar e registrar entrada' : 'Ler QR Code';
+  $('demo-mode').disabled = state !== 'NORMAL'; $('real-mode').disabled = state !== 'NORMAL';
+  document.querySelectorAll('[data-step]').forEach(el => el.classList.toggle('active', el.dataset.step === state));
+}
+function event(message) { localEvents.unshift({at:new Date().toISOString(),message}); localEvents.splice(40); if(mode==='demo') drawEvents(localEvents); }
+function drawEvents(events) {
+  $('logs').replaceChildren(...events.map(item => {const li = document.createElement('li'), time = document.createElement('time'), text = document.createElement('span'); time.textContent = new Date(item.at).toLocaleTimeString('pt-BR'); text.textContent = item.message; li.append(time,text); return li;}));
+}
+function change(next) { state = next; started = performance.now(); render(); }
+function setMode(next) {
+  if (state !== 'NORMAL') return;
+  mode = next; const real = mode === 'real';
+  $('demo-mode').setAttribute('aria-pressed', String(!real)); $('real-mode').setAttribute('aria-pressed', String(real));
+  $('demo-note').hidden = real; $('real-note').hidden = !real; $('real-tools').hidden = !real;
+  $('demo-result-label').hidden = real; $('mode-label').textContent = real ? 'Backend real' : 'Demonstração';
+  $('log-source').textContent = real ? 'Backend e ESP32' : 'Demonstração';
+  $('code').value = ''; $('code').placeholder = real ? 'Código de 43 caracteres do ingresso' : 'Na demonstração, use qualquer texto';
+  $('feedback').textContent = real && !serverAvailable ? 'Abra iniciar.bat e acesse http://localhost:8787/previa.html para usar o backend.' : '';
+  if (!real) drawEvents(localEvents); render(); poll();
+}
+async function api(path, data) {
+  const response = await fetch(path, {method:'POST',headers:{'Content-Type':'application/json','X-IOT-UI':'1'},body:JSON.stringify(data),signal:AbortSignal.timeout(11000)});
+  const result = await response.json(); if(!response.ok) throw new Error(result.message || 'Não foi possível concluir.'); return result;
+}
+$('presence').onclick = () => {presence = !presence; event(presence ? 'Sensor 1 detectou presença.' : 'Pessoa se afastou do sensor 1.'); render();};
+$('passage').onclick = () => {if(state==='LIBERADO'){change('FECHADO'); event('Passagem simulada. LED pisca rapidamente por 3 segundos.');}};
+$('demo-mode').onclick = () => setMode('demo'); $('real-mode').onclick = () => setMode('real');
+$('read-form').onsubmit = async e => {
+  e.preventDefault(); if(state !== 'NORMAL' || (mode==='real' && (!online || !account))) return;
+  decision = null; pending = true; $('feedback').textContent = ''; change('PROCESSANDO');
+  event('QR lido. Processando por no mínimo 5 segundos.');
+  if(mode === 'demo') {
+    if($('demo-result').value === 'offline') return;
+    decision = {approved:$('demo-result').value==='approved',message:$('demo-result').value==='approved'?'Acesso liberado':'Ingresso indisponível (demonstração).'};
+    pending = false; return;
+  }
+  try {decision = await api('/api/validate',{id:'preview_' + crypto.randomUUID().replaceAll('-',''),code:$('code').value});}
+  catch(error){decision={approved:false,message:error.message};}
+  pending = false;
+};
+setInterval(() => {
+  const elapsed = performance.now()-started;
+  if(state === 'PROCESSANDO') {
+    $('remaining').textContent = elapsed<5000 ? 'Processando · ' + ((5000-elapsed)/1000).toFixed(1) + ' s' : 'Aguardando resposta do backend…';
+    if(elapsed>=5000 && decision) {
+      $('feedback').textContent = decision.message; event(decision.message); change(decision.approved===true?'LIBERADO':'NEGADO');
+    } else if(elapsed>=12000) { $('feedback').textContent='Backend sem resposta. Acesso negado.'; pending=false; decision=null; change('NEGADO'); }
+  } else {
+    $('remaining').textContent='';
+    if((state==='NEGADO'||state==='FECHADO') && elapsed>=3000) {change('NORMAL'); $('code').focus();}
+  }
+},50);
+async function action(fn) {
+  if(busy) return; busy = true;
+  try {await fn(); $('feedback').textContent='Operação concluída.'; await poll();}
+  catch(error){$('feedback').textContent=error.message;}
+  finally{busy=false;}
+}
+$('login-form').onsubmit=e=>{e.preventDefault(); action(async()=>{await api('/api/login',{email:$('email').value,password:$('password').value}); $('password').value='';});};
+$('token-form').onsubmit=e=>{e.preventDefault();action(async()=>{await api('/api/token',{token:$('token').value.trim()});$('token').value='';});};
+$('half-button').onclick=()=>action(()=>api('/api/half',{kind:$('half').value}));
+$('logout').onclick=()=>action(()=>api('/api/logout',{}));
+async function poll() {
+  if(!serverAvailable) return;
+  try {
+    const r=await fetch('/api/status',{cache:'no-store',signal:AbortSignal.timeout(2000)});
+    if(!r.ok) throw new Error(); const data=await r.json(); online=true; account=data.user;
+    $('bridge-status').textContent=data.mqttConnected?'Ponte MQTT conectada':'Ponte MQTT desconectada'; $('bridge-dot').className='dot'+(data.mqttConnected?' online':'');
+    $('account').textContent=account?account.name+' · '+account.role:'Entre com uma conta da equipe.';
+    $('login-details').open=!account; $('logout').disabled=!account || data.busy; $('half-button').disabled=!account || data.busy;
+    $('half-info').textContent=data.evidence?'Documento autorizado: '+data.evidence+' · próxima leitura.':'A autorização vale por 30 segundos e uma tentativa.';
+    $('device-status').textContent=data.deviceOnline?data.device+' conectado · '+(data.deviceState?.state || 'NORMAL')+' · presença '+(data.deviceState?.presence?'detectada':'não detectada'):data.device+' sem sinal recente. Confira o ESP32 e a rede.';
+    if(mode==='real') drawEvents(data.events); render();
+  } catch {online=false; $('bridge-status').textContent='Ponte indisponível';$('bridge-dot').className='dot';render();}
+}
+event('Demonstração pronta. Aproxime uma pessoa ou leia um QR.');render();poll();setInterval(poll,3000);
+</script></body></html>

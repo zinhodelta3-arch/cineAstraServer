@@ -249,6 +249,7 @@ export function createApp({ config, database, logQueue, retention, sessionProvid
     const purchaseDocuments=createPurchaseDocumentService({model:orderModel,identity,secret:config.jwt.secret});
     const ticketModel=createTicketModel(database);
     const tickets=createTicketService({model:ticketModel,identity});
+    app.locals.consumeAtReader=tickets.consumeAtReader;
     const streaming=createStreamingService({model:createStreamingModel(),identity,provider:streamingProvider,agePolicy});
     const notifications = createNotificationService({ model: createNotificationModel(database), identity });
     const planModel=createPlanModel();

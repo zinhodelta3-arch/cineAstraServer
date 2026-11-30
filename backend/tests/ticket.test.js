@@ -25,6 +25,28 @@ function fixture(items){
     return {state,service:createTicketService({model,identity})};
 }
 
+test('leitor automático registra somente ingresso inteiro pago da própria unidade', async () => {
+    const {service,state}=fixture([{id_item:'1',id_sessao:'5',quantidade:1,data:'2099-01-01',
+        horario_inicio:'12:00:00',horario_fim:'14:00:00',sessao_status:'AGENDADA'}]);
+    await service.issue({execute(){}},{orderId:'99'});
+    const ticket=state.tickets[0];
+    await assert.rejects(service.consumeAtReader(ticket.codigo,'8'),{statusCode:403});
+    ticket.tipo='RETIRADA_INSUMO';
+    await assert.rejects(service.consumeAtReader(ticket.codigo,'7'),{statusCode:403});
+    ticket.tipo='INGRESSO_SESSAO';
+    ticket.tipo_ingresso='MEIA';
+    await assert.rejects(service.consumeAtReader(ticket.codigo,'7'),{statusCode:422});
+    ticket.tipo_ingresso='INTEIRA';
+    ticket.pedido_status='AGUARDANDO_PAGAMENTO';
+    await assert.rejects(service.consumeAtReader(ticket.codigo,'7'),{statusCode:409});
+    ticket.pedido_status='PAGO';
+    assert.equal((await service.consumeAtReader(ticket.codigo,'7')).presence,'DENTRO');
+    await assert.rejects(service.consumeAtReader(ticket.codigo,'7'),{statusCode:409});
+    assert.equal(state.passages.length,1);
+    assert.equal(state.passages[0].id_usuario_staff,null);
+    assert.deepEqual(state.audits,['TICKET.IOT_CONSUMED']);
+});
+
 test('o mapa de sessão permite a equipe vinculada e limita os dados do comprador',async()=>{
     const f=fixture([]),context={actor:{id:'12'}};
     f.state.seats=[{id_assento:'1',fileira:'A',numero:2,posicao_visual:4,tipo:'PCD',status:'ATIVA',

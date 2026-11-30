@@ -24,7 +24,7 @@ export async function startServer(config, overrides = {}) {
     const lifecycle = { stopping: false };
     const startup = new AbortController();
     let app;
-    let server, closeApp, monitor, shutdown, startWorkers;
+    let server, closeApp, closeIoT, monitor, shutdown, startWorkers;
     const workers = [{ name: 'log_retention', job: retention }];
 
     async function startWorkersWhenDatabaseReady() {
@@ -71,6 +71,7 @@ export async function startServer(config, overrides = {}) {
                         server.closeIdleConnections();
                     })),
                     release('worker_startup', () => startWorkers),
+                    release('iot_bridge', () => closeIoT?.()),
                     ...workers.map(({ name, job }) => release(name, () => job.close()))
                 ]);
                 await release('log_queue', () => queue.close({ timeoutMs: Math.max(0, deadline - Date.now() - config.db.timeout) }));
@@ -90,6 +91,11 @@ export async function startServer(config, overrides = {}) {
         server.keepAliveTimeout = 5000;
         server.setTimeout(config.httpTimeout, socket => socket.destroy());
         await new Promise((resolve, reject) => { server.once('error', reject); server.listen(config.port, config.host, () => { server.removeListener('error', reject); resolve(); }); });
+        if (config.iotBridgeEnabled) {
+            const { resolveReaderLocation, startAutomaticBridge } = await import('./iot/lib/automatic.js');
+            const localId = await resolveReaderLocation(database, process.env);
+            closeIoT = await startAutomaticBridge({ localId, consume: app.locals.consumeAtReader });
+        }
         const checkoutExpiry=createCheckoutExpiry(app.locals.checkout);
         const subscriptionBilling=createSubscriptionBillingJob(app.locals.billing);
         const newsletterDelivery=createNewsletterDeliveryJob(app.locals.newsletterDelivery);

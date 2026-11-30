@@ -73,6 +73,7 @@ export function validateEnv(env = process.env) {
         imageUpload: { directory: env.IMAGE_STAGING_DIR || fileURLToPath(new URL('../../.storage/images', import.meta.url)) },
         gallery: { directory: env.IMAGE_GALLERY_DIR || fileURLToPath(new URL('../../.storage/gallery', import.meta.url)) },
         catalog: { mediaHosts },
+        iotBridgeEnabled: boolean('IOT_BRIDGE_ENABLED', false),
         security: { captchaEnabled: boolean('CAPTCHA_ENABLED', false), twoFactorEnabled: boolean('TWO_FACTOR_ENABLED', false) },
         mode, production, docsEnabled, origins, trustProxy, publicOrigin, instances, rateLimitStore,
         host: env.HOST ?? '0.0.0.0', port: integer('PORT', 8080, 1, 65535),

@@ -1,0 +1,5 @@
+node_modules/
+.env
+*.log
+/esp32-cineastra.js
+/esp32-cineastra-ip-antigo.js

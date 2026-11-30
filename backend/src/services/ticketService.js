@@ -113,13 +113,23 @@ export function createTicketService({model,identity}){
         assertAttendanceSession(row,sessionId);
         return consumeOn(c,row,actor,halfEvidenceType,context);
     },context);}
+    async function consumeAtReader(code,localId,{signal}={}){
+        const context={signal};
+        return identity.transaction(async c=>{
+            const row=found(await model.byCode(c,code,true));
+            if(row.tipo!=='INGRESSO_SESSAO'||String(row.id_local)!==localId)throw ApiError.acessoNegado();
+            if(row.tipo_ingresso!=='INTEIRA')throw ApiError.validacao('Apresente o ingresso a um funcionário para conferência.');
+            return consumeOn(c,row,null,null,context);
+        },context);
+    }
     async function consumeOn(c,row,actor,halfEvidenceType,context){
         if(!admissionOpen(row)||!['PAGO','FINALIZADO'].includes(row.pedido_status)||effectiveStatus(row)!=='GERADO'||row.tipo==='ACESSO_STREAMING')throw conflict('Este ingresso não permite entrada agora.');
         if(row.tipo_ingresso==='MEIA'&&!halfEvidenceType)throw ApiError.validacao('Comprovação de meia deve ser conferida na portaria');
         if(row.tipo_ingresso!=='MEIA'&&halfEvidenceType)throw ApiError.validacao('Comprovação não se aplica ao ticket');
-        if(!await model.consume(c,row.id_ticket,actor.id_usuario,halfEvidenceType??null))throw conflict('Ticket já consumido ou expirado');
-        if(row.tipo==='INGRESSO_SESSAO')await model.appendPassage(c,row.id_ticket,'ENTRADA',actor.id_usuario,halfEvidenceType??null);
-        await identity.audit(c,'TICKET.CONSUMED',row.id_ticket,context);
+        const actorId=actor?.id_usuario??null;
+        if(!await model.consume(c,row.id_ticket,actorId,halfEvidenceType??null))throw conflict('Ticket já consumido ou expirado');
+        if(row.tipo==='INGRESSO_SESSAO')await model.appendPassage(c,row.id_ticket,'ENTRADA',actorId,halfEvidenceType??null);
+        await identity.audit(c,actor?'TICKET.CONSUMED':'TICKET.IOT_CONSUMED',row.id_ticket,context);
         return {...dto({...row,status:'UTILIZADO',data_utilizacao:new Date().toISOString(),ultima_passagem:row.tipo==='INGRESSO_SESSAO'?'ENTRADA':null}),halfEvidenceChecked:row.tipo_ingresso==='MEIA'};
     }
     async function exit(code,context,sessionId){return identity.transaction(async c=>{
@@ -215,5 +225,5 @@ export function createTicketService({model,identity}){
             }))};
         },context);
     }
-    return {canIssue,issue,ownerTickets,sessionTickets,validate,consume,exit,entry,attendance,pendingOrders,customerTickets,customerPassage,sessionRecords,seatMap};
+    return {canIssue,issue,ownerTickets,sessionTickets,validate,consume,consumeAtReader,exit,entry,attendance,pendingOrders,customerTickets,customerPassage,sessionRecords,seatMap};
 }
