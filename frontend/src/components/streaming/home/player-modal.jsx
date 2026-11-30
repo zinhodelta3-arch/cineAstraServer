@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import useStreamingPlayback from "@/hooks/streaming/player/use-streaming-playback";
+import { FeedbackInlineAlert } from "@/components/ui/feedback";
 
 const VideoPlayer = dynamic(() => import("@/components/cineastra-player/VideoPlayer"), {
   ssr: false,
@@ -34,7 +35,7 @@ function PlaybackSession({ movie, profileId, access, onProgress, onClose, onRest
       <DialogContent className="border border-border bg-card">
         <DialogTitle className="pr-8 text-xl font-bold">{movie.title}</DialogTitle>
         <DialogDescription>{loading ? "Preparando reprodução…" : "Não foi possível iniciar a reprodução."}</DialogDescription>
-        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+        {error && <FeedbackInlineAlert className="text-sm text-destructive" message={error} />}
         {errorCode === "STREAMING_ACCESS_REQUIRED" && <Button nativeButton={false} render={<Link href="/cinema/planos" />}>Conhecer os planos</Button>}
       </DialogContent>
     </Dialog>

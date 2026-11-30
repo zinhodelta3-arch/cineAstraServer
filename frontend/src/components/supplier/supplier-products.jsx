@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { useSupplierAction, useSupplierList, useSupplierLocations, useSupplierSearch } from '@/hooks/supplier/use-supplier-data';
 import SupplierLayout, { More, SupplierSearch, SupplierState, statusName } from './supplier-layout';
 import styles from '@/components/admin/catalog/catalog.module.css';
+import { FeedbackInlineAlert } from "@/components/ui/feedback";
 
 export default function SupplierProducts({ kind }) {
   const input = kind === 'inputs';
@@ -83,10 +84,10 @@ export default function SupplierProducts({ kind }) {
         </> : <label>Número de patrimônio<input name="numero_patrimonio" defaultValue={item?.numero_patrimonio ?? ''} maxLength={100} /></label>}
         {item && <label>Status<select name="status" defaultValue={item.status}><option value="DISPONIVEL">Disponível</option>{!input && <option value="MANUTENCAO">Manutenção</option>}<option value="INDISPONIVEL">Indisponível</option></select></label>}
         {categoryList.error && <div className={styles.wide}><p className={styles.error} role="alert">{categoryList.error}</p><button type="button" className={styles.secondary} onClick={categoryList.reload}>Recarregar categorias</button></div>}
-        {action.error && <p className={`${styles.error} ${styles.wide}`} role="alert">{action.error}</p>}
+        {action.error && <FeedbackInlineAlert className={`${styles.error} ${styles.wide}`} message={action.error} />}
         <div className={`${styles.dialogActions} ${styles.wide}`}><button type="button" className={styles.secondary} onClick={() => setDialog(null)}>Cancelar</button><button type="submit" className={styles.primary} disabled={action.pending || !categories.length}>{action.pending ? 'Salvando…' : 'Salvar'}</button></div>
       </form>}
-      {dialog?.type === 'status' && <>{action.error && <p className={styles.error} role="alert">{action.error}</p>}<div className={styles.dialogActions}><button type="button" className={styles.secondary} onClick={() => setDialog(null)}>Cancelar</button><button type="button" className={item.status === 'DISPONIVEL' ? styles.danger : styles.primary} disabled={action.pending} onClick={changeStatus}>{action.pending ? 'Aguarde…' : 'Confirmar'}</button></div></>}
+      {dialog?.type === 'status' && <>{action.error && <FeedbackInlineAlert className={styles.error} message={action.error} />}<div className={styles.dialogActions}><button type="button" className={styles.secondary} onClick={() => setDialog(null)}>Cancelar</button><button type="button" className={item.status === 'DISPONIVEL' ? styles.danger : styles.primary} disabled={action.pending} onClick={changeStatus}>{action.pending ? 'Aguarde…' : 'Confirmar'}</button></div></>}
     </DialogContent></Dialog>
   </SupplierLayout>;
 }

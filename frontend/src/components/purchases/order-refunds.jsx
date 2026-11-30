@@ -6,6 +6,7 @@ import ListStatus from '@/components/cinema/home/list-status';
 import usePurchaseResource,{purchaseRequest} from '@/hooks/cinema/minhascompras/use-purchase-resource';
 import {purchaseDate,purchaseMoney} from '@/lib/api/purchases.mjs';
 import {operationKey} from '@/lib/api/operation-key.mjs';
+import { FeedbackAlert, FeedbackToast } from "@/components/ui/feedback";
 
 export const refundStatusLabels={EM_ANALISE:'Em análise',RECEBIDA:'Aprovada',ENVIADA:'Enviada ao provedor',CONFIRMADA:'Reembolso confirmado',NEGADA:'Negada',FALHOU:'Falha no reembolso',CANCELADA:'Cancelada'};
 const reasons={ARREPENDIMENTO:'Arrependimento da compra',DEFEITO:'Problema com a compra',OUTRO:'Outro motivo'};
@@ -59,8 +60,8 @@ export default function OrderRefunds({orderId}){
   </li>)}</ul>
   <ListStatus list={history} empty="Nenhuma solicitação registrada." more="Mais solicitações" />
   {history.data&&!history.data.eligible&&!open&&!history.items.length&&<p className="text-sm text-muted-foreground">O pedido ainda não tem um pagamento disponível para solicitar reembolso.</p>}
-  {notice&&<p role="status" className="mb-2 text-sm">{notice}</p>}
-  {error&&<p role="alert" className="mb-2 text-sm text-destructive">{error}</p>}
+  {notice&&<FeedbackToast message={notice} />}
+  {error&&<FeedbackAlert message={error} />}
   {history.data?.eligible&&!open&&!show&&<Button type="button" variant="outline" size="sm" onClick={()=>setShow(true)}>Solicitar reembolso</Button>}
   {show&&<form className="grid gap-3" onSubmit={submit} aria-busy={pending}>
    <p className="text-sm text-muted-foreground">A equipe analisa o motivo e o valor elegível. Você pode acompanhar a resposta nesta tela.</p>

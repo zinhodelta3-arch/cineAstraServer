@@ -11,6 +11,7 @@ import { publicAsset } from "@/lib/api/public-api.mjs";
 import { catalogRequest, useAdminCatalogList } from "@/hooks/admin/use-admin-catalog";
 import CatalogLayout, { CatalogState } from "./catalog-layout";
 import styles from "./catalog.module.css";
+import { FeedbackInlineAlert, FeedbackToast } from "@/components/ui/feedback";
 
 const classifications = ["L", "10", "12", "14", "16", "18"];
 const onlyHttps = (value) => !value || /^https:\/\/[^\s]+$/i.test(value);
@@ -108,7 +109,7 @@ export default function FilmsAdmin() {
 
   const film = dialog?.film;
   return <CatalogLayout title="Filmes" description="Organize os títulos disponíveis no CineAstra." action={<button type="button" className={styles.primary} onClick={() => open("form")}><Plus size={16} aria-hidden="true" />Novo filme</button>}>
-    {notice && <p className={styles.notice} role="status">{notice}</p>}
+    {notice && <FeedbackToast message={notice} />}
     <section className={styles.panel} aria-labelledby="films-title">
       <header className={styles.panelHeader}><div><h2 id="films-title">Catálogo de filmes</h2><p>Edite títulos, associe gêneros e organize imagens.</p></div><span className={styles.count}>{list.items.length} carregados</span></header>
       <div className={styles.toolbar}>
@@ -146,17 +147,17 @@ export default function FilmsAdmin() {
           <p className={`${styles.hint} ${styles.wide}`}>Deixe o aluguel em branco para disponibilizar o filme pelo catálogo da assinatura.</p>
         </>}
         <label>Status<select name="status" defaultValue={film?.status ?? "ATIVO"}><option value="ATIVO">Ativo</option><option value="INATIVO">Inativo</option></select></label>
-        {error && <p className={`${styles.error} ${styles.wide}`} role="alert">{error}</p>}
+        {error && <FeedbackInlineAlert className={`${styles.error} ${styles.wide}`} message={error} />}
         <div className={`${styles.dialogActions} ${styles.wide}`}><button type="button" className={styles.secondary} onClick={close} disabled={pending}>Cancelar</button><button type="submit" className={styles.primary} disabled={pending}>{pending ? "Salvando…" : film ? "Salvar alterações" : "Cadastrar filme"}</button></div>
       </form></>}
       {dialog?.type === "genres" && <><DialogDescription className={styles.dialogDescription}>Marque os gêneros associados a este filme.</DialogDescription>
         {genreList.loading || filmGenres.loading ? <p role="status">Carregando gêneros…</p> : null}
         {(genreList.error || filmGenres.error) && <p className={styles.error} role="alert">{genreList.error || filmGenres.error}</p>}
-        {error && <p className={styles.error} role="alert">{error}</p>}
+        {error && <FeedbackInlineAlert className={styles.error} message={error} />}
         <ul className={styles.checkboxList}>{genreList.items.map((genre) => { const linked = filmGenres.items.some((item) => item.id_genero === genre.id_genero); return <li key={genre.id_genero}><label><input type="checkbox" checked={linked} onChange={() => toggleGenre(genre)} disabled={pending || filmGenres.loading || (!linked && (genre.status !== "ATIVO" || film.status !== "ATIVO"))} />{genre.nome}{genre.status !== "ATIVO" && <span className={styles.muted}>(inativo)</span>}</label></li>; })}</ul>
         <div className={styles.dialogActions}>{filmGenres.nextCursor && <button type="button" className={styles.secondary} onClick={filmGenres.loadMore} disabled={filmGenres.loadingMore}>Carregar associações</button>}{genreList.nextCursor && <button type="button" className={styles.secondary} onClick={genreList.loadMore} disabled={genreList.loadingMore}>Mais gêneros</button>}<button type="button" className={styles.secondary} onClick={close}>Fechar</button></div>
       </>}
-      {dialog?.type === "status" && <><DialogDescription className={styles.dialogDescription}>{film?.status === "ATIVO" ? `Arquivar ${film?.titulo} remove o filme do catálogo público. O registro permanece disponível no admin.` : `Reativar ${film?.titulo} o torna disponível conforme as configurações do filme.`}</DialogDescription>{error && <p className={styles.error} role="alert">{error}</p>}<div className={styles.dialogActions}><button type="button" className={styles.secondary} onClick={close}>Cancelar</button><button type="button" className={film?.status === "ATIVO" ? styles.danger : styles.primary} disabled={pending} onClick={() => run(() => catalogRequest(`films/${film.id_filme}`, { method: film.status === "ATIVO" ? "DELETE" : "PATCH", body: film.status === "ATIVO" ? undefined : { status: "ATIVO" } }), film?.status === "ATIVO" ? "Filme arquivado." : "Filme reativado.")}>{pending ? "Aguarde…" : film?.status === "ATIVO" ? "Arquivar filme" : "Reativar filme"}</button></div></>}
+      {dialog?.type === "status" && <><DialogDescription className={styles.dialogDescription}>{film?.status === "ATIVO" ? `Arquivar ${film?.titulo} remove o filme do catálogo público. O registro permanece disponível no admin.` : `Reativar ${film?.titulo} o torna disponível conforme as configurações do filme.`}</DialogDescription>{error && <FeedbackInlineAlert className={styles.error} message={error} />}<div className={styles.dialogActions}><button type="button" className={styles.secondary} onClick={close}>Cancelar</button><button type="button" className={film?.status === "ATIVO" ? styles.danger : styles.primary} disabled={pending} onClick={() => run(() => catalogRequest(`films/${film.id_filme}`, { method: film.status === "ATIVO" ? "DELETE" : "PATCH", body: film.status === "ATIVO" ? undefined : { status: "ATIVO" } }), film?.status === "ATIVO" ? "Filme arquivado." : "Filme reativado.")}>{pending ? "Aguarde…" : film?.status === "ATIVO" ? "Arquivar filme" : "Reativar filme"}</button></div></>}
     </DialogContent></Dialog>
   </CatalogLayout>;
 }

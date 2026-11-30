@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
 import { genres, statuses } from "./data";
 import styles from "./example-table.module.css";
+import { FeedbackInlineAlert } from "@/components/ui/feedback";
 
 export default function MovieDialogs({ table, returnFocus, fallbackFocus }) {
   const cancelButton = useRef(null);
@@ -39,7 +40,7 @@ export default function MovieDialogs({ table, returnFocus, fallbackFocus }) {
             <label>Gênero<select name="genre" defaultValue={movie?.genre || "Drama"}>{genres.map((genre) => <option key={genre}>{genre}</option>)}</select></label>
             <label>Duração em minutos<input name="duration" type="number" min="1" max="600" step="1" required defaultValue={movie?.duration || ""} placeholder="120" /></label>
             <label>Status<select name="status" defaultValue={movie?.status || "Em cartaz"}>{statuses.map((status) => <option key={status}>{status}</option>)}</select></label>
-            {table.error && <p className={styles.error} role="alert">{table.error}</p>}
+            {table.error && <FeedbackInlineAlert className={styles.error} message={table.error} />}
             <div className={styles.formActions}>
               <button type="button" className={styles.secondary} onClick={table.closeModal}>Cancelar</button>
               <button className={styles.primary} type="submit">{editing ? "Salvar alterações" : "Adicionar filme"}</button>

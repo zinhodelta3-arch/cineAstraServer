@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import useProfileResource, { profileRequest } from '@/hooks/cinema/perfil/use-profile-resource';
 import Modal from './modal';
+import { FeedbackInlineAlert } from "@/components/ui/feedback";
 
 const labels = { RECEBIDA: 'Recebida', EM_ANALISE: 'Em análise', RECUSADA: 'Recusada' };
 
@@ -48,7 +49,7 @@ export default function AccountDeletion() {
         <label className="grid gap-1 text-sm">Senha atual<input className="min-h-11 rounded border border-border bg-background px-3" type="password" name="password" autoComplete="current-password" required /></label>
         <label className="grid gap-1 text-sm">Código de autenticação, se habilitado<input className="min-h-11 rounded border border-border bg-background px-3" name="code" inputMode="numeric" pattern="[0-9]{6}" autoComplete="one-time-code" /></label>
         <label className="grid gap-1 text-sm">Digite EXCLUIR para confirmar<input className="min-h-11 rounded border border-border bg-background px-3" value={confirmation} onChange={event => setConfirmation(event.target.value)} required /></label>
-        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+        {error && <FeedbackInlineAlert className="text-sm text-destructive" message={error} />}
         <Button type="submit" variant="destructive" disabled={working || confirmation !== 'EXCLUIR'}>{working ? 'Enviando…' : 'Enviar solicitação'}</Button>
       </form>
     </Modal>}

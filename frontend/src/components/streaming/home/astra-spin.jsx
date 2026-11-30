@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Bookmark } from "lucide-react";
+import { FeedbackAlert } from "@/components/ui/feedback";
 import useStreamingHome from "@/hooks/streaming/home/use-streaming-home";
 import useAstraSpin from "@/hooks/streaming/astra-spin/use-astra-spin";
 import { buildCatalog } from "@/hooks/streaming/astra-spin/astra-spin-engine";
@@ -97,7 +98,7 @@ export default function AstraSpinStream() {
             <AstraSpinControls astra={astra} genres={genres} />
           </>
         )}
-        {actionError && <p role="alert" className="mt-6 text-sm text-destructive">{actionError}</p>}
+        <FeedbackAlert label="AstraSpin" message={actionError} />
       </section>
 
       {/* MODAIS & LISTA */}

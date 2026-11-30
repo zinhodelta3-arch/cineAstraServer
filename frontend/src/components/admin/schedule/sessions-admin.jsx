@@ -14,6 +14,7 @@ import ScheduleSelect from "./schedule-select";
 import ScheduleLayout, { ScheduleState } from "./schedule-layout";
 import SessionContext, { sessionHref, useSessionContext } from "@/components/session-context/session-context";
 import styles from "../catalog/catalog.module.css";
+import { FeedbackInlineAlert, FeedbackToast } from "@/components/ui/feedback";
 
 const states = { AGENDADA: "Agendada", ATRASADA: "Atrasada", EM_CARTAZ: "Em cartaz", EXPIRADA: "Expirada", INTERROMPIDA: "Interrompida", ENCERRADA: "Encerrada", CANCELADA: "Cancelada" };
 const transitionCopy = {
@@ -91,7 +92,7 @@ export default function SessionsAdmin() {
 
   return <ScheduleLayout title="Sessões" description="Programe exibições e acompanhe o estado de cada sessão." sessionSelected={Boolean(selection.session || selection.loading)} action={visibility === "programming" && <button type="button" className={styles.primary} onClick={() => open("form")}><Plus size={16} aria-hidden="true" />Nova sessão</button>}>
     <SessionContext selection={selection} area="admin" active="sessions" />
-    {notice && <p className={styles.notice} role="status">{notice}</p>}
+    {notice && <FeedbackToast message={notice} />}
     <section className={styles.panel} aria-labelledby="sessions-title"><header className={styles.panelHeader}><div><h2 id="sessions-title">{visibility === "archived" ? "Sessões arquivadas" : "Programação"}</h2><p>Horários, ingressos e registros de presença por sessão.</p></div><span className={styles.count}>{list.items.length} carregadas</span></header>
       <div className={styles.toolbar}><label className={styles.filter}>Data<input type="date" value={date} onChange={(event) => setDate(event.target.value)} /></label><label className={styles.filter}>Cinema<ScheduleSelect value={localId} onChange={(event) => setLocalId(event.target.value)}><option value="">Todos</option>{locals.items.map((local) => <option key={local.id_local} value={local.id_local}>{local.nome}</option>)}</ScheduleSelect></label><label className={styles.filter}>Status<ScheduleSelect value={status} onChange={(event) => setStatus(event.target.value)}><option value="Todos">Todos</option>{Object.entries(states).filter(([key]) => visibility !== "archived" || ["ENCERRADA","CANCELADA"].includes(key)).map(([key, name]) => <option key={key} value={key}>{name}</option>)}</ScheduleSelect></label><label className={styles.filter}>Exibir<ScheduleSelect value={visibility} onChange={(event) => { setVisibility(event.target.value); setStatus("Todos"); }}><option value="programming">Programação</option><option value="archived">Arquivo</option></ScheduleSelect></label>{locals.nextCursor && <button type="button" className={styles.secondary} onClick={locals.loadMore} disabled={locals.loadingMore}>{locals.loadingMore ? "Carregando…" : "Mais cinemas"}</button>}</div>
       <ScheduleState list={list} empty="Nenhuma sessão encontrada para estes filtros." noun="sessões" />
@@ -120,10 +121,10 @@ export default function SessionsAdmin() {
         <label>Preço da inteira (R$)<MoneyInput name="preco_inteira" required defaultValue={item?.preco_inteira ?? ""} /></label>
         <div className={`${styles.dialogActions} ${styles.wide}`}>{films.nextCursor && <button type="button" className={styles.secondary} onClick={films.loadMore} disabled={films.loadingMore}>Mais filmes</button>}{rooms.nextCursor && <button type="button" className={styles.secondary} onClick={rooms.loadMore} disabled={rooms.loadingMore}>Mais salas</button>}{locals.nextCursor && <button type="button" className={styles.secondary} onClick={locals.loadMore} disabled={locals.loadingMore}>{locals.loadingMore ? "Carregando…" : "Mais cinemas"}</button>}</div>
         {[[films, "filmes"], [locals, "cinemas"], [rooms, "salas"]].filter(([lookup, name]) => lookup.error && (!item || name === "filmes")).map(([lookup, name]) => <div key={name} className={styles.wide}><p className={styles.error} role="alert">Falha ao carregar {name}. {lookup.error}</p><button type="button" className={styles.secondary} onClick={lookup.reload}>Recarregar {name}</button></div>)}
-        {error && <p className={`${styles.error} ${styles.wide}`} role="alert">{error}</p>}
+        {error && <FeedbackInlineAlert className={`${styles.error} ${styles.wide}`} message={error} />}
         <div className={`${styles.dialogActions} ${styles.wide}`}><button type="button" className={styles.secondary} onClick={close}>Cancelar</button><button type="submit" className={styles.primary} disabled={pending || (!item && (!formLocalId || rooms.loading || !rooms.items.length))}>{pending ? "Salvando…" : item ? "Salvar alterações" : "Agendar sessão"}</button></div>
       </form></>}
-      {next && <><DialogDescription className={styles.dialogDescription}>{transitionCopy[next][1]}</DialogDescription>{error && <p className={styles.error} role="alert">{error}</p>}<div className={styles.dialogActions}><button type="button" className={styles.secondary} onClick={close}>Voltar</button><button type="button" className={next === "CANCELADA" ? styles.danger : styles.primary} disabled={pending} onClick={transition}>{pending ? "Aguarde…" : transitionCopy[next][0]}</button></div></>}
+      {next && <><DialogDescription className={styles.dialogDescription}>{transitionCopy[next][1]}</DialogDescription>{error && <FeedbackInlineAlert className={styles.error} message={error} />}<div className={styles.dialogActions}><button type="button" className={styles.secondary} onClick={close}>Voltar</button><button type="button" className={next === "CANCELADA" ? styles.danger : styles.primary} disabled={pending} onClick={transition}>{pending ? "Aguarde…" : transitionCopy[next][0]}</button></div></>}
     </DialogContent></Dialog>
   </ScheduleLayout>;
 }

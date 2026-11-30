@@ -76,37 +76,37 @@ const socials = [
   { name: "X", href: "https://x.com/cine_astra", Icon: XTicket },
 ];
 
-const columns = [
+const footerColumns = (supportHref) => [
   {
     title: "Cinema",
     links: [
-      { label: "Cinemas", href: "/cinemas" },
-      { label: "Experiências", href: "/experiencias" },
-      { label: "AstraSnack", href: "/astrasnack" },
+      { label: "Cinemas", href: "/cinema/localizacoes" },
+      { label: "Experiências", href: "/cinema/experiencias" },
+      { label: "AstraSnack", href: "/cinema/astrasnack" },
     ],
   },
   {
     title: "Minha conta",
     links: [
-      { label: "Meu perfil", href: "/perfil" },
-      { label: "Minhas compras", href: "/compras" },
-      { label: "Gerenciar assinatura", href: "/assinatura" },
+      { label: "Meu perfil", href: "/cinema/perfil" },
+      { label: "Minhas compras", href: "/cinema/minhascompras" },
+      { label: "Gerenciar assinatura", href: "/cinema/perfil/assinatura" },
     ],
   },
   {
     title: "CineAstra",
     links: [
-      { label: "Sobre nós", href: "/sobre" },
-      { label: "Parcerias", href: "/parcerias" },
-      { label: "Destinação social", href: "/destinacao-social" },
-      { label: "Termos de Uso", href: "/termos" },
-      { label: "Política de Privacidade", href: "/privacidade" },
-      { label: "Suporte", href: "/suporte" },
+      { label: "Sobre nós", href: "/cinema/sobre-nos" },
+      { label: "Parcerias", href: "/cinema/parcerias" },
+      { label: "Destinação social", href: "/cinema/destinacao-social" },
+      { label: "Termos de Uso", href: "/cinema/termos-de-uso" },
+      { label: "Política de Privacidade", href: "/cinema/politica-de-privacidade" },
+      { label: "Suporte", href: supportHref },
     ],
   },
 ];
 
-export default function Footer() {
+export default function Footer({ supportHref = "/cinema/suporte" }) {
   return (
     <footer className="border-t border-dashed">
       <div className="mx-auto w-full max-w-[1216px] px-4 py-12">
@@ -117,7 +117,7 @@ export default function Footer() {
             <p className="text-lg font-semibold">Planeje sua próxima sessão</p>
           </div>
           <Link
-            href="/programacao"
+            href="/cinema/filmes"
             className="inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4"
           >
             Consultar a programação
@@ -128,7 +128,7 @@ export default function Footer() {
         {/* Logo + colunas de links */}
         <div className="mt-12 grid gap-10 md:grid-cols-[1.15fr_1fr_1fr_1fr]">
           <Link
-            href="/"
+            href="/cinema/home"
             aria-label="CineAstra - página inicial"
             className="block h-fit w-fit"
           >
@@ -144,7 +144,7 @@ export default function Footer() {
             />
           </Link>
 
-          {columns.map((column) => (
+          {footerColumns(supportHref).map((column) => (
             <nav key={column.title} aria-label={column.title}>
               <h3 className="text-sm font-bold">{column.title}</h3>
               <ul className="mt-4 space-y-4">

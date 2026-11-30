@@ -6,6 +6,7 @@ import { usePaginatedList } from '@/hooks/use-paginated-list';
 import { readSessionResponse, sessionFetch } from '@/lib/auth/session-response.mjs';
 import { planDate, planMoney, planPeriod } from '@/lib/api/plan-subscription.mjs';
 import ticket from '../ticket.module.css';
+import { FeedbackAlert, FeedbackToast } from "@/components/ui/feedback";
 
 const modes = { TITULAR_PAGA: 'Titular paga', DIVISAO_IGUAL: 'Divisão igual' };
 const invitationStates = { PENDENTE: 'Aguardando resposta', ACEITO: 'Aceito', RECUSADO: 'Recusado', EXPIRADO: 'Encerrado' };
@@ -48,8 +49,8 @@ function useSharingAction(reload) {
 
 function Feedback({ action }) {
   return <>
-    {action.error && <p role="alert" className="text-sm text-destructive">{action.error}</p>}
-    {action.notice && <p role="status" className="text-sm">{action.notice}</p>}
+    {action.error && <FeedbackAlert message={action.error} />}
+    {action.notice && <FeedbackToast message={action.notice} />}
   </>;
 }
 

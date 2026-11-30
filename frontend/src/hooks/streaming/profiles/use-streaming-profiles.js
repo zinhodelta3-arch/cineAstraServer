@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { MAX_PROFILES, STREAMING_PATH } from "@/components/streaming/profiles/profile-data";
 import { sessionFetch, readSessionResponse } from '@/lib/auth/session-response.mjs';
+import { showFeedbackToast } from "@/components/ui/feedback";
 
 const endpoint = "/api/streaming/profiles";
 
@@ -22,7 +23,7 @@ export default function useStreamingProfiles(onSelectProfile) {
   const [editor, setEditor] = useState(null);
   const [deleting, setDeleting] = useState(null);
   const [deleteError, setDeleteError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [selectionError, setSelectionError] = useState("");
   const [activeId, setActiveId] = useState("");
   const [entering, setEntering] = useState(false);
   const [logoAvailable, setLogoAvailable] = useState(true);
@@ -46,12 +47,6 @@ export default function useStreamingProfiles(onSelectProfile) {
     return () => controller.abort();
   }, [refresh]);
 
-  useEffect(() => {
-    if (!notice) return;
-    const timer = setTimeout(() => setNotice(""), 6000);
-    return () => clearTimeout(timer);
-  }, [notice]);
-
   const reload = () => {
     setLoadError("");
     refresh().catch((error) => setLoadError(error.message || "Não foi possível carregar os perfis."));
@@ -70,7 +65,7 @@ export default function useStreamingProfiles(onSelectProfile) {
       saved = await profileRequest(draft.id ? `${endpoint}/${draft.id}` : endpoint, { method: draft.id ? "PATCH" : "POST", body });
       await refresh();
       setEditor(null);
-      setNotice(draft.id ? "Perfil atualizado." : "Novo perfil criado.");
+      showFeedbackToast(draft.id ? "Perfil atualizado." : "Novo perfil criado.");
       return "";
     } catch (error) {
       if (saved && !draft.id) setEditor({ ...saved, saveError: error.message });
@@ -85,7 +80,7 @@ export default function useStreamingProfiles(onSelectProfile) {
     try {
       await profileRequest(`${endpoint}/${deleting.id}`, { method: "DELETE" });
       await refresh();
-      setNotice(`O perfil ${deleting.name} foi excluído.`);
+      showFeedbackToast(`O perfil ${deleting.name} foi excluído.`);
       setDeleting(null);
     } catch (error) { setDeleteError(error.message || "Não foi possível excluir o perfil."); }
     finally { busy.current = false; }
@@ -95,6 +90,7 @@ export default function useStreamingProfiles(onSelectProfile) {
     if (busy.current) return;
     busy.current = true;
     setEntering(true);
+    setSelectionError("");
     try {
       await profileRequest(`${endpoint}/${profile.id}/select`, { method: "POST", body: {} });
       setActiveId(profile.id);
@@ -102,14 +98,13 @@ export default function useStreamingProfiles(onSelectProfile) {
       else router.push(STREAMING_PATH);
     } catch (error) {
       setEntering(false);
-      setNotice(error.message || "Não foi possível selecionar o perfil.");
+      setSelectionError(error.message || "Não foi possível selecionar o perfil.");
     } finally { busy.current = false; }
   };
   const toggleManaging = () => setManaging((value) => !value);
   const closeEditor = () => setEditor(null);
-  const dismissNotice = () => setNotice("");
   const logoFailed = () => setLogoAvailable(false);
   const requestDelete = () => { const item = editor; setEditor(null); setDeleteError(""); returnFocus.current = manageRef.current; setDeleting(item); };
   const cancelDelete = () => { const item = deleting; setDeleting(null); setEditor(item); };
-  return { profiles, ready, loadError, reload, managing, editor, deleting, deleteError, notice, activeId, entering, logoAvailable, pageRef, returnFocus, manageRef, openEditor, save, remove, select, toggleManaging, closeEditor, dismissNotice, logoFailed, requestDelete, cancelDelete };
+  return { profiles, ready, loadError, reload, managing, editor, deleting, deleteError, selectionError, activeId, entering, logoAvailable, pageRef, returnFocus, manageRef, openEditor, save, remove, select, toggleManaging, closeEditor, logoFailed, requestDelete, cancelDelete };
 }

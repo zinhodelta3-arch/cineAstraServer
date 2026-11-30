@@ -21,4 +21,5 @@ export function clientLoginDestination(next) {
  if (typeof next === 'string' && next.startsWith(requestPrefix) && validExperienceId(next.slice(requestPrefix.length))) return next;
  return next === subscriptionManagementPath ? next : checkoutDestination(next);
 }
-export const passwordValid = (password, confirmation) => password === confirmation && password.length >= 12 && new TextEncoder().encode(password).length <= 72 && /[a-z]/.test(password) && /[A-Z]/.test(password) && /\d/.test(password) && /[^a-zA-Z0-9]/.test(password);
+export const registrationPasswordMinLength = 8;
+export const passwordValid = (password, confirmation, minLength = 12) => password === confirmation && password.length >= minLength && new TextEncoder().encode(password).length <= 72 && /[a-z]/.test(password) && /[A-Z]/.test(password) && /\d/.test(password) && /[^a-zA-Z0-9]/.test(password);

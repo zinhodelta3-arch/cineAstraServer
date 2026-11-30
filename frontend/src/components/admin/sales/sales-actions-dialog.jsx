@@ -7,6 +7,7 @@ import { salesRequest } from '@/hooks/admin/use-admin-sales';
 import { operationKey } from '@/lib/api/operation-key.mjs';
 import { dateTime, money, statusName } from './sales-layout';
 import styles from '../catalog/catalog.module.css';
+import { FeedbackInlineAlert } from "@/components/ui/feedback";
 
 const kinds = { INPUT: 'Produto avulso', COMBO: 'Combo', SESSION: 'Ingresso', STREAMING: 'Aluguel de filme' };
 const emptyLine = { kind: 'INPUT', id: '', quantity: 1, key: 0 };
@@ -109,7 +110,7 @@ export default function SalesActionsDialog({ mode, row, onClose, onSaved, resour
           </ul>}
           <label>Nova nota<textarea name="note" required maxLength={1000} /></label>
         </div>}
-        {error && <p role="alert" className={`${styles.error} ${styles.wide}`}>{error}</p>}
+        {error && <FeedbackInlineAlert className={`${styles.error} ${styles.wide}`} message={error} />}
         <div className={`${styles.dialogActions} ${styles.wide}`}><button type="button" className={styles.secondary} disabled={pending} onClick={onClose}>Voltar</button><button type="submit" className={mode === 'cancel' ? styles.danger : styles.primary} disabled={pending}>{pending ? 'Processando…' : mode==='archive' ? 'Arquivar' : mode==='pix' ? 'Confirmar Pix simulado' : 'Confirmar'}</button></div>
       </form>
     </DialogContent>

@@ -6,6 +6,7 @@ import { useSupplierTransports } from '@/hooks/supplier/use-supplier-transports'
 import SupplierLayout,{ dateTime,More,SupplierState,statusName } from './supplier-layout';
 import styles from '@/components/admin/catalog/catalog.module.css';
 import { OperationFeedback } from '@/components/ui/list-feedback';
+import { FeedbackInlineAlert } from "@/components/ui/feedback";
 
 export default function SupplierTransports() {
   const transport=useSupplierTransports();
@@ -54,10 +55,10 @@ export default function SupplierTransports() {
         {item&&<label>Cadastro<select name="status" defaultValue={item.status}><option value="ATIVO">Ativo</option><option value="INATIVO">Inativo</option></select></label>}
         {item?.em_uso&&<p className={`${styles.hint} ${styles.wide}`}>A entrega #{item.id_entrega_ativa} ocupa o transporte até o recebimento. Alterar o cadastro não encerra a entrega.</p>}
         <label className={styles.wide}>Observações<textarea name="observacao" maxLength={2000} defaultValue={item?.observacao??''}/></label>
-        {action.error&&<p className={`${styles.error} ${styles.wide}`} role="alert">{action.error}</p>}
+        {action.error&&<FeedbackInlineAlert className={`${styles.error} ${styles.wide}`} message={action.error} />}
         <div className={`${styles.dialogActions} ${styles.wide}`}><button type="button" className={styles.secondary} disabled={action.pending} onClick={transport.close}>Cancelar</button><button type="submit" className={styles.primary} disabled={action.pending || !types.length}>{action.pending?'Salvando…':'Salvar transporte'}</button></div>
       </form>}
-      {dialog?.type!=='form'&&<>{action.error&&<p className={styles.error} role="alert">{action.error}</p>}<div className={styles.dialogActions}><button type="button" className={styles.secondary} disabled={action.pending} onClick={transport.close}>{dialog?.type==='view'?'Fechar':'Cancelar'}</button>{dialog?.type==='status'&&<button type="button" className={styles.primary} disabled={action.pending} onClick={transport.changeStatus}>{action.pending?'Salvando…':'Confirmar'}</button>}</div></>}
+      {dialog?.type!=='form'&&<>{action.error&&<FeedbackInlineAlert className={styles.error} message={action.error} />}<div className={styles.dialogActions}><button type="button" className={styles.secondary} disabled={action.pending} onClick={transport.close}>{dialog?.type==='view'?'Fechar':'Cancelar'}</button>{dialog?.type==='status'&&<button type="button" className={styles.primary} disabled={action.pending} onClick={transport.changeStatus}>{action.pending?'Salvando…':'Confirmar'}</button>}</div></>}
     </DialogContent></Dialog>
   </SupplierLayout>;
 }

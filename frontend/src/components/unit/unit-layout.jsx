@@ -3,6 +3,7 @@
 import { Ticket } from 'lucide-react';
 import styles from './unit.module.css';
 import TablePagination from '@/components/ui/table-pagination';
+import { FeedbackAlert, FeedbackInlineAlert, FeedbackToast } from '@/components/ui/feedback';
 
 export const label = value => String(value ?? '—').replaceAll('_', ' ').toLocaleLowerCase('pt-BR').replace(/^./, letter => letter.toLocaleUpperCase('pt-BR'));
 export const dateTime = value => {
@@ -19,8 +20,11 @@ export default function UnitLayout({ title, description, location, children }) {
   </main>;
 }
 
-export function UnitFeedback({ error, notice }) {
-  return <>{error && <p className={`${styles.message} ${styles.error}`} role="alert">{error}</p>}{notice && <p className={styles.message} role="status">{notice}</p>}</>;
+export function UnitFeedback({ error, notice, floating = false }) {
+  return <>
+    {floating ? <FeedbackAlert message={error} /> : <FeedbackInlineAlert className={styles.message} message={error} />}
+    <FeedbackToast message={notice} />
+  </>;
 }
 
 export function UnitListState({ list, empty }) {

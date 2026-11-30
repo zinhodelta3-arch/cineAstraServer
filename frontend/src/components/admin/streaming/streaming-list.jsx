@@ -12,6 +12,7 @@ import { useTablePreference } from '@/hooks/use-table-preference';
 import StreamingLayout, { StreamingState, dateOnly, dateTime, money, statusName } from './streaming-layout';
 import SubscriptionAdminDialog from './subscription-admin-dialog';
 import styles from '../catalog/catalog.module.css';
+import { FeedbackInlineAlert, FeedbackToast } from "@/components/ui/feedback";
 
 const subscriptions = { title: 'Assinaturas', description: 'Consulte contratos e estados das assinaturas.', statuses: ['ATIVA', 'CANCELADA', 'EXPIRADA', 'PENDENTE'], extra: 'planId' };
 const accesses = { title: 'Acessos', description: 'Acompanhe os direitos de reprodução por filme e cliente.', statuses: ['ATIVO', 'EXPIRADO', 'REVOGADO'], extra: 'filmId' };
@@ -59,7 +60,7 @@ export default function StreamingList({ kind }) {
   }
 
   return <StreamingLayout title={config.title} description={config.description} action={kind === 'subscriptions' && <button type="button" className={styles.primary} onClick={() => setOperation({ mode: 'create' })}><Plus size={16} aria-hidden="true" />Nova assinatura</button>}>
-    {notice && <p className={styles.notice} role="status">{notice}</p>}
+    {notice && <FeedbackToast message={notice} />}
     <section className={styles.panel} aria-labelledby="streaming-records-title"><header className={styles.panelHeader}><div><h2 id="streaming-records-title">{kind === 'subscriptions' ? 'Assinaturas registradas' : 'Acessos registrados'}</h2><p>Ordenados pelos registros mais recentes.</p></div><span className={styles.count}>{list.items.length} carregados</span></header>
       <div className={styles.toolbar}><label className={styles.filter}>Status<select value={status} onChange={event => setStatus(event.target.value)}><option value="">Todos</option>{config.statuses.map(value => <option key={value} value={value}>{statusName(value)}</option>)}</select></label><UserLookupFilter label="Cliente" role="CLIENTE" value={userId} onChange={setUserId} /><label className={styles.filter}>{kind === 'subscriptions' ? 'Plano' : 'Filme'}<select value={extraId} onChange={event => setExtraId(event.target.value)}><option value="">Todos</option>{extraId && !choices.items.some(row => choiceId(row) === extraId) && <option value={extraId}>{kind === 'subscriptions' ? 'Plano' : 'Filme'} #{extraId}</option>}{choices.items.map(row => <option key={choiceId(row)} value={choiceId(row)}>{choiceName(row)} · #{choiceId(row)}</option>)}</select></label>{choices.nextCursor && <button type="button" className={styles.lookupMore} onClick={choices.loadMore} disabled={choices.loadingMore}>{choices.loadingMore ? 'Carregando…' : 'Mais opções'}</button>}{choices.error && <button type="button" className={styles.lookupMore} onClick={choices.reload} title={choices.error}>Recarregar opções</button>}</div>
       {invalid && <p className={styles.error} role="alert">Informe IDs numéricos válidos ou deixe os filtros vazios.</p>}
@@ -81,7 +82,7 @@ export default function StreamingList({ kind }) {
       <DialogContent className={styles.dialog}>
         <DialogTitle className={styles.dialogTitle}>Revogar acesso</DialogTitle>
         <DialogDescription className={styles.dialogDescription}>O acesso de {operation.row.customer} a {operation.row.film} por este registro será revogado. O pedido e seu histórico serão preservados.</DialogDescription>
-        {actionError && <p role="alert" className={styles.error}>{actionError}</p>}
+        {actionError && <FeedbackInlineAlert className={styles.error} message={actionError} />}
         <div className={styles.dialogActions}>
           <button type="button" className={styles.secondary} disabled={pending} onClick={() => setOperation(null)}>Voltar</button>
           <button type="button" className={styles.danger} disabled={pending} onClick={revoke}>{pending ? 'Revogando…' : 'Revogar acesso'}</button>

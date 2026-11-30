@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CreditCard, QrCode } from "lucide-react";
 import usePayment from "@/hooks/cinema/pagamento/use-payment";
 import { useSession } from "@/hooks/auth/use-session";
 import { Button } from "@/components/ui/button";
+import { FeedbackAlert } from "@/components/ui/feedback";
 import PaymentDetails from "./payment-details";
 import PaymentSummary from "./payment-summary";
 import styles from "./payment.module.css";
@@ -49,7 +50,7 @@ function PixPanel({ payment }) {
     {!payment.result?.paymentId && <Button type="button" className="mt-5" onClick={payment.confirmPix} disabled={!payment.ready || payment.pending}>
       {payment.pending ? "Confirmando…" : payment.error ? "Tentar novamente" : "Confirmar Pix"}
     </Button>}
-    {payment.error && <p role="alert" className={styles.error}>{payment.error}</p>}
+    <FeedbackAlert label="Pagamento Pix" message={payment.error} />
     {payment.result && <div role="status" className={styles.paymentResult}>
       <strong>Pedido #{payment.result.orderId}</strong><span>Pagamento: {payment.result.status}</span><span>Pedido: {payment.result.orderStatus}</span>
       {["PAGO", "FINALIZADO"].includes(payment.result.orderStatus) ? <><Link href="/cinema/minhascompras">Ver meus pedidos e ingressos <ArrowRight size={15} /></Link><Link href="/cinema/astrasnack">Começar outro pedido AstraSnack <ArrowRight size={15} /></Link></> :

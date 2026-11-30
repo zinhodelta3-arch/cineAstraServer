@@ -58369,7 +58369,7 @@
             "maxLength": 72,
             "format": "password",
             "writeOnly": true,
-            "description": "Máximo 72 bytes UTF-8; senha nova mínimo 12 caracteres, maiúscula, minúscula, número e símbolo. Confirmação idêntica. Sem truncamento bcrypt."
+            "description": "Máximo 72 bytes UTF-8; senha nova mínimo 8 caracteres, maiúscula, minúscula, número e símbolo. Confirmação idêntica. Sem truncamento bcrypt."
           },
           "passwordConfirmation": {
             "type": "string",
@@ -58377,7 +58377,7 @@
             "maxLength": 72,
             "format": "password",
             "writeOnly": true,
-            "description": "Máximo 72 bytes UTF-8; senha nova mínimo 12 caracteres, maiúscula, minúscula, número e símbolo. Confirmação idêntica. Sem truncamento bcrypt."
+            "description": "Máximo 72 bytes UTF-8; senha nova mínimo 8 caracteres, maiúscula, minúscula, número e símbolo. Confirmação idêntica. Sem truncamento bcrypt."
           },
           "termsVersion": {
             "type": "string",

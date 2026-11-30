@@ -3,6 +3,7 @@ import { maskPhone } from '@/lib/br-fields.mjs';
 import {Button} from '@/components/ui/button';
 import Modal from './modal';
 import Field from './field';
+import { FeedbackInlineAlert } from "@/components/ui/feedback";
 export default function EditProfile({profile,onSave}){
  const s=useEditProfile(profile,onSave);
  return <Modal open={s.open} onOpenChange={s.changeOpen} trigger={<Button variant="outline">Editar perfil</Button>} title="Editar perfil" description="Atualize seus dados de identificação e contato.">
@@ -12,7 +13,7 @@ export default function EditProfile({profile,onSave}){
      <Field label="Telefone (opcional)" id="profile-phone" type="tel" value={s.draft.phone} onChange={e=>s.change('phone',maskPhone(e.target.value))} maxLength={20} disabled={s.pending} autoComplete="tel" placeholder="(11) 99999-9999" />
      <p className="break-words text-sm text-muted-foreground">E-mail da conta · {profile.email}</p>
    </fieldset>
-   {s.error&&<p role="alert" className="text-sm text-destructive">{s.error}</p>}
+   {s.error&&<FeedbackInlineAlert className="text-sm text-destructive" message={s.error} />}
    <div className="flex justify-end gap-3"><Button type="button" variant="outline" disabled={s.pending} onClick={()=>s.changeOpen(false)}>Cancelar</Button><Button type="submit" disabled={s.pending}>{s.pending?'Salvando…':'Salvar perfil'}</Button></div>
   </form>
  </Modal>;

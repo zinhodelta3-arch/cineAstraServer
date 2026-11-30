@@ -6,8 +6,8 @@ import { ApiError } from './ApiError.js';
 export const opaqueToken = () => randomBytes(32).toString('hex');
 export const tokenHash = token => createHash('sha256').update(token).digest();
 export const tokenHexHash = token => tokenHash(token).toString('hex');
-export function passwordPolicy(password, confirmation) {
-    if (typeof password !== 'string' || password !== confirmation || password.length < 12 || Buffer.byteLength(password, 'utf8') > 72 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/\d/.test(password) || !/[^a-zA-Z0-9]/.test(password)) throw ApiError.validacao('Senha ou confirmação inválida', [{ field: 'password', code: 'PASSWORD_POLICY' }]);
+export function passwordPolicy(password, confirmation, minLength = 12) {
+    if (typeof password !== 'string' || password !== confirmation || password.length < minLength || Buffer.byteLength(password, 'utf8') > 72 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/\d/.test(password) || !/[^a-zA-Z0-9]/.test(password)) throw ApiError.validacao('Senha ou confirmação inválida', [{ field: 'password', code: 'PASSWORD_POLICY' }]);
 }
 export async function hashPassword(password, cost) { return bcrypt.hash(password, cost); }
 export async function verifyPassword(password, hash) {

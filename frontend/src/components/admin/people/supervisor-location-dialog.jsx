@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { useAdminVenues } from '@/hooks/admin/use-admin-venues';
 import { peopleRequest } from '@/hooks/admin/use-admin-people';
 import styles from '../catalog/catalog.module.css';
+import { FeedbackInlineAlert } from "@/components/ui/feedback";
 
 export default function SupervisorLocationDialog({ supervisor, onClose, onSaved }) {
   const [current, setCurrent] = useState(null);
@@ -48,9 +49,9 @@ export default function SupervisorLocationDialog({ supervisor, onClose, onSaved 
         {locations.items.map(row => <option key={row.id_local} value={row.id_local}>{row.nome} · {row.cidade}, {row.estado}</option>)}
       </select></label>
       {locations.nextCursor && <button type="button" className={styles.secondary} onClick={locations.loadMore} disabled={locations.loadingMore}>{locations.loadingMore ? 'Carregando…' : 'Mais cinemas'}</button>}
-      {locations.error && <p className={`${styles.error} ${styles.wide}`} role="alert">{locations.error}</p>}
+      {locations.error && <FeedbackInlineAlert className={`${styles.error} ${styles.wide}`} message={locations.error} />}
       <div className={`${styles.dialogActions} ${styles.wide}`}><button type="button" className={styles.secondary} onClick={onClose} disabled={pending}>Cancelar</button><button type="submit" className={styles.primary} disabled={pending || locations.loading || Boolean(locations.error)}>{pending ? 'Salvando…' : 'Salvar vínculo'}</button></div>
     </form>}
-    {error && <p className={styles.error} role="alert">{error}</p>}
+    {error && <FeedbackInlineAlert className={styles.error} message={error} />}
   </DialogContent></Dialog>;
 }

@@ -63,22 +63,25 @@ const topics = [
 ];
 
 const topicPriority = [topics[2], topics[4], topics[1], topics[3]];
-function questionTopic(question) {
-  const text = normalize(question);
-  return topicPriority.find(topic => topic.pattern.test(text))?.id;
-}
+const streamingTopics = [
+  topics[0],
+  { id: 'assinatura', label: 'Assinatura e cobrança', Icon: CreditCard, pattern: /assinatura|cobranca|renovacao|pagamento|plano/ },
+  { id: 'reproducao', label: 'Reprodução e legendas', Icon: Film, pattern: /reprodu|idioma|legenda|miniplayer|assist/ },
+  { id: 'perfis', label: 'Perfis e lista', Icon: UserRound, pattern: /perfil|perfis|progresso|lista/ },
+  { id: 'chamados', label: 'Conta e chamados', Icon: Ticket, pattern: /chamado|suporte|conta|senha|login/ },
+];
 
-function FaqItem({ item, open, onToggle, cinema }) {
+function FaqItem({ item, open, onToggle }) {
   const id = useId();
   return (
-    <div className={cinema ? styles.faqItem : open ? 'bg-muted/35' : undefined} data-open={open || undefined}>
+    <div className={styles.faqItem} data-open={open || undefined}>
       <button
         type="button"
         id={`${id}-button`}
         aria-expanded={open}
         aria-controls={`${id}-panel`}
         onClick={onToggle}
-        className={cinema ? styles.question : "flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 px-3 py-3 text-left transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:px-4"}
+        className={styles.question}
       >
         <span className="min-w-0 break-words text-sm font-semibold sm:text-base">{item.question}</span>
         <svg
@@ -111,15 +114,20 @@ function FaqItem({ item, open, onToggle, cinema }) {
   );
 }
 
-export default function SupportFaq({ query = '', items = [], area, loading, error, retry, cinema = false }) {
+export default function SupportFaq({ query = '', items = [], area, loading, error, retry }) {
   const [openItems, setOpenItems] = useState(() => new Set());
   const [filter, setFilter] = useState(null);
 
   const term = normalize(query);
-  const questions = items.length ? items : area === 'streaming' ? [] : FAQ_ITEMS;
-  const categorized = cinema ? questions.map(item => ({ ...item, topic: questionTopic(item.question) })) : questions;
-  const activeTopics = cinema ? new Set(categorized.map(item => item.topic)) : null;
-  const topic = cinema && filter?.query === query && activeTopics.has(filter.topic) ? filter.topic : 'todos';
+  const streaming = area === 'streaming';
+  const availableTopics = streaming ? streamingTopics : topics;
+  const patterns = streaming ? streamingTopics.slice(1) : topicPriority;
+  const questions = items.length ? items : streaming ? [] : FAQ_ITEMS;
+  const categorized = questions.map(item => ({
+    ...item, topic: patterns.find(topic => topic.pattern.test(normalize(item.question)))?.id,
+  }));
+  const activeTopics = new Set(categorized.map(item => item.topic));
+  const topic = filter?.query === query && activeTopics.has(filter.topic) ? filter.topic : 'todos';
   const filtered = categorized.filter(item =>
     (topic === 'todos' || item.topic === topic)
     && (!term || normalize(`${item.question} ${item.answer}`).includes(term)));
@@ -132,12 +140,12 @@ export default function SupportFaq({ query = '', items = [], area, loading, erro
       return next;
     });
 
-  if (cinema) return (
+  return (
     <section id="support-faq" aria-labelledby="support-faq-title" className={`${styles.wrap} ${styles.faq}`}>
       <nav aria-label="Assuntos de suporte" className={styles.topics}>
         <h2 className={ticketStyles.title}>Assuntos</h2>
         <div className={styles.filters}>
-          {topics.filter(item => item.id === 'todos' || activeTopics.has(item.id)).map(({ id, label, Icon }) => (
+          {availableTopics.filter(item => item.id === 'todos' || activeTopics.has(item.id)).map(({ id, label, Icon }) => (
             <button type="button" key={id} className={styles.filter} aria-controls="support-faq-list"
               aria-pressed={id === topic} onClick={() => setFilter({ query, topic: id })}>
               <Icon size={16} aria-hidden="true" />{label}
@@ -147,44 +155,25 @@ export default function SupportFaq({ query = '', items = [], area, loading, erro
       </nav>
       <div className={styles.answers}>
         <div className={styles.faqHeading}>
-          <h2 id="support-faq-title" className={ticketStyles.title}>Perguntas frequentes</h2>
-          <p className="text-sm text-muted-foreground" role="status">{filtered.length} {filtered.length === 1 ? 'pergunta' : 'perguntas'}</p>
+          <h2 id="support-faq-title" className={ticketStyles.title}>{streaming ? 'Principais dúvidas' : 'Perguntas frequentes'}</h2>
+          {!(streaming && (loading || error)) &&
+            <p className="text-sm text-muted-foreground" role="status">{filtered.length} {filtered.length === 1 ? 'pergunta' : 'perguntas'}</p>}
         </div>
         <div id="support-faq-list" className={styles.questions}>
-          {filtered.map(item => <FaqItem key={item.question} item={item} cinema
-            open={openItems.has(item.question)} onToggle={() => toggle(item.question)} />)}
-          {!filtered.length && <p className="py-4 text-sm text-muted-foreground">
-            Nenhuma pergunta encontrada. Tente outro termo ou selecione Todos os assuntos.
-          </p>}
+          {streaming && loading ? (
+            <p role="status" className="py-4 text-sm text-muted-foreground">Carregando dúvidas do Streaming…</p>
+          ) : streaming && error ? (
+            <div className="py-4 text-sm" role="alert">Não foi possível carregar as dúvidas. <button type="button" className="min-h-10 font-semibold text-primary underline" onClick={retry}>Tentar novamente</button></div>
+          ) : filtered.length ? filtered.map(item => (
+            <FaqItem key={item.question} item={item} open={openItems.has(item.question)} onToggle={() => toggle(item.question)} />
+          )) : (
+            <p className="py-4 text-sm text-muted-foreground">{streaming
+              ? 'Nenhuma dúvida encontrada para esta pesquisa.'
+              : 'Nenhuma pergunta encontrada. Tente outro termo ou selecione Todos os assuntos.'}</p>
+          )}
         </div>
       </div>
     </section>
   );
 
-  return (
-    <section id="support-faq" aria-labelledby="support-faq-title" className="mx-auto w-full max-w-[1120px]">
-      <h2 id="support-faq-title" className="text-xl font-bold sm:text-2xl">Principais dúvidas</h2>
-
-      {area === 'streaming' && loading ? (
-        <p role="status" className="mt-4 text-sm text-muted-foreground">Carregando dúvidas do Streaming…</p>
-      ) : area === 'streaming' && error ? (
-        <div className="mt-4 text-sm" role="alert">Não foi possível carregar as dúvidas. <button type="button" className="min-h-10 font-semibold text-primary underline" onClick={retry}>Tentar novamente</button></div>
-      ) : filtered.length === 0 ? (
-        <p role="status" className="mt-4 text-sm text-muted-foreground">
-          Nenhuma dúvida encontrada para esta pesquisa.
-        </p>
-      ) : (
-        <div className="mt-3 divide-y divide-border rounded-xl border border-border bg-card">
-          {filtered.map(item => (
-            <FaqItem
-              key={item.question}
-              item={item}
-              open={openItems.has(item.question)}
-              onToggle={() => toggle(item.question)}
-            />
-          ))}
-        </div>
-      )}
-    </section>
-  );
 }

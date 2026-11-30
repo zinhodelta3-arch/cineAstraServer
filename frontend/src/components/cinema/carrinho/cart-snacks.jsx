@@ -7,6 +7,7 @@ import ProductPrice from '../astrasnack/product-price';
 import ProductImage from '../astrasnack/product-image';
 import ListStatus from '../home/list-status';
 import styles from './cart-layout.module.css';
+import { FeedbackAlert, FeedbackToast } from "@/components/ui/feedback";
 
 const views = [
   { value: 'suggestions', label: 'Sugestões' },
@@ -52,8 +53,8 @@ export default function CartSnacks({ session, coupon, enabled, ticketItems = [] 
       </div>}
       {view==='suggestions' && !loading && !failed && !shown.length && <p className="mt-3 text-sm text-muted-foreground">Nenhum complemento disponível nesta unidade agora.</p>}
       {shown.length > 0 && !session.loading && !session.user && <Link href="/auth/login" className="mt-3 inline-block text-sm font-semibold text-primary underline">Entrar para adicionar</Link>}
-      {error && <p className="mt-3 text-sm text-destructive" role="alert">{error}</p>}
-      {notice && <p className="mt-3 text-sm font-semibold text-primary" role="status">{notice}</p>}
+      {error && <FeedbackAlert message={error} />}
+      {notice && <FeedbackToast message={notice} />}
       {shown.length > 0 && <ul className={styles.snackList}>
         {shown.map(product => <li className={styles.snackRow} key={product.id}>
           <div className={styles.snackItem}>

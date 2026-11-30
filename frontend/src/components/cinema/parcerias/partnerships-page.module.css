@@ -1,0 +1,182 @@
+.page {
+  --rule: color-mix(in oklab, var(--primary) 28%, var(--border));
+  --marquee: color-mix(in oklab, var(--card) 88%, var(--accent));
+  width: min(100% - 32px, 1280px);
+  margin-inline: auto;
+  padding-block: clamp(22px, 3.5vw, 42px) clamp(40px, 5vw, 64px);
+  color: var(--foreground);
+}
+
+.page :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.marquee {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--marquee);
+}
+
+.marquee::before {
+  display: block;
+  height: 22px;
+  border-bottom: 1px solid var(--rule);
+  background-color: color-mix(in oklab, var(--background) 80%, var(--card));
+  background-image: radial-gradient(circle, var(--primary) 0 2px, color-mix(in oklab, var(--primary) 56%, transparent) 2.4px, transparent 5.2px);
+  background-position: center;
+  background-size: 24px 22px;
+  content: "";
+}
+
+.marqueeCopy { padding: clamp(17px, 2vw, 24px) clamp(19px, 4vw, 52px) clamp(19px, 2vw, 25px); }
+.marqueeCopy h1 {
+  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+  font-weight: 850;
+  line-height: .99;
+  letter-spacing: -.025em;
+}
+.marqueeCopy h1 span { color: var(--primary); }
+.marqueeCopy p { max-width: 64ch; margin-top: 12px; color: var(--muted-foreground); }
+
+.marqueePhoto {
+  height: clamp(86px, 10vw, 135px);
+  border-top: 1px solid var(--rule);
+  background: linear-gradient(0deg, #2609084d, transparent 70%), url("/parcerias/sala-cinema.jpg") center 76% / cover;
+}
+
+.feature, .lower { margin-top: clamp(27px, 3vw, 38px); }
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 13px;
+  font-size: clamp(1.625rem, 3vw, 1.875rem);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.sectionHeading::after {
+  flex: 1 0 16px;
+  border-top: 1px dashed var(--rule);
+  content: "";
+}
+
+.ticket {
+  --stub-start: 69%;
+  display: grid;
+  grid-template-columns: minmax(0, 69fr) minmax(0, 31fr);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--card);
+  mask: radial-gradient(circle at var(--stub-start) top, transparent 11px, #000 12px),
+    radial-gradient(circle at var(--stub-start) bottom, transparent 11px, #000 12px);
+  mask-composite: intersect;
+}
+
+.ticketCopy { padding: clamp(20px, 2.7vw, 33px); }
+.partnerBrand { display: flex; align-items: center; gap: 11px; margin-bottom: 13px; font-weight: 750; }
+
+.partnerBrand span {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border: 1px solid #9862a5;
+  border-radius: 8px;
+  background: #552167;
+  color: #fff0ff;
+  font-size: 20px;
+  letter-spacing: -.05em;
+}
+
+.ticketCopy h3 {
+  font-size: clamp(2.45rem, 4.7vw, 4.45rem);
+  font-weight: 850;
+  line-height: 1.04;
+  letter-spacing: -.02em;
+}
+.ticketCopy p { max-width: 60ch; margin-top: 10px; color: var(--muted-foreground); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 19px; margin-top: 18px; }
+.primary, .secondary, .partnerCopy a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.primary {
+  padding: 8px 14px;
+  border-radius: 7px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 800;
+}
+.primary:hover { background: color-mix(in oklab, var(--primary) 90%, var(--foreground)); }
+.secondary, .partnerCopy a { text-decoration: underline; text-underline-offset: 4px; font-size: .875rem; }
+.secondary:hover, .partnerCopy a:hover { color: var(--primary); }
+
+.stub {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 7px;
+  padding: 23px;
+  border-inline-start: 1px dashed #b083a9;
+  background: linear-gradient(#31143bb8, #31143bf6), url("/parcerias/tela-cinema.jpg") center / cover, #351543;
+  color: #ffefff;
+  text-align: center;
+}
+.stub small { padding: 3px 9px; border: 1px solid #ad7da9; border-radius: 4px; color: #ffe8fc; font-weight: 750; }
+.stub strong { font-size: clamp(2.7rem, 6.1vw, 5.65rem); font-weight: 850; line-height: 1.04; }
+.stub p { color: #f0d4ee; font-size: .875rem; }
+
+.lower { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: start; gap: clamp(22px, 3vw, 34px); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 13px; }
+.filters button { min-height: 44px; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 6px; cursor: pointer; }
+.filters button:hover, .filters button[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); }
+.partnerList { display: grid; gap: 10px; }
+.partnerCard {
+  display: grid;
+  grid-template-columns: minmax(72px, 122px) minmax(0, 1fr);
+  min-height: 112px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--card);
+}
+.partnerMedia { position: relative; display: grid; place-items: center; background: var(--marquee); color: var(--primary); }
+.partnerMedia > img { position: absolute; inset: 0; }
+.partnerCopy { min-width: 0; padding: 16px 20px; overflow-wrap: anywhere; }
+.partnerCopy h3 { font-size: 1.56rem; line-height: 1.07; font-weight: 800; }
+.partnerCopy p { margin-top: 6px; color: var(--muted-foreground); font-size: .875rem; white-space: pre-wrap; }
+.partnerCopy .tag { margin: 0 0 4px; color: var(--primary); }
+.partnerCopy a { color: var(--primary); }
+
+.conditions { scroll-margin-top: 150px; }
+.conditions details { border-bottom: 1px solid var(--rule); }
+.conditions summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 4px 8px 0;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+.conditions summary::-webkit-details-marker { display: none; }
+.conditions summary svg { flex: none; color: var(--primary); }
+.conditions details[open] summary svg { transform: rotate(180deg); }
+.conditions summary:hover { color: var(--primary); }
+.conditions details p { padding-bottom: 13px; color: var(--muted-foreground); font-size: .875rem; }
+.conditions > a { margin-top: 5px; }
+
+@media (min-width: 851px) { .page { width: min(100% - 96px, 1280px); } }
+@media (max-width: 640px) {
+  .marqueeCopy p { font-size: .875rem; }
+  .ticket, .lower { grid-template-columns: minmax(0, 1fr); }
+  .ticket { mask: none; }
+  .stub { border-inline-start: 0; border-top: 1px dashed #b083a9; padding: 15px 15px 18px; }
+  .stub strong { font-size: 3.6rem; }
+  .partnerCard { grid-template-columns: 94px minmax(0, 1fr); }
+}

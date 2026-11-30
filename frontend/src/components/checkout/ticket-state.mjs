@@ -1,7 +1,7 @@
 export const TICKET_TYPES = [
   { id: "inteira", name: "Inteira", label: "O cinema é para todo mundo.", price: 4000, code: "INT", category: "regular", description: "Entrada pelo valor integral, sem necessidade de comprovar um benefício." },
   { id: "meia", name: "Meia-entrada", label: "Seu direito, sua próxima sessão.", price: 2000, code: "MEI", category: "half", description: "Selecione esta opção se você tem direito à meia entrada. Leve um documento válido que comprove seu benefício e consulte as condições do cinema." },
-  { id: "nubank", name: "Meia Nubank (simulada)", label: "Benefício de demonstração.", price: 1800, code: "NUB", category: "half", partner: true, description: "Benefício simulado com o mesmo valor da meia-entrada. Aplicam-se a declaração e a conferência do comprovante na entrada." },
+  { id: "nubank", name: "Meia Nubank", label: "Benefício de demonstração.", price: 1800, code: "NUB", category: "half", partner: true, description: "Benefício simulado com o mesmo valor da meia-entrada. Aplicam-se a declaração e a conferência do comprovante na entrada." },
 ];
 
 export const brl = (cents) => (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

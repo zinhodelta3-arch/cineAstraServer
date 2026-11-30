@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ResumoCompra from "@/components/cinema/card/resumocompra";
 import SocialImpact from "./social-impact";
+import { FeedbackAlert, FeedbackInlineAlert, FeedbackToast } from "@/components/ui/feedback";
 import styles from "./payment.module.css";
 
 export default function PaymentSummary({ payment, method, draftId }) {
@@ -32,7 +33,9 @@ export default function PaymentSummary({ payment, method, draftId }) {
       <label className={styles.acceptance}><input type="checkbox" checked={accepted} onChange={event => setAccepted(event.target.checked)} />Li e aceito a oferta, os termos e a política de privacidade.</label>
     </div>}
     {method && !accepted && offer && <p className={styles.error}>Aceite a oferta na <Link href={draftId ? `/cinema/pagamento?draft=${draftId}` : "/cinema/pagamento"} className={styles.inlineLink}>seleção de pagamento</Link> para continuar.</p>}
-    {isCard && error && <p role="alert" className={styles.error}>{error}</p>}
+    {isCard && <FeedbackAlert label="Pagamento" message={error} />}
+    {isCard && <FeedbackInlineAlert message={payment.formError} />}
+    <FeedbackToast message={paid ? "Pagamento confirmado." : ""} />
     {isCard && result && <div role="status" className={styles.paymentResult}><strong>Pedido #{result.orderId}</strong><span>Pagamento: {result.status}</span><span>Pedido: {result.orderStatus}</span>{["PAGO", "FINALIZADO"].includes(result.orderStatus) ? <><Link href="/cinema/minhascompras">Ver meus pedidos e ingressos <ArrowRight size={15} /></Link><Link href="/cinema/astrasnack">Começar outro pedido AstraSnack <ArrowRight size={15} /></Link></> : result.paymentId && <Button type="button" variant="outline" disabled={pending || checkingPayment} onClick={() => refreshPayment(result.paymentId)}>Atualizar status</Button>}{pollingPaused && <p>As consultas automáticas foram pausadas. Use Atualizar status para consultar o pedido.</p>}</div>}
   </ResumoCompra>;
 }

@@ -11,6 +11,7 @@ import { salesRequest, useAdminSales } from '@/hooks/admin/use-admin-sales';
 import SalesLayout, { SalesState, dateTime, money, statusName } from './sales-layout';
 import SalesActionsDialog from './sales-actions-dialog';
 import styles from '../catalog/catalog.module.css';
+import { FeedbackInlineAlert, FeedbackToast } from "@/components/ui/feedback";
 
 const stages = {
   pending: { title: 'Pendentes', statuses: ['EM_ANALISE','RECEBIDA','ENVIADA'], empty: 'Nenhuma solicitação pendente.' },
@@ -89,7 +90,7 @@ export default function RefundsAdmin() {
   }
 
   return <SalesLayout title="Reembolsos" description="Analise solicitações e acompanhe a devolução pelo meio de pagamento original.">
-    {notice && <p className={styles.notice} role="status">{notice}</p>}
+    {notice && <FeedbackToast message={notice} />}
     <section className={styles.panel} aria-labelledby="refund-list-title">
       <header className={styles.panelHeader}><h2 id="refund-list-title">Solicitações {stages[stage].title.toLowerCase()}</h2>
         <Link className={styles.secondary} href="/admin/vendas">Iniciar pelo pedido</Link>
@@ -155,7 +156,7 @@ export default function RefundsAdmin() {
       {['RECEBIDA','ENVIADA'].includes(detail?.status)&&<button type="button" className={styles.secondary} disabled={pending} onClick={reconcile}>{pending?'Consultando…':'Consultar provedor'}</button>}
       {detail&&!detail.archivedAt&&stages.closed.statuses.includes(detail.status)&&<button type="button" className={styles.secondary}
         onClick={()=>{close();setArchiving(detail);}}>Arquivar solicitação</button>}
-      {error && <p className={styles.error} role="alert">{error}</p>}
+      {error && <FeedbackInlineAlert className={styles.error} message={error} />}
     </DialogContent></Dialog>
     {archiving&&<SalesActionsDialog resource="refunds" mode="archive" row={archiving} onClose={()=>setArchiving(null)}
       onSaved={message=>{setArchiving(null);setNotice(message);list.reload();}} />}

@@ -2,6 +2,7 @@
 
 import useStreamingProfiles from "@/hooks/streaming/profiles/use-streaming-profiles";
 import { Button } from "@/components/ui/button";
+import { FeedbackAlert, FeedbackInlineAlert } from "@/components/ui/feedback";
 import { MAX_PROFILES } from "./profile-data";
 import StreamingAvatar from "./streaming-avatar";
 import ProfileIcon from "./profile-icon";
@@ -11,7 +12,7 @@ import ProfileGrid from "./profile-grid";
 import "./profiles.css";
 
 export default function ProfilesClient({ onSelectProfile, showHeader = true }) {
-  const { profiles, ready, loadError, reload, managing, editor, deleting, deleteError, notice, activeId, entering, logoAvailable, pageRef, returnFocus, manageRef, openEditor, save, remove, select, toggleManaging, closeEditor, dismissNotice, logoFailed, requestDelete, cancelDelete } = useStreamingProfiles(onSelectProfile);
+  const { profiles, ready, loadError, reload, managing, editor, deleting, deleteError, selectionError, activeId, entering, logoAvailable, pageRef, returnFocus, manageRef, openEditor, save, remove, select, toggleManaging, closeEditor, logoFailed, requestDelete, cancelDelete } = useStreamingProfiles(onSelectProfile);
   return <main ref={pageRef} className={`sp-root sp-page ${managing ? "sp-managing" : ""}`}>
     <div className="sp-grain" aria-hidden="true" /><div className="sp-orbit sp-orbit-one" aria-hidden="true" /><div className="sp-orbit sp-orbit-two" aria-hidden="true" />
     {showHeader && <header className="sp-header"><a href="/streaming/home" className="sp-brand" aria-label="CineAstra, página inicial">{logoAvailable ? <img src="/CineAstras.png" alt="CineAstra" onError={logoFailed} /> : <><ProfileIcon name="star" /><span>Cine<span>Astra</span></span></>}<span className="sp-brand-divider" /><span className="sp-brand-streaming">STREAMING</span></a><div className="sp-header-tag"><span /> A SUA SESSÃO COMEÇA AQUI</div></header>}
@@ -26,10 +27,10 @@ export default function ProfilesClient({ onSelectProfile, showHeader = true }) {
       <p className="sp-personal-note">{entering ? "Preparando sua próxima sessão..." : "Cada perfil guarda seu próprio jeito de viver o cinema."}</p>
     </section>
     <footer className="sp-footer"><span>CINEASTRA <span className="sp-footer-star">✦</span> ALÉM DA TELA</span><div className="sp-footer-perf" aria-hidden="true" /><span>SUA HISTÓRIA. SEU PLAY.</span></footer>
-    <div className={`sp-toast ${notice ? "is-visible" : ""}`} role="status" aria-live="polite">{notice && <><ProfileIcon name="film" /><span>{notice}</span><button className="sp-icon-button" aria-label="Fechar aviso" onClick={dismissNotice}><ProfileIcon name="close" /></button></>}</div>
+    <FeedbackAlert label="Perfis do Streaming" message={selectionError} />
     {editor && <ProfileEditor key={editor === "new" ? "new" : editor.id} profile={editor === "new" ? null : editor} profiles={profiles} onClose={closeEditor} onSave={save} returnFocus={returnFocus} onDelete={requestDelete} />}
     {deleting && <Modal open small title="Fim dessa história?" description={`Deseja excluir o perfil ${deleting.name}? As preferências e o histórico deste perfil serão removidos. Essa ação não pode ser desfeita.`} returnFocus={manageRef} onClose={cancelDelete}>
-      <div className="sp-delete-profile"><StreamingAvatar avatar={deleting.avatar} /><div><strong>{deleting.name}</strong><span>Perfil do streaming</span></div><ProfileIcon name="trash" /></div><p className="sp-error" role="alert">{deleteError}</p><div className="sp-dialog-actions"><Button type="button" className="sp-btn sp-btn-outline" variant="outline" onClick={cancelDelete}>Manter perfil</Button><Button type="button" className="sp-btn sp-btn-destructive" variant="destructive" onClick={remove}><ProfileIcon name="trash" /> Sim, excluir perfil</Button></div>
+      <div className="sp-delete-profile"><StreamingAvatar avatar={deleting.avatar} /><div><strong>{deleting.name}</strong><span>Perfil do streaming</span></div><ProfileIcon name="trash" /></div><FeedbackInlineAlert message={deleteError} /><div className="sp-dialog-actions"><Button type="button" className="sp-btn sp-btn-outline" variant="outline" onClick={cancelDelete}>Manter perfil</Button><Button type="button" className="sp-btn sp-btn-destructive" variant="destructive" onClick={remove}><ProfileIcon name="trash" /> Sim, excluir perfil</Button></div>
     </Modal>}
   </main>;
 }

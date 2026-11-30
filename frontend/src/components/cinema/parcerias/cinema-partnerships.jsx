@@ -1,63 +1,107 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight, Handshake } from "lucide-react";
+import { ArrowRight, ChevronDown, Handshake } from "lucide-react";
 import Link from "next/link";
 import LoadingImage from "@/components/ui/loading-image";
 import ListStatus from "@/components/cinema/home/list-status";
 import useCinemaPartnerships from "@/hooks/cinema/parcerias/use-cinema-partnerships";
-import styles from "../ticket.module.css";
+import typography from "../ticket.module.css";
+import styles from "./partnerships-page.module.css";
 
-const choice = "min-h-11 min-w-0 rounded-md border border-border px-3 py-2 text-start text-sm transition-colors hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const questions = [
+  ["Onde escolho a Meia Nubank?", "Escolha um filme, uma sessão e os assentos. Na etapa de tipos de ingresso, selecione Meia Nubank (simulada) quando a opção estiver disponível."],
+  ["Qual é o valor do ingresso?", "O valor é igual ao da meia-entrada da sessão. Confira o preço no resumo da compra."],
+  ["Como funciona a comprovação?", "No fluxo simulado do CineAstra, você declara a elegibilidade na compra. A conferência do comprovante é feita na entrada do cinema."],
+];
 
 export default function CinemaPartnerships() {
   const { list, category, setCategory, categories, benefits } = useCinemaPartnerships();
-  const [selectedId, setSelectedId] = useState(null);
-  const selected = benefits.find(item => item.id === selectedId) ?? benefits[0];
 
   return (
-    <main className="mx-auto min-h-[65svh] max-w-6xl px-5 py-10 text-foreground sm:px-8 sm:py-14">
-      <header className="max-w-2xl border-b border-dashed border-border pb-5">
-        <h1 className={`${styles.title} text-5xl font-bold sm:text-6xl`}>Parcerias</h1>
-        <p className="mt-3 text-muted-foreground">Conheça os parceiros atuais e confira as condições de cada parceria.</p>
+    <main className={styles.page}>
+      <header className={styles.marquee}>
+        <div className={styles.marqueeCopy}>
+          <h1 className={typography.title}>Parcerias <span>e benefícios</span></h1>
+          <p>Confira as vantagens em ingressos e bomboniere e saiba como aproveitar cada uma.</p>
+        </div>
+        <div className={styles.marqueePhoto} aria-hidden="true" />
       </header>
-      {categories.length > 1 && <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Categorias das parcerias">
-        {[null, ...categories].map(item => <button type="button" key={item ?? "all"} className={choice} aria-pressed={category === item}
-          onClick={() => { setCategory(item); setSelectedId(null); }}>{item ?? "Todas"}</button>)}
-      </div>}
-      {selected && <div className={`mt-6 grid min-w-0 items-start gap-5 ${benefits.length > 1 ? "md:grid-cols-[minmax(12rem,1fr)_minmax(0,2.6fr)]" : ""}`}>
-        {benefits.length > 1 && <section aria-labelledby="partners-list-title" className="min-w-0">
-          <h2 id="partners-list-title" className="mb-3 font-semibold">Parceiros atuais</h2>
-          <ul className="flex flex-wrap gap-2 md:grid">
-            {benefits.map(item => <li key={item.id} className="min-w-0">
-              <button type="button" className={`${choice} w-full break-words`} aria-controls="partner-detail"
-                aria-pressed={item.id === selected.id} onClick={() => setSelectedId(item.id)}>{item.title}</button>
-            </li>)}
-          </ul>
-        </section>}
-        <article id="partner-detail" aria-labelledby="active-partner-title" aria-live="polite"
-          className={`${styles.ticket} min-w-0 overflow-hidden`}>
-          {selected.image && <LoadingImage src={selected.image} alt={selected.imageAlt ?? ""} className="aspect-[2/1] max-h-64 w-full object-cover" />}
-          <div className="px-5 py-6 sm:px-8 sm:py-8">
-            {!selected.image && <Handshake size={28} className="mb-4 text-primary" aria-hidden="true" />}
-            {selected.tag && <p className="mb-2 text-sm font-semibold text-primary">{selected.tag}</p>}
-            <h2 id="active-partner-title" className={`${styles.title} break-words text-4xl font-bold sm:text-5xl`}>{selected.title}</h2>
-            {selected.summary && <p className="mt-3 max-w-[65ch] whitespace-pre-wrap break-words leading-relaxed text-muted-foreground">{selected.summary}</p>}
-            {selected.description && <p className="mt-3 max-w-[65ch] whitespace-pre-wrap break-words leading-relaxed">{selected.description}</p>}
-          </div>
-          {selected.href && <>
-            <div className={styles.tear} aria-hidden="true" />
-            <div className={`${styles.stub} px-5 py-3 sm:px-8`}>
-              <a href={selected.href} className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4"
-                {...(selected.href.startsWith("https://") && { target: "_blank", rel: "noopener noreferrer" })}>
-                {selected.ctaLabel || "Conhecer parceria"} <ArrowRight size={16} aria-hidden="true" />
-              </a>
+
+      <section className={styles.feature} aria-labelledby="partnerships-featured">
+        <h2 className={`${typography.title} ${styles.sectionHeading}`} id="partnerships-featured">Em destaque</h2>
+        <article className={styles.ticket}>
+          <div className={styles.ticketCopy}>
+            <div className={styles.partnerBrand}><span aria-hidden="true">nu</span>Nubank</div>
+            <h3 className={typography.title}>Meia Nubank</h3>
+            <p>Na compra da sessão, escolha Meia Nubank para pagar o mesmo valor da meia-entrada.</p>
+            <div className={styles.actions}>
+              <Link className={styles.primary} href="/cinema/filmes">
+                Ver filmes e sessões <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <a className={styles.secondary} href="#como-funciona">Como usar</a>
             </div>
-          </>}
+          </div>
+          <div className={styles.stub}>
+            <small>Benefício simulado</small>
+            <strong className={typography.title}>Meia</strong>
+            <p>Mesmo preço da meia-entrada</p>
+          </div>
         </article>
-      </div>}
-      <ListStatus list={list} empty="Nenhuma parceria publicada no momento." more="Carregar mais parcerias" />
-      <Link href="/cinema/suporte" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">Falar com o CineAstra</Link>
+      </section>
+
+      <div className={styles.lower}>
+        <section aria-labelledby="partnerships-others">
+          <h2 className={`${typography.title} ${styles.sectionHeading}`} id="partnerships-others">Outros parceiros</h2>
+          {categories.length > 1 && (
+            <div className={styles.filters} role="group" aria-label="Categorias das parcerias">
+              {[null, ...categories].map(item => (
+                <button key={item ?? "all"} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>
+                  {item ?? "Todas"}
+                </button>
+              ))}
+            </div>
+          )}
+          {benefits.length > 0 && (
+            <ul className={styles.partnerList}>
+              {benefits.map(item => {
+                const image = item.image || (item.slug === "aurora-alimentos" ? "/parcerias/pipoca.jpg" : null);
+                return (
+                  <li key={item.id}>
+                    <article className={styles.partnerCard}>
+                      <div className={styles.partnerMedia}>
+                        {image
+                          ? <LoadingImage src={image} alt={item.imageAlt ?? ""} className="size-full object-cover" />
+                          : <Handshake size={26} aria-hidden="true" />}
+                      </div>
+                      <div className={styles.partnerCopy}>
+                        {item.tag && <p className={styles.tag}>{item.tag}</p>}
+                        <h3 className={typography.title}>{item.title}</h3>
+                        {item.summary && <p>{item.summary}</p>}
+                        {item.description && <p>{item.description}</p>}
+                        {item.href && <a href={item.href} {...(item.href.startsWith("https://") && { target: "_blank", rel: "noopener noreferrer" })}>
+                          {item.ctaLabel || "Conhecer parceria"} <ArrowRight size={15} aria-hidden="true" />
+                        </a>}
+                      </div>
+                    </article>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <ListStatus list={list} empty="Nenhuma outra parceria publicada no momento." more="Carregar mais parcerias" />
+        </section>
+
+        <section className={styles.conditions} id="como-funciona" aria-labelledby="partnerships-instructions">
+          <h2 className={`${typography.title} ${styles.sectionHeading}`} id="partnerships-instructions">Como usar a Meia Nubank</h2>
+          {questions.map(([question, answer], index) => (
+            <details key={question} open={index === 0 || undefined}>
+              <summary>{question}<ChevronDown size={16} aria-hidden="true" /></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+          <Link className={styles.secondary} href="/cinema/suporte">Falar com o CineAstra</Link>
+        </section>
+      </div>
     </main>
   );
 }

@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useSyncExternalStore } from "react";
 import { useCart } from "@/components/cart/cart-provider";
+import { FeedbackAlert } from "@/components/ui/feedback";
 
 const storageKey = "cineastra:cinema-location";
 const changeEvent = "cineastra-cinema-location-change";
@@ -58,7 +59,8 @@ export function CinemaLocationProvider({ children }) {
   }
 
   return (
-    <CinemaLocationContext.Provider value={{ location, ready: snapshot !== null, selectCinema, cartNotice }}>
+    <CinemaLocationContext.Provider value={{ location, ready: snapshot !== null, selectCinema }}>
+      <FeedbackAlert label="Carrinho" tone="warning" message={cartNotice} />
       {children}
     </CinemaLocationContext.Provider>
   );

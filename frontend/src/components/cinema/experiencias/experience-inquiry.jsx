@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Button, buttonVariants } from '@/components/ui/button';
+import { FeedbackAlert } from '@/components/ui/feedback';
 import { useSession } from '@/hooks/auth/use-session';
 import { usePublicList } from '@/hooks/cinema/home/use-public-list';
 import { useExperienceDetails } from '@/hooks/cinema/experiencias/use-cinema-experiences';
@@ -138,7 +139,7 @@ export default function ExperienceInquiry({ initialFormat }) {
           </fieldset>
           <div className={styles.tear} aria-hidden="true" />
           <div className={`${styles.stub} px-5 py-5 sm:px-8`}>
-            {error && <p role="alert" className="mb-3 text-sm text-destructive">{error}</p>}
+            <FeedbackAlert label="Experiências" message={error} />
             {session.loading ? <p role="status" className="text-sm">Consultando sua conta…</p> : session.user?.role === 'CLIENTE' ?
               <Button type="submit" disabled={pending || (!custom && !detail.item)} className="min-h-11 w-full px-4 sm:w-auto">
                 {pending ? 'Enviando…' : 'Enviar solicitação'} <ArrowRight size={16} aria-hidden="true" />

@@ -7,6 +7,7 @@ import { useAdminVenues } from '@/hooks/admin/use-admin-venues';
 import { supplyRequest, useAdminSupply, useSupplyActions } from '@/hooks/admin/use-admin-supply';
 import SupplyLayout, { SupplyState } from './supply-layout';
 import styles from '../catalog/catalog.module.css';
+import { FeedbackInlineAlert, FeedbackToast } from "@/components/ui/feedback";
 
 const km = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
 
@@ -54,7 +55,7 @@ export default function LogisticsRoutesAdmin() {
 
   return <SupplyLayout title="Rotas de entrega" description="Cadastre a distância e o tempo médio de viagem entre os locais."
     action={<button type="button" className={styles.primary} onClick={() => actions.open('form')}><Plus size={16} aria-hidden="true" /> Nova rota</button>}>
-    {actions.notice && <p className={styles.notice} role="status">{actions.notice}</p>}
+    {actions.notice && <FeedbackToast message={actions.notice} />}
     <section className={styles.panel} aria-labelledby="logistics-routes-title">
       <header className={styles.panelHeader}><div>
         <h2 id="logistics-routes-title">Rotas cadastradas</h2>
@@ -92,7 +93,7 @@ export default function LogisticsRoutesAdmin() {
         </DialogDescription>
         {changingStatus ? <>
           <p>{archiving ? 'A rota deixa de gerar previsões para novos envios. O histórico de entregas é preservado.' : 'A rota volta a gerar previsões para novos envios.'}</p>
-          {actions.error && <p className={styles.error} role="alert">{actions.error}</p>}
+          {actions.error && <FeedbackInlineAlert className={styles.error} message={actions.error} />}
           <div className={styles.dialogActions}>
             <button type="button" className={styles.secondary} onClick={actions.close} disabled={actions.pending}>Cancelar</button>
             <button type="button" className={styles.primary} onClick={changeStatus} disabled={actions.pending}>
@@ -119,7 +120,7 @@ export default function LogisticsRoutesAdmin() {
           {!item && <SupplyState list={locations} noun="locais" empty="Nenhum local encontrado." />}
           {!item && locations.nextCursor && <button type="button" className={styles.secondary}
             onClick={locations.loadMore} disabled={locations.loadingMore}>Carregar mais locais</button>}
-          {actions.error && <p className={styles.error} role="alert">{actions.error}</p>}
+          {actions.error && <FeedbackInlineAlert className={styles.error} message={actions.error} />}
           <div className={styles.dialogActions}>
             <button type="button" className={styles.secondary} onClick={actions.close} disabled={actions.pending}>Cancelar</button>
             <button type="submit" className={styles.primary} disabled={actions.pending || (!item && available.length < 2)}>

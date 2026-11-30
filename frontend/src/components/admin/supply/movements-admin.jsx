@@ -9,6 +9,7 @@ import { supplyRequest, useAdminSupply, useSupplyActions } from '@/hooks/admin/u
 import { useAdminVenues } from '@/hooks/admin/use-admin-venues';
 import styles from '../catalog/catalog.module.css';
 import SupplyLayout, { SupplyState, dateTime } from './supply-layout';
+import { FeedbackToast } from "@/components/ui/feedback";
 
 const types = { ENTRADA: 'Entrada', SAIDA: 'Saída', AJUSTE: 'Ajuste', PERDA: 'Perda', DEVOLUCAO: 'Devolução' };
 const title = { create: 'Nova movimentação', edit: 'Corrigir movimentação', reverse: 'Estornar movimentação' };
@@ -84,7 +85,7 @@ export default function MovementsAdmin() {
 
   return <SupplyLayout title="Movimentações" description="Consulte o histórico de estoque por cinema e corrija lançamentos manuais."
     action={<button type="button" className={styles.primary} onClick={() => actions.open('create')}><Plus size={16} aria-hidden="true" />Nova movimentação</button>}>
-    {actions.notice && <p className={styles.notice} role="status">{actions.notice}</p>}
+    {actions.notice && <FeedbackToast message={actions.notice} />}
     <section className={styles.panel} aria-label="Histórico de movimentações">
       <div className={styles.toolbar}><label className={styles.filter}>Cinema<select value={venue} onChange={event => setVenue(event.target.value)}><option value="">Todos os cinemas</option>{venueList.items.map(row => <option key={row.id_local} value={row.id_local}>{row.nome}</option>)}</select></label>
         {venueList.nextCursor && <button type="button" className={styles.secondary} onClick={venueList.loadMore} disabled={venueList.loadingMore}>Mais cinemas</button>}

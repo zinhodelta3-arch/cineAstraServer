@@ -1,5 +1,6 @@
 "use client";
 import { copyText } from "@/lib/copy-text.mjs";
+import { FeedbackAlert, showFeedbackToast } from "@/components/ui/feedback";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -37,9 +38,10 @@ export default function MoviePerformanceTable({ items = [], loading, error, retr
   const pagination = useLocalPagination(filtered, { initialPageSize: 5, loading });
 
   async function copyLink(href) {
+    setMessage("");
     try {
       await copyText(new URL(href, window.location.origin).href);
-      setMessage("Link do filme copiado.");
+      showFeedbackToast("Link do filme copiado.");
     } catch {
       setMessage("Não foi possível copiar o link.");
     }
@@ -71,6 +73,6 @@ export default function MoviePerformanceTable({ items = [], loading, error, retr
       {loading ? "Carregando filmes…" : error ? <><span>{error}</span><button type="button" onClick={retry}>Tentar novamente</button></> : query ? "Nenhum filme encontrado para esta busca." : "Ainda não há ingressos vendidos neste período."}
     </div>}
     <TablePagination list={{ ...pagination, error }} noun="filmes" pageSizes={[5, 10]} />
-    <p className="sr-only" role="status">{message}</p>
+    <FeedbackAlert label="Compartilhamento" message={message} />
   </>;
 }

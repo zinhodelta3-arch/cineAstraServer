@@ -12,6 +12,7 @@ import { useAdminSnacks } from '@/hooks/admin/use-admin-snacks';
 import { useAdminStreaming } from '@/hooks/admin/use-admin-streaming';
 import PricingLayout, { categories, money } from './pricing-layout';
 import styles from '../catalog/catalog.module.css';
+import { FeedbackInlineAlert, FeedbackToast } from "@/components/ui/feedback";
 
 const fields = {
   inputs: [{ key: 'custo_receita', label: 'Custo da receita' }, { key: 'custo_parceria', label: 'Custo da parceria' }],
@@ -102,7 +103,7 @@ export default function CostsAdmin() {
   }
 
   return <PricingLayout title="Custos e preços" description="Cadastre os custos de cada item e publique o preço calculado.">
-    {notice && <p className={styles.notice} role="status">{notice}</p>}
+    {notice && <FeedbackToast message={notice} />}
     <section className={styles.filmPicker} aria-labelledby="costs-picker-title">
       <h2 id="costs-picker-title">Selecione o item</h2>
       <form className={`${styles.pickerControl} ${styles.costPicker}`} onSubmit={load}>
@@ -128,6 +129,6 @@ export default function CostsAdmin() {
       {published && <p className={styles.notice} role="status">{categories[published.category]}: {money(published.price)}{published.suggestedPrice != null && <> · Sugestão por custos e markup: {money(published.suggestedPrice)}</>}{published.annualPrice != null ? ` · Anual: ${money(published.annualPrice)}` : ''}</p>}
       {error && <p className={styles.error} role="alert">{error}</p>}
     </section>}
-    <Dialog open={confirm} onOpenChange={value => { if (!value && !lock.current) setConfirm(false); }}><DialogContent className={styles.dialog}><DialogTitle className={styles.dialogTitle}>{catalogPrice ? 'Validar preço cadastrado' : 'Publicar preço'}</DialogTitle><DialogDescription className={styles.dialogDescription}>{catalogPrice ? 'O preço cadastrado será validado contra os custos e mantido. A sugestão por markup não substituirá o valor de venda.' : <>O preço de {categories[category]?.toLocaleLowerCase('pt-BR')} para {labels[kind]?.toLocaleLowerCase('pt-BR')} #{id} será calculado com os custos e parâmetros atuais.</>}</DialogDescription><div className={styles.dialogActions}><button type="button" className={styles.secondary} onClick={() => setConfirm(false)} disabled={pending}>Cancelar</button><button type="button" className={styles.primary} onClick={publish} disabled={pending}>{pending ? 'Processando…' : catalogPrice ? 'Confirmar validação' : 'Confirmar publicação'}</button></div>{error && <p className={styles.error} role="alert">{error}</p>}</DialogContent></Dialog>
+    <Dialog open={confirm} onOpenChange={value => { if (!value && !lock.current) setConfirm(false); }}><DialogContent className={styles.dialog}><DialogTitle className={styles.dialogTitle}>{catalogPrice ? 'Validar preço cadastrado' : 'Publicar preço'}</DialogTitle><DialogDescription className={styles.dialogDescription}>{catalogPrice ? 'O preço cadastrado será validado contra os custos e mantido. A sugestão por markup não substituirá o valor de venda.' : <>O preço de {categories[category]?.toLocaleLowerCase('pt-BR')} para {labels[kind]?.toLocaleLowerCase('pt-BR')} #{id} será calculado com os custos e parâmetros atuais.</>}</DialogDescription><div className={styles.dialogActions}><button type="button" className={styles.secondary} onClick={() => setConfirm(false)} disabled={pending}>Cancelar</button><button type="button" className={styles.primary} onClick={publish} disabled={pending}>{pending ? 'Processando…' : catalogPrice ? 'Confirmar validação' : 'Confirmar publicação'}</button></div>{error && <FeedbackInlineAlert className={styles.error} message={error} />}</DialogContent></Dialog>
   </PricingLayout>;
 }

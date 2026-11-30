@@ -12,6 +12,7 @@ import { supplyRequest, useAdminSupply, useSupplyActions } from '@/hooks/admin/u
 import SupplyLayout, { SupplyState, dateTime, statusName } from './supply-layout';
 import ReplenishmentLinksAdmin from './replenishment-links-admin';
 import styles from '../catalog/catalog.module.css';
+import { FeedbackInlineAlert, FeedbackToast } from "@/components/ui/feedback";
 
 const actionNames = { send: 'Enviar', transit: 'Marcar em trânsito', receive: 'Confirmar recebimento', return: 'Registrar devolução', cancel: 'Cancelar envio' };
 const actionDescriptions = { send: 'O saldo será retirado da origem.', transit: 'O envio ficará marcado como em trânsito.', receive: 'O item será recebido no cinema de destino.', return: 'Equipamentos só podem voltar após o encerramento da sessão.', cancel: 'Somente envios ainda pendentes podem ser cancelados.' };
@@ -38,7 +39,7 @@ export default function LogisticsAdmin() {
 
   return <SupplyLayout title="Logística" description="Acompanhe envios, transportes e recebimentos dos fornecedores."
     action={<button type="button" className={styles.primary} onClick={() => actions.open('create')}><Plus size={16} aria-hidden="true" />Preparar entrega</button>}>
-    {actions.notice && <p className={styles.notice} role="status">{actions.notice}</p>}
+    {actions.notice && <FeedbackToast message={actions.notice} />}
     <section className={styles.panel} aria-labelledby="logistics-title"><header className={styles.panelHeader}><div><h2 id="logistics-title">Envios</h2><p>O fluxo começa após a aprovação de uma solicitação.</p></div><span className={styles.count}>{list.items.length} carregados</span></header>
       <div className={styles.toolbar}><label className={styles.filter}>Cinema de destino<select value={localId} onChange={event => setLocalId(event.target.value)}><option value="">Todos</option>{locals.items.map(row => <option key={row.id_local} value={row.id_local}>{row.nome}</option>)}</select></label>{locals.nextCursor && <button type="button" className={styles.secondary} onClick={locals.loadMore} disabled={locals.loadingMore}>Mais cinemas</button>}
         <label className={styles.filter}>Fornecedor<select value={supplierId} onChange={event => setSupplierId(event.target.value)}><option value="">Todos</option>
@@ -65,7 +66,7 @@ export default function LogisticsAdmin() {
       {['send', 'edit'].includes(step) && <ShipmentDispatchForm key={`${step}:${item.id_logistica}`} shipment={item} request={supplyRequest} edit={step === 'edit'} pending={actions.pending} onClose={actions.close}
         onSubmit={body => actions.run(() => supplyRequest(`logistics/${item.id_logistica}${step === 'send' ? '/send' : ''}`, { method: step === 'send' ? 'POST' : 'PATCH', body }), step === 'send' ? 'Envio confirmado.' : 'Entrega atualizada.')} />}
       {actionNames[step] && step !== 'send' && <div className={styles.dialogActions}><button type="button" className={styles.secondary} onClick={actions.close}>Cancelar</button><button type="button" className={step === 'cancel' ? styles.danger : styles.primary} disabled={actions.pending} onClick={() => actions.run(() => supplyRequest(`logistics/${item.id_logistica}${step === 'cancel' ? '' : `/${step}`}`, { method: step === 'cancel' ? 'DELETE' : 'POST' }), step === 'cancel' ? 'Entrega cancelada.' : `${actionNames[step]} registrado.`)}>{actions.pending ? 'Aguarde…' : actionNames[step]}</button></div>}
-      {actions.error && <p className={styles.error} role="alert">{actions.error}</p>}
+      {actions.error && <FeedbackInlineAlert className={styles.error} message={actions.error} />}
     </DialogContent></Dialog>
   </SupplyLayout>;
 }

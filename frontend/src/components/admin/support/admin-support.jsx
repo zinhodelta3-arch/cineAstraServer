@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { useAdminSupport } from "@/hooks/admin/use-admin-support";
 import styles from "./admin-support.module.css";
 import TablePagination from '@/components/ui/table-pagination';
+import { FeedbackAlert, FeedbackToast } from "@/components/ui/feedback";
 
 const statusLabels = { ABERTO: "Aberto", EM_ATENDIMENTO: "Em atendimento", RESOLVIDO: "Resolvido", FECHADO: "Fechado", CANCELADO: "Cancelado" };
 
@@ -99,8 +100,8 @@ export default function AdminSupport({initialId}) {
   const support = useAdminSupport(initialId);
   return <main id="admin-content" tabIndex={-1} className={styles.page}>
     <header className={styles.heading}><div><h1>Suporte</h1><p>Acompanhe os chamados e responda a clientes, equipes de unidade e fornecedores.</p></div><button type="button" className={styles.refreshAll} onClick={support.refresh} disabled={support.queue.loading || support.pending}><RefreshCw size={16} aria-hidden="true" />Atualizar fila</button></header>
-    {support.notice && <p className={styles.notice} role="status">{support.notice}</p>}
-    {support.error && <p className={styles.error} role="alert">{support.error}</p>}
+    {support.notice && <FeedbackToast message={support.notice} />}
+    {support.error && <FeedbackAlert message={support.error} />}
     <div className={`${styles.workspace} ${support.selectedId ? styles.hasSelection : ""}`}><TicketList support={support} /><Conversation support={support} /></div>
   </main>;
 }

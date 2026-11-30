@@ -10,6 +10,7 @@ import { publicAsset } from "@/lib/api/public-api.mjs";
 import { catalogRequest, useAdminCatalogList } from "@/hooks/admin/use-admin-catalog";
 import CatalogLayout, { CatalogState } from "./catalog-layout";
 import styles from "./catalog.module.css";
+import { FeedbackInlineAlert, FeedbackToast } from "@/components/ui/feedback";
 
 const types = [{ value: "CAPA", label: "Capa" }, { value: "BANNER", label: "Banner" }, { value: "ALTERNATIVA", label: "Alternativa" }];
 const typeLabel = (value) => types.find((type) => type.value === value)?.label ?? value;
@@ -111,7 +112,7 @@ export default function ImagesAdmin() {
   const rows = savedImage && images.page === 1 && !images.loading && !images.items.some(item => item.id_imagem === savedImage.id_imagem)
     ? [savedImage, ...images.items] : images.items;
   return <CatalogLayout title="Imagens" description="Gerencie capas, banners e imagens adicionais de cada filme." action={<button type="button" className={styles.primary} onClick={() => open("form")}><Plus size={16} aria-hidden="true" />Adicionar nova imagem</button>}>
-    {notice && <p className={styles.notice} role="status">{notice}</p>}
+    {notice && <FeedbackToast message={notice} />}
     <section className={styles.filmPicker} aria-labelledby="picker-title"><h2 id="picker-title">Selecione um filme</h2><label className={styles.search}><Search size={16} aria-hidden="true" /><span className="sr-only">Buscar filme pelo título</span><input type="search" maxLength={200} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar filme" /></label>
       {film && <p className={styles.hint}>Selecionado: <strong>{film.titulo}</strong></p>}
       <div className={styles.pickerList}>{filmList.items.map((item) => <button key={item.id_filme} type="button" aria-pressed={film?.id_filme === item.id_filme} onClick={() => selectFilm(item)}>{item.titulo}</button>)}</div>
@@ -141,10 +142,10 @@ export default function ImagesAdmin() {
         </>}
         <label className={styles.wide}>Texto alternativo<input name="texto_alternativo" maxLength={255} defaultValue={image?.texto_alternativo ?? ""} placeholder="Descreva o conteúdo da imagem" /></label>
         {type !== "BANNER" || bannerContext === "GERAL" ? <div className={`${styles.checks} ${styles.wide}`}><label><input type="checkbox" name="principal" defaultChecked={image?.principal ?? false} /> Imagem principal do tipo selecionado</label></div> : <p className={`${styles.hint} ${styles.wide}`}>Se houver mais de um banner para esta área e dispositivo, será usado o de menor ordem.</p>}
-        {error && <p className={`${styles.error} ${styles.wide}`} role="alert">{error}</p>}
+        {error && <FeedbackInlineAlert className={`${styles.error} ${styles.wide}`} message={error} />}
         <div className={`${styles.dialogActions} ${styles.wide}`}><button type="button" className={styles.secondary} onClick={close} disabled={pending}>Cancelar</button><button type="submit" className={styles.primary} disabled={pending}><ImagePlus size={16} aria-hidden="true" />{pending ? "Salvando…" : image ? "Salvar alterações" : "Adicionar imagem"}</button></div>
       </form></>}
-      {dialog?.type === "delete" && <><DialogDescription className={styles.dialogDescription}>Excluir esta imagem da galeria de {film?.titulo}? Esta ação não pode ser desfeita.</DialogDescription>{error && <p className={styles.error} role="alert">{error}</p>}<div className={styles.dialogActions}><button type="button" className={styles.secondary} onClick={close}>Cancelar</button><button type="button" className={styles.danger} disabled={pending} onClick={() => run(() => catalogRequest(`films/${film.id_filme}/images/${image.id_imagem}`, { method: "DELETE" }), "Imagem excluída.")}>{pending ? "Excluindo…" : "Excluir imagem"}</button></div></>}
+      {dialog?.type === "delete" && <><DialogDescription className={styles.dialogDescription}>Excluir esta imagem da galeria de {film?.titulo}? Esta ação não pode ser desfeita.</DialogDescription>{error && <FeedbackInlineAlert className={styles.error} message={error} />}<div className={styles.dialogActions}><button type="button" className={styles.secondary} onClick={close}>Cancelar</button><button type="button" className={styles.danger} disabled={pending} onClick={() => run(() => catalogRequest(`films/${film.id_filme}/images/${image.id_imagem}`, { method: "DELETE" }), "Imagem excluída.")}>{pending ? "Excluindo…" : "Excluir imagem"}</button></div></>}
     </DialogContent></Dialog>
   </CatalogLayout>;
 }

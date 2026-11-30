@@ -9,6 +9,7 @@ import { useRegisterForm } from "@/hooks/auth/use-register-form";
 import { useAuthForm } from "@/hooks/auth/use-auth-form";
 import SessionControls from "@/components/auth/session-controls";
 import { Checkbox } from "@/components/ui/checkbox";
+import { registrationPasswordMinLength } from "@/lib/auth/destination.mjs";
 
 export function Field({ label, icon: Icon, type = "text", value, onChange, placeholder, autoComplete, required = true, minLength, maxLength, max, inputMode, pattern }) {
   const inputId = useId();
@@ -113,8 +114,7 @@ export function RegisterPage() {
         </p>
       }
     >
-      <p className="mt-5 mb-5 rounded-lg border border-border bg-muted/40 p-4 text-sm">Sua idade será autodeclarada, não verificada. Recursos que exigem comprovação continuarão sujeitos à verificação.</p>
-      <form className="grid gap-[17px]" onSubmit={handleSubmit}>
+      <form className="mt-6 grid gap-[17px]" onSubmit={handleSubmit}>
         <Field label="Nome completo" icon={UserRound} value={form.name} onChange={update("name")} autoComplete="name" minLength={2} maxLength={100} />
         <Field label="CPF" icon={UserRound} value={form.cpf} onChange={update("cpf")} placeholder="000.000.000-00" inputMode="numeric" maxLength={14} pattern="[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}" />
         <Field label="Data de nascimento" icon={UserRound} type="date" value={form.dateOfBirth} onChange={update("dateOfBirth")} autoComplete="bday" max={today} />
@@ -122,11 +122,11 @@ export function RegisterPage() {
 
 
         <div className="grid grid-cols-1 gap-[17px] min-[521px]:grid-cols-2 min-[521px]:gap-4">
-          <Field label="Senha" icon={LockKeyhole} type="password" value={form.password} onChange={update("password")} placeholder="••••••••" autoComplete="new-password" minLength={12} maxLength={72} />
-          <Field label="Confirmar senha" icon={LockKeyhole} type="password" value={form.confirmPassword} onChange={update("confirmPassword")} placeholder="••••••••" autoComplete="new-password" minLength={12} maxLength={72} />
+          <Field label="Senha" icon={LockKeyhole} type="password" value={form.password} onChange={update("password")} placeholder="••••••••" autoComplete="new-password" minLength={registrationPasswordMinLength} maxLength={72} />
+          <Field label="Confirmar senha" icon={LockKeyhole} type="password" value={form.confirmPassword} onChange={update("confirmPassword")} placeholder="••••••••" autoComplete="new-password" minLength={registrationPasswordMinLength} maxLength={72} />
         </div>
 
-        <p className="text-xs text-muted-foreground">Senha com 12 caracteres ou mais, maiúscula, minúscula, número e símbolo.</p>
+        <p className="text-xs text-muted-foreground">Senha com {registrationPasswordMinLength} caracteres ou mais, maiúscula, minúscula, número e símbolo.</p>
         <div className="space-y-3">
           {[documents.terms, documents.privacy].map(doc => <a key={doc.slug} href={doc.url} target="_blank" rel="noopener noreferrer" className="block font-semibold text-primary underline">Abrir {doc.title} ↗</a>)}
         </div>

@@ -8,5 +8,5 @@ export const metadata = {
 
 export default async function SuportePage({ searchParams }) {
   const {chamado} = await searchParams;
-  return <SupportCenter cinema initialId={validSupportId(chamado)?chamado:null} />;
+  return <SupportCenter initialId={validSupportId(chamado)?chamado:null} />;
 }

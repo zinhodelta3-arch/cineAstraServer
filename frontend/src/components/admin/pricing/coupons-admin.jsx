@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { pricingRequest, usePricingList } from '@/hooks/admin/use-admin-pricing';
 import PricingLayout, { PricingState } from './pricing-layout';
 import styles from '../catalog/catalog.module.css';
+import { FeedbackInlineAlert, FeedbackToast } from "@/components/ui/feedback";
 
 const activeState = row => !row.active ? 'Inativo' : String(row.expiresOn).slice(0, 10) < new Date().toISOString().slice(0, 10) ? 'Expirado' : 'Ativo';
 
@@ -45,7 +46,7 @@ export default function CouponsAdmin() {
   }
 
   return <PricingLayout title="Cupons" description="Gerencie códigos de desconto e limites de uso." action={<button type="button" className={styles.primary} onClick={() => open('form')}><Plus size={16} aria-hidden="true" />Novo cupom</button>}>
-    {notice && <p className={styles.notice} role="status">{notice}</p>}
+    {notice && <FeedbackToast message={notice} />}
     <section className={styles.panel} aria-labelledby="coupons-title"><header className={styles.panelHeader}><div><h2 id="coupons-title">Cupons cadastrados</h2><p>Mais recentes primeiro.</p></div><span className={styles.count}>{list.items.length} carregados</span></header>
       <PricingState list={list} empty="Nenhum cupom cadastrado." noun="cupons" />
       {list.items.length > 0 && <div className={styles.tableWrap} role="region" aria-label="Tabela de cupons; role horizontalmente em telas pequenas" tabIndex={0}><table className={styles.table}><caption className="sr-only">Cupons de desconto</caption><thead><tr><th scope="col">Código</th><th scope="col">Desconto</th><th scope="col">Validade</th><th scope="col">Limite de usos</th><th scope="col">Status</th><th scope="col">Ações</th></tr></thead><tbody>{list.items.map(row => <tr key={row.id}><th scope="row">{row.code}<small className={styles.muted}> · #{row.id}</small></th><td>{Number(row.discountPercent).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}%</td><td>{String(row.expiresOn).slice(0, 10).split('-').reverse().join('/')}</td><td>{row.usageLimit === 0 ? 'Sem limite' : row.usageLimit}</td><td><span className={`${styles.badge} ${activeState(row) === 'Ativo' ? '' : styles.inactive}`}>{activeState(row)}</span></td><td><div className={styles.actions}><button type="button" className={styles.iconButton} title="Editar cupom" aria-label={`Editar cupom ${row.code}`} onClick={() => open('form', row)}><Pencil size={16} aria-hidden="true" /></button>{row.active && <button type="button" className={styles.iconButton} title="Arquivar cupom" aria-label={`Arquivar cupom ${row.code}`} onClick={() => open('archive', row)}><Archive size={16} aria-hidden="true" /></button>}</div></td></tr>)}</tbody></table></div>}
@@ -54,7 +55,7 @@ export default function CouponsAdmin() {
     <Dialog open={Boolean(dialog)} onOpenChange={value => { if (!value) close(); }}><DialogContent className={styles.dialog}><DialogTitle className={styles.dialogTitle}>{dialog?.type === 'archive' ? 'Arquivar cupom' : item ? 'Editar cupom' : 'Novo cupom'}</DialogTitle><DialogDescription className={styles.dialogDescription}>{dialog?.type === 'archive' ? `O cupom ${item?.code} deixará de ser aplicado.` : 'Defina o desconto, a validade e o limite de usos.'}</DialogDescription>
       {dialog?.type === 'form' && <form key={item?.id ?? 'new'} className={styles.form} onSubmit={save}><label>Código<input name="code" defaultValue={item?.code ?? ''} maxLength={50} placeholder="EXEMPLO10" required /></label><label>Desconto (%)<input name="discountPercent" type="number" min="0.01" max="100" step="0.01" defaultValue={item?.discountPercent ?? ''} required /></label><label>Validade<input name="expiresOn" type="date" defaultValue={item ? String(item.expiresOn).slice(0, 10) : ''} required /></label><label>Limite de usos<input name="usageLimit" type="number" min="0" max="2147483647" defaultValue={item?.usageLimit ?? 0} required /></label><div className={`${styles.checks} ${styles.wide}`}><label><input name="active" type="checkbox" defaultChecked={item?.active ?? true} />Ativo</label></div><p className={`${styles.hint} ${styles.wide}`}>Use zero para não limitar a quantidade de usos.</p><div className={`${styles.dialogActions} ${styles.wide}`}><button type="button" className={styles.secondary} onClick={close}>Cancelar</button><button type="submit" className={styles.primary} disabled={pending}>{pending ? 'Salvando…' : 'Salvar cupom'}</button></div></form>}
       {dialog?.type === 'archive' && <div className={styles.dialogActions}><button type="button" className={styles.secondary} onClick={close}>Cancelar</button><button type="button" className={styles.danger} disabled={pending} onClick={() => run(() => pricingRequest(`coupons/${item.id}`, { method: 'DELETE' }), 'Cupom arquivado.')}>{pending ? 'Aguarde…' : 'Arquivar'}</button></div>}
-      {error && <p className={styles.error} role="alert">{error}</p>}
+      {error && <FeedbackInlineAlert className={styles.error} message={error} />}
     </DialogContent></Dialog>
   </PricingLayout>;
 }

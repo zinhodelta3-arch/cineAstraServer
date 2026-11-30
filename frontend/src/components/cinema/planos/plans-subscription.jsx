@@ -4,6 +4,7 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { planModality, planMoney, planPeriod } from '@/lib/api/plan-subscription.mjs';
 import { subscriptionManagementPath } from '@/lib/auth/destination.mjs';
 import SubscriptionOffer from './subscription-offer';
+import { FeedbackAlert, FeedbackToast } from '@/components/ui/feedback';
 
 export function SubscriptionCheckout({ subscription: s }) {
   if (!s.selectedPlanAvailable) return <p role="status">Este plano está indisponível no período escolhido.</p>;
@@ -36,9 +37,9 @@ export default function PlansSubscription(s) {
   return <section ref={section} id="assinar" className="mx-auto max-w-[1600px] scroll-mt-24 px-5 py-12 md:px-10 md:py-16">
     <div className="space-y-5 rounded-2xl border border-primary/20 bg-card p-6 sm:p-8">
       <h2 className="f-display text-3xl font-black">Contratar assinatura</h2>
-      {s.error && <p role="alert" className="text-destructive">{s.error}</p>}
+      <FeedbackAlert label="Assinatura" message={s.error} />
       {s.result ? <>
-        <p role="status">Assinatura registrada.</p>
+        <FeedbackToast message="Assinatura registrada." />
         <Link className={buttonVariants()} href={`${subscriptionManagementPath}?cobranca=${s.result.id}`}>Acompanhar pagamento</Link>
       </> : s.session.loading ? <p role="status">Consultando sua conta…</p> :
         s.session.user?.role === 'CLIENTE' ? <SubscriptionCheckout subscription={s} /> :

@@ -13,6 +13,7 @@ import { useAstraSnack } from "@/hooks/cinema/astrasnack/use-astra-snack";
 import useCinemaCart from "@/hooks/cinema/carrinho/use-cinema-cart";
 import SnackCampaigns from "./snack-campaigns";
 import styles from "./astra-snack.module.css";
+import { FeedbackToast } from "@/components/ui/feedback";
 
 export default function AstraSnackPage() {
   const snack = useAstraSnack();
@@ -36,7 +37,7 @@ export default function AstraSnackPage() {
           <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
           A disponibilidade dos insumos varia de acordo com a unidade.
         </p>
-        {snack.notice&&<p role="status" className="mb-4 text-sm text-primary">{snack.notice}</p>}
+        <FeedbackToast message={snack.notice} />
         {snack.pickupConflict&&<p className="mb-4 text-sm text-muted-foreground">O carrinho tem itens de outro cinema. Escolha o cinema do carrinho para adicionar lanches ao mesmo pedido.</p>}
         {snack.localId ? (
           <>

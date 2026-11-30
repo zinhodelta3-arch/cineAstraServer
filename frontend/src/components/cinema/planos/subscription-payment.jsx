@@ -2,6 +2,7 @@
 
 import {useEffect,useRef,useState} from 'react';
 import {Button} from '@/components/ui/button';
+import {FeedbackAlert} from '@/components/ui/feedback';
 import {sessionFetch,readSessionResponse} from '@/lib/auth/session-response.mjs';
 import {operationKey} from '@/lib/api/operation-key.mjs';
 import {planMoney} from '@/lib/api/plan-subscription.mjs';
@@ -86,7 +87,7 @@ export default function SubscriptionPayment({id,onUpdated}){
    {data.chargeAmount!=null&&<p>{planMoney(data.chargeAmount)}{data.chargeDue&&` · vencimento ${data.chargeDue.split('-').reverse().join('/')}`}</p>}
    {data.status==='ATIVA'&&data.chargeStatus==='PAGO'&&<p>Assinatura ativa.</p>}
   </div>}
-  {error&&<p role="alert" className="text-sm text-destructive">{error}</p>}
+  <FeedbackAlert label="Pagamento da assinatura" message={error} />
   {payable&&!processing&&<>
    <label className="grid gap-1">Método salvo<select className="rounded border border-border bg-background p-2" value={methodId}
     onChange={event=>{setMethod(event.target.value);setRemove(false);}} disabled={working}>

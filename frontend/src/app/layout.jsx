@@ -11,6 +11,7 @@ import { ThemeProvider } from "@/components/providers/theme-provider";
 import AppearanceInitializer from "@/components/providers/appearance-initializer";
 import { DEFAULT_APPEARANCE } from "@/lib/themes";
 import NoticiasWidget from "@/components/noticias-widget";
+import { FeedbackProvider } from "@/components/ui/feedback";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -59,8 +60,10 @@ export default function RootLayout({ children }) {
       <body className="flex min-h-full flex-col">
         <AppearanceInitializer />
         <ThemeProvider>
-          {children}
-          <NoticiasWidget />
+          <FeedbackProvider>
+            {children}
+            <NoticiasWidget />
+          </FeedbackProvider>
         </ThemeProvider>
       </body>
     </html>

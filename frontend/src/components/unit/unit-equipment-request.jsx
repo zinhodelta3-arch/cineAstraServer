@@ -74,7 +74,7 @@ export default function UnitEquipmentRequest({ localId, canManage, sessionId, ac
             {action.pending ? 'Aguarde…' : canManage ? 'Solicitar equipamento' : 'Enviar sugestão'}
           </button>
         </form>
-        <UnitFeedback error={action.error} notice={action.notice} />
+        <UnitFeedback error={action.error} notice={action.notice} floating />
         <UnitListState list={sources} empty="Não há equipamentos disponíveis para transferência." />
         {canManage && <UnitListState list={sessionOptions} empty="Nenhuma sessão com essa situação." />}
       </> : <p className={styles.empty}>{localId ? 'É preciso ter uma sessão vinculada à sua equipe.' : 'Aguardando o vínculo com a unidade.'}</p>}

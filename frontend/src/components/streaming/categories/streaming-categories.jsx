@@ -11,6 +11,7 @@ import TablePagination from "@/components/ui/table-pagination";
 import CinemaStyles from "@/components/streaming/home/cinema-styles";
 import Button from "@/components/streaming/home/button";
 import styles from "./streaming-categories.module.css";
+import { FeedbackAlert } from "@/components/ui/feedback";
 
 export default function StreamingCategories() {
   const { ready, error, retry, catalogSize, categories, category, genreId, invalidCategory, films,
@@ -66,7 +67,7 @@ function CategoryResults({ category, genreId, invalidCategory, films, favoriteId
       </h2>
       <p role="status">{films.length} {films.length === 1 ? "filme disponível" : "filmes disponíveis"}</p>
     </div>
-    {actionError && <p role="alert" className="mb-6 text-destructive">{actionError}</p>}
+    {actionError && <FeedbackAlert message={actionError} />}
     {films.length ? <>
       <div className={styles.films}>
         {list.items.map((movie) => <PosterTile key={movie.id} movie={movie} inList={favoriteIds.has(movie.id)}

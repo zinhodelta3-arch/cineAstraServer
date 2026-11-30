@@ -8,6 +8,7 @@ import Thumb from "@/components/streaming/home/thumb";
 import CinemaStyles from "@/components/streaming/home/cinema-styles";
 import { useStreamingDetails } from "@/components/streaming/home/streaming-details-provider";
 import ProfileHeader from "./profile-header";
+import { FeedbackAlert } from "@/components/ui/feedback";
 
 export default function StreamingProfile() {
   const router = useRouter();
@@ -23,7 +24,7 @@ export default function StreamingProfile() {
       <main className="max-w-[1800px] mx-auto px-5 md:px-12 pt-28 pb-24">
         {!ready ? <div role={error ? "alert" : "status"}><p>{error || "Carregando seu perfil..."}</p>{error && <Button className="mt-4" onClick={retry}>Tentar novamente</Button>}</div> : <>
           <ProfileHeader profile={profile} favorites={favoriteIds.size} history={history} />
-          {actionError && <p role="alert" className="mt-5 text-sm text-destructive">{actionError}</p>}
+          {actionError && <FeedbackAlert message={actionError} />}
           <div className="mt-10 space-y-4">
             {continuing.length > 0 && <Row title="Continuar assistindo">{continuing.map(card)}</Row>}
             <Row title="Minha lista">{myList.length ? myList.map(card) : <p className="text-sm text-muted-foreground">Sua lista está vazia. Salve filmes no catálogo para encontrá-los aqui.</p>}</Row>

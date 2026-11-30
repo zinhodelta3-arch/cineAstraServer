@@ -14,8 +14,9 @@ const accountActions = {
   FORNECEDOR: { href: "/fornecedor/suporte", label: "Abrir meus chamados" },
 };
 const signIn = { href: "/auth/login?next=%2Fcinema%2Fsuporte", label: "Entrar na conta" };
+const streamingSignIn = { href: "/auth/login", label: "Entrar para acessar o suporte" };
 
-export default function SupportHeader({ search, changeSearch, clearSearch, cinema, area, session }) {
+export default function SupportHeader({ search, changeSearch, clearSearch, area, session }) {
   const searchInput = useRef(null);
   const streaming = area === "streaming";
   const backLink = (
@@ -25,15 +26,15 @@ export default function SupportHeader({ search, changeSearch, clearSearch, cinem
     </Link>
   );
   const searchField = (
-    <div className={cinema ? styles.search : "relative flex h-12 w-full max-w-[42rem] items-center"}>
-      <Search size={20} className={cinema ? styles.searchIcon : "pointer-events-none absolute left-4 z-10 text-muted-foreground"} aria-hidden="true" />
+    <div className={styles.search}>
+      <Search size={20} className={styles.searchIcon} aria-hidden="true" />
       <Input
         ref={searchInput}
-        className={cinema ? styles.input : "h-full rounded-[10px] border-border bg-card pr-12 pl-12 text-base shadow-none md:text-sm dark:bg-card"}
+        className={styles.input}
         type="search"
         value={search}
         onChange={changeSearch}
-        placeholder={cinema ? "Ex.: ingresso, senha, reembolso" : "Digite uma dúvida, como “cancelamento”…"}
+        placeholder={streaming ? "Digite uma dúvida, como “cancelamento”…" : "Ex.: ingresso, senha, reembolso"}
         aria-label="Pesquisar dúvidas"
         aria-controls="support-faq"
       />
@@ -45,35 +46,31 @@ export default function SupportHeader({ search, changeSearch, clearSearch, cinem
     </div>
   );
 
-  if (!cinema) return (
-    <header className="mx-auto w-full max-w-[1120px] pb-6 sm:pb-8">
-      {backLink}
-      <h1 className="mt-3 text-[clamp(2rem,5vw,3rem)] leading-tight font-bold tracking-tight">Ajuda do Streaming</h1>
-      <p className="mt-2 mb-5 max-w-[60ch] text-sm leading-6 text-muted-foreground">Consulte dúvidas sobre assinatura, cobrança, perfis e reprodução.</p>
-      {searchField}
-    </header>
-  );
-
   const role = session.user?.role;
-  const action = role ? accountActions[role] : signIn;
+  const action = role ? accountActions[role] : streaming ? streamingSignIn : signIn;
+  const contactCopy = streaming
+    ? role === "CLIENTE" ? null : role ? "Abra o suporte no painel da sua conta." : "Entre para abrir chamados, consultar respostas e usar a assistente."
+    : role === "CLIENTE" ? "Abra um chamado ou veja as respostas do atendimento."
+      : role ? "Acesse o suporte pelo painel da sua conta." : "Entre na sua conta para abrir chamados e acompanhar as respostas.";
 
   return (
     <header className={styles.wrap}>
       <div className={styles.back}>{backLink}</div>
       <div className={styles.ticket}>
         <div className={styles.intro}>
-          <h1 className={`${ticketStyles.title} ${styles.title}`}>Como podemos<br />te ajudar?</h1>
-          <p className={styles.subtitle}>Tire dúvidas sobre suas compras, sua conta e os serviços do CineAstra.</p>
+          <h1 className={`${ticketStyles.title} ${styles.title}`}>
+            {streaming ? "Ajuda do Streaming" : <>Como podemos<br />te ajudar?</>}
+          </h1>
+          <p className={styles.subtitle}>{streaming
+            ? "Consulte dúvidas sobre assinatura, cobrança, perfis e reprodução."
+            : "Tire dúvidas sobre suas compras, sua conta e os serviços do CineAstra."}</p>
           {searchField}
         </div>
         <aside className={styles.stub} aria-labelledby="support-contact-title">
           <MessageSquare size={22} aria-hidden="true" />
-          <h2 id="support-contact-title" className={ticketStyles.title}>Fale com o suporte</h2>
+          <h2 id="support-contact-title" className={ticketStyles.title}>{streaming ? "Atendimento da sua conta" : "Fale com o suporte"}</h2>
           {session.loading ? <p role="status">Verificando sua conta…</p> : <>
-            <p>{role === "CLIENTE"
-              ? "Abra um chamado ou veja as respostas do atendimento."
-              : role ? "Acesse o suporte pelo painel da sua conta."
-                : "Entre na sua conta para abrir chamados e acompanhar as respostas."}</p>
+            {contactCopy && <p>{contactCopy}</p>}
             {action && <Link href={action.href} className={styles.action}>
               {action.label} <ArrowRight size={16} aria-hidden="true" />
             </Link>}

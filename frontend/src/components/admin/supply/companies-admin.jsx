@@ -8,6 +8,7 @@ import { supplyRequest, useAdminSupply, useSupplyActions } from '@/hooks/admin/u
 import { maskCnpj } from '@/lib/br-fields.mjs';
 import styles from '../catalog/catalog.module.css';
 import SupplyLayout, { SupplyState } from './supply-layout';
+import { FeedbackInlineAlert, FeedbackToast } from "@/components/ui/feedback";
 
 export default function CompaniesAdmin() {
   const [search, setSearch] = useState('');
@@ -26,7 +27,7 @@ export default function CompaniesAdmin() {
 
   return <SupplyLayout title="Empresas fornecedoras" description="Consulte o cadastro por CNPJ e gerencie os dados compartilhados pelas contas de fornecedor."
     action={<button type="button" className={styles.primary} onClick={() => actions.open('form')}><Plus size={16} aria-hidden="true" />Nova empresa</button>}>
-    {actions.notice && <p className={styles.notice} role="status">{actions.notice}</p>}
+    {actions.notice && <FeedbackToast message={actions.notice} />}
     <section className={styles.panel} aria-label="Cadastro de empresas">
       <form className={styles.toolbar} onSubmit={event => { event.preventDefault(); setSearch(new FormData(event.currentTarget).get('q').trim()); }}>
         <label className={styles.filter}>Buscar empresa<input name="q" type="search" maxLength={150} placeholder="Razão social ou CNPJ" /></label>
@@ -49,7 +50,7 @@ export default function CompaniesAdmin() {
           <label className={styles.wide}>Razão social<input name="name" maxLength={150} defaultValue={item?.razao_social} required /></label>
           <label>Nome de exibição<input name="display" maxLength={150} defaultValue={item?.nome_cine ?? ''} /></label>
           <label>CNPJ<input name="cnpj" maxLength={18} defaultValue={maskCnpj(item?.cnpj)} readOnly={Boolean(item)} required onChange={event => { event.currentTarget.value = maskCnpj(event.currentTarget.value); }} /></label>
-          {actions.error && <p className={`${styles.error} ${styles.wide}`} role="alert">{actions.error}</p>}
+          {actions.error && <FeedbackInlineAlert className={`${styles.error} ${styles.wide}`} message={actions.error} />}
           <div className={`${styles.dialogActions} ${styles.wide}`}><button type="button" className={styles.secondary} onClick={actions.close}>Cancelar</button><button type="submit" className={styles.primary} disabled={actions.pending}>{actions.pending ? 'Salvando…' : 'Salvar empresa'}</button></div>
         </form>
       </DialogContent>

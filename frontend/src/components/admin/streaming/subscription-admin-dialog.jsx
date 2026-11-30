@@ -6,6 +6,7 @@ import UserLookupFilter from '@/components/admin/people/user-lookup-filter';
 import { streamingAdminRequest } from '@/hooks/admin/use-admin-streaming';
 import { planDate, planModalities } from '@/lib/api/plan-subscription.mjs';
 import styles from '../catalog/catalog.module.css';
+import { FeedbackInlineAlert } from "@/components/ui/feedback";
 
 export default function SubscriptionAdminDialog({ mode, row, plans, onClose, onSaved }) {
   const [userId, setUserId] = useState('');
@@ -70,7 +71,7 @@ export default function SubscriptionAdminDialog({ mode, row, plans, onClose, onS
           {plans.nextCursor && <button type="button" className={styles.secondary} onClick={plans.loadMore} disabled={plans.loadingMore || pending}>Mais planos</button>}
           {plans.error && <button type="button" className={styles.secondary} onClick={plans.reload}>Recarregar planos</button>}
         </>}
-        {error && <p className={`${styles.error} ${styles.wide}`} role="alert">{error}</p>}
+        {error && <FeedbackInlineAlert className={`${styles.error} ${styles.wide}`} message={error} />}
         <div className={`${styles.dialogActions} ${styles.wide}`}>
           <button type="button" className={styles.secondary} disabled={pending} onClick={onClose}>Voltar</button>
           <button type="submit" className={ending ? styles.danger : styles.primary} disabled={pending || (fieldsRequired && plans.loading)}>{pending ? 'Salvando…' : fieldsRequired ? 'Salvar proposta' : titles[mode]}</button>

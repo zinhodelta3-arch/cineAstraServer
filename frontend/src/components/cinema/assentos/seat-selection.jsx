@@ -25,7 +25,7 @@ function Selection({ session }) {
         <div className={styles.layout}>
           <div className={styles.stage}>
             <header className={styles.heading}><h1>Escolha seu <em>lugar.</em></h1><p>Uma boa história começa com o seu lugar na sala.</p></header>
-            <div className={styles.mapHeading}><h2>Selecione seus assentos</h2><span>{[venueTypes[spaceType], session.cinema.room, session.format].filter(Boolean).join(' · ')}</span></div>
+            <div className={styles.mapHeading}><h2 id="mapa-de-assentos" tabIndex={-1}>Selecione seus assentos</h2><span>{[venueTypes[spaceType], session.cinema.room, session.format].filter(Boolean).join(' · ')}</span></div>
             <SeatMap selection={selection} seats={session.seatMap} spaceType={spaceType}
               sceneUrl={`/locations/${session.localId}/rooms/${session.roomId}/scene`} />
 <SeatTypes />

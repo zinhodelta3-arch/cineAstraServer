@@ -69,7 +69,7 @@ export default function LocationPanel({ loc: initial, standalone = false }) {
         {copied ? 'Endereço copiado' : 'Copiar endereço'}
        </button>
       </div>}
-      <p role="status" className={copyError ? styles.copyError : 'sr-only'}>{copyError || (copied ? 'Endereço copiado.' : '')}</p>
+      {copyError && <p role="alert" className={styles.copyError}>{copyError}</p>}
      </section>
 
      <section className={styles.rooms} aria-label="Salas do cinema">

@@ -1,3 +1,5 @@
+import { registrationPasswordMinLength } from './destination.mjs';
+
 const fields = new Map(Object.entries({
  name:'nome completo', email:'e-mail', cpf:'CPF (11 números)',
  dateOfBirth:'data de nascimento', password:'senha', passwordConfirmation:'confirmação da senha',
@@ -15,5 +17,5 @@ export function registrationErrorMessage(payload) {
   ? [...new Set(payload.details.map(d => fields.get(d?.field)).filter(Boolean))] : [];
  if (invalid.length) return `Confira os seguintes campos: ${invalid.join(', ')}.`;
  if (messages.has(payload?.message)) return `${payload.message}.`;
- return 'Confira os dados do cadastro, a confirmação da senha e o aceite dos documentos. A senha deve ter pelo menos 12 caracteres, maiúscula, minúscula, número e símbolo.';
+ return `Confira os dados do cadastro, a confirmação da senha e o aceite dos documentos. A senha deve ter pelo menos ${registrationPasswordMinLength} caracteres, maiúscula, minúscula, número e símbolo.`;
 }

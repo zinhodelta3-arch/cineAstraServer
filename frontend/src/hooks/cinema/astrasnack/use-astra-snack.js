@@ -9,7 +9,7 @@ import {snackProduct} from '@/lib/api/snack-products.mjs';
 import {useCinemaLocation} from '@/components/providers/cinema-location-provider';
 export function useAstraSnack(){
  const session=useSession(),cart=useCart();
- const {ready,location:preferredCinema,cartNotice}=useCinemaLocation();
+ const {ready,location:preferredCinema}=useCinemaLocation();
  const [ticketPromotionBps,setTicketPromotionBps]=useState(0);
  useEffect(()=>{
   const abort=new AbortController();
@@ -80,7 +80,7 @@ export function useAstraSnack(){
   (!guest||!selectedProduct.eventSessionId)&&currentQuote?.finalizable&&!currentQuote.error);
  const close=()=>setSelected(null);
  const handleAddToCart=()=>{if(!canAdd)return;cart.addItem({...selectedProduct,price:currentQuote.unitPrice,originalPrice:currentQuote.originalPrice,discountSources:currentQuote.discountSources,details:`Cinema: ${location?.nome||selectedProduct.localId}`},quantity);setNotice(`${selectedProduct.name} adicionado ao carrinho. O checkout confirmará preço e estoque.`);close();};
- return {session,ticketPromotionBps,ready,localId,location,locations,snacks,combos,query,setQuery,filteredProducts,selectedProduct,selected,drawerOpen:Boolean(selected),setDrawerOpen:open=>{if(!open)close();},quantity,cartOpen,setCartOpen,cartCount:cart.itemCount,notice:notice||cartNotice,pickupConflict,
+ return {session,ticketPromotionBps,ready,localId,location,locations,snacks,combos,query,setQuery,filteredProducts,selectedProduct,selected,drawerOpen:Boolean(selected),setDrawerOpen:open=>{if(!open)close();},quantity,cartOpen,setCartOpen,cartCount:cart.itemCount,notice,pickupConflict,
   openProduct:p=>{setDetail(null);setQuote(null);setSelected(p);setQuantity(1);setNotice('');},handleAddToCart,productTotal:Number(currentQuote?.total||0),decreaseQuantity:()=>setQuantity(v=>Math.max(1,v-1)),increaseQuantity:()=>setQuantity(v=>Math.min(100,v+1)),gallery,canAdd,currentQuote,guest,
  loadingDetail:Boolean(selected)&&detail?.key!==detailKey,detailError:detail?.key===detailKey?detail.error:null,retry:()=>setRevision(v=>v+1)};
 }

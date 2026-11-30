@@ -17,7 +17,8 @@ for (const [name, schema] of Object.entries(schemas)) {
     const json = z.toJSONSchema(schema, { target: 'openapi-3.0', io: 'input', unrepresentable: 'any' });
     for (const field of ['password', 'passwordConfirmation', 'currentPassword']) if (json.properties?.[field]) {
         json.properties[field].format = 'password'; json.properties[field].writeOnly = true;
-        json.properties[field].description = 'Máximo 72 bytes UTF-8; senha nova mínimo 12 caracteres, maiúscula, minúscula, número e símbolo. Confirmação idêntica. Sem truncamento bcrypt.';
+        const minLength = name === 'register' ? 8 : 12;
+        json.properties[field].description = `Máximo 72 bytes UTF-8; senha nova mínimo ${minLength} caracteres, maiúscula, minúscula, número e símbolo. Confirmação idêntica. Sem truncamento bcrypt.`;
     }
     if (json.properties?.captchaToken) json.properties.captchaToken.description = 'Obrigatório somente quando CAPTCHA_ENABLED=true; omitido em standby.';
     if (name === 'login') json.properties.profile.description = 'Seleção opcional para clientes da API. CLIENTE exige conta de cliente, FORNECEDOR exige conta de fornecedor e EQUIPE admite ADMIN, SUPERVISOR e COLABORADOR. Perfil incompatível retorna a mesma resposta 401 de credenciais inválidas.';

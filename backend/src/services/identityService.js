@@ -110,7 +110,7 @@ export function createIdentityService({ database, model, config, tokens, provide
             }
         },
         async register(input, context = {}) {
-            passwordPolicy(input.password, input.passwordConfirmation);
+            passwordPolicy(input.password, input.passwordConfirmation, 8);
             const localDocuments = input.documentsSource === 'LOCAL_TEST_PDF';
             if (localDocuments && (!settings.allowLocalRegistrationDocuments || input.ageProof || input.termsVersion !== '2.0' || input.privacyVersion !== '2.0' || input.acceptTerms !== true || input.acceptPrivacy !== true)) throw ApiError.validacao('Documentos locais de teste indisponíveis ou versões inválidas');
             const consentBasis = localDocuments ? 'ACEITE_PDF_LOCAL_TESTE' : settings.legalBasis;

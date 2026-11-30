@@ -11,6 +11,7 @@ import ShipmentHistory from '@/components/logistics/shipment-history';
 import ShipmentEstimate from '@/components/logistics/shipment-estimate';
 import SupplierLayout, { dateTime, More, SupplierSearch, SupplierState, statusName } from './supplier-layout';
 import styles from '@/components/admin/catalog/catalog.module.css';
+import { FeedbackInlineAlert } from "@/components/ui/feedback";
 
 const labels = { approve: 'Aprovar', refuse: 'Recusar', send: 'Enviar', transit: 'Marcar em trânsito', incidents: 'Registrar ocorrência', return: 'Confirmar devolução', cancel: 'Cancelar envio' };
 const icons = { approve: Check, refuse: X, send: Send, transit: Truck, incidents: TriangleAlert, return: RotateCcw, cancel: XCircle };
@@ -88,7 +89,7 @@ export default function SupplierFlow({ kind }) {
         {item.observacao && <div><dt>Observação</dt><dd>{item.observacao}</dd></div>}
       </dl>}
       {!requests && dialog?.type === 'view' && <ShipmentHistory path={`logistics/${item[idKey]}/history?limit=10`} request={supplierRequest} />}
-      {action.error && <p className={styles.error} role="alert">{action.error}</p>}
+      {action.error && <FeedbackInlineAlert className={styles.error} message={action.error} />}
       {dialog?.type === 'view' ? <div className={styles.dialogActions}><button type="button" className={styles.secondary} onClick={() => setDialog(null)}>Fechar</button></div> :
         dialog?.type === 'send' ? <ShipmentDispatchForm key={item.id_logistica} shipment={item} request={supplierRequest} pending={action.pending} onClose={() => setDialog(null)}
           onSubmit={async body => { if (await action.run(`logistics/${item.id_logistica}/send`, { method: 'POST', body }, 'Envio confirmado e estoque atualizado.')) setDialog(null); }} /> :

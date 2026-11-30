@@ -9,6 +9,7 @@ import { useTablePreference } from '@/hooks/use-table-preference';
 import SalesLayout, { SalesState, dateTime, money, statusName } from './sales-layout';
 import SalesActionsDialog from './sales-actions-dialog';
 import styles from '../catalog/catalog.module.css';
+import { FeedbackToast } from "@/components/ui/feedback";
 
 const orders = { title: 'Pedidos', description: 'Acompanhe as compras registradas pelos clientes.', statuses: ['EM_ANDAMENTO', 'AGUARDANDO_PAGAMENTO', 'PAGO', 'CANCELADO', 'FINALIZADO'] };
 const payments = { title: 'Pagamentos', description: 'Consulte as tentativas de pagamento e seus resultados.', statuses: ['PENDENTE', 'APROVADO', 'RECUSADO', 'PARCIALMENTE_ESTORNADO', 'ESTORNADO'] };
@@ -40,7 +41,7 @@ export default function SalesList({ kind }) {
   }
 
   return <SalesLayout title={config.title} description={config.description} action={kind === 'orders' && <button type="button" className={styles.primary} onClick={() => setOperation({ mode: 'create' })}><Plus size={16} aria-hidden="true" />Novo pedido</button>}>
-    {notice && <p className={styles.notice} role="status">{notice}</p>}
+    {notice && <FeedbackToast message={notice} />}
     <section className={styles.panel} aria-labelledby="sales-list-title">
       <header className={styles.panelHeader}><div><h2 id="sales-list-title">{config.title} registrados</h2><p>Ordenados pelos registros mais recentes.</p></div><span className={styles.count}>{list.items.length} carregados</span></header>
       <div className={styles.toolbar}>

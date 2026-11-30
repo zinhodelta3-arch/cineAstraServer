@@ -17,6 +17,7 @@ import Modal from './modal';
 import AccountDeletion from './account-deletion';
 import ticket from '../ticket.module.css';
 import './cinema-profile.css';
+import { FeedbackToast } from "@/components/ui/feedback";
 
 async function readCurrentPlan(path, { signal }) {
   return readSessionResponse(await sessionFetch(path, { signal, credentials:'same-origin', cache:'no-store' }));
@@ -61,7 +62,7 @@ function ProfileContent({ session }) {
   if (resource.error) return <div role="alert"><p>{resource.error}</p><Button className="mt-4" onClick={resource.retry}>Tentar novamente</Button></div>;
 
   return <>
-    {notice && <p role="status" className="mb-5 rounded-xl border border-primary/30 p-4 text-sm">{notice}</p>}
+    {notice && <FeedbackToast message={notice} />}
     <div className="grid items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-9">
       <ProfileOverview profile={resource.data} saveProfile={saveProfile} />
       <div className="min-w-0 space-y-3">

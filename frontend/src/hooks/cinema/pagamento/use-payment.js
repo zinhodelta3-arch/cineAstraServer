@@ -84,6 +84,7 @@ export default function usePayment(method = null, draftId = null) {
   const [result, setResult] = useState(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const [formError, setFormError] = useState("");
   const [pollPausedFor, setPollPausedFor] = useState(null);
   const [checkingPayment, setCheckingPayment] = useState(false);
   const [draftState, setDraftState] = useState(null);
@@ -305,12 +306,14 @@ export default function usePayment(method = null, draftId = null) {
 
   async function confirmPayment(type, last4) {
     if (lock.current || result?.paymentId) return;
+    setFormError("");
+    setError("");
     if (!ready) { setError(issue || "Volte à seleção e aceite a oferta antes de continuar."); return; }
     if (type !== "PIX" && !savedMethod) {
-      if (!validCard(card)) { setError("Confira nome, número de 16 dígitos, validade futura e código de 3 ou 4 dígitos."); return; }
-      if (!details.name.trim() || !details.email.trim() || digits(details.phone).length < 8 || !details.street.trim() || !details.number.trim() || !details.city.trim() || details.country === "BR" && (!/^\d{5}-\d{3}$/.test(details.postalCode) || !details.state.trim())) { setError("Confira seus dados de contato e endereço."); return; }
+      if (!validCard(card)) { setFormError("Confira nome, número de 16 dígitos, validade futura e código de 3 ou 4 dígitos."); return; }
+      if (!details.name.trim() || !details.email.trim() || digits(details.phone).length < 8 || !details.street.trim() || !details.number.trim() || !details.city.trim() || details.country === "BR" && (!/^\d{5}-\d{3}$/.test(details.postalCode) || !details.state.trim())) { setFormError("Confira seus dados de contato e endereço."); return; }
     }
-    lock.current = true; setPending(true); setError("");
+    lock.current = true; setPending(true);
     const controller = new AbortController();
     confirming.current = controller;
     const signal = controller.signal;
@@ -334,7 +337,7 @@ export default function usePayment(method = null, draftId = null) {
   }
 
   function confirmCard(event) { event.preventDefault(); confirmPayment(method === "debito" ? "DEBITO" : "CREDITO", digits(card.number).slice(-4)); }
-  function selectMethod(id) { if (canChangeMethod) { setMethodChoice(id); setError(""); } }
+  function selectMethod(id) { if (canChangeMethod) { setMethodChoice(id); setError(""); setFormError(""); } }
   function retryWallet() { setWallet(null); setWalletRetry(value => value + 1); }
   const displayItems = paid && result.items ? result.items : items;
   return { items: displayItems, itemCount: paid || draftId ? displayItems.reduce((count,item) => count + item.quantity, 0) : cart.itemCount, total: paid ? result.total : offer ? Number(offer.total) : draftId ? 0 : cart.total, details, changeDetail, cepStatus,
@@ -342,6 +345,6 @@ export default function usePayment(method = null, draftId = null) {
     profileLoading: needsProfile, profileIncomplete: profile?.incomplete,
     walletLoading: wallet === null, walletError: wallet?.error, retryWallet,
     card, changeCard, session, issue, offer, offerLoading, offerError, accepted, setAccepted, ready,
-    result, pending, error, confirmCard, confirmPix: () => confirmPayment("PIX"), refreshPayment,
+    result, pending, error, formError, confirmCard, confirmPix: () => confirmPayment("PIX"), refreshPayment,
     checkingPayment, pollingPaused: Boolean(paymentId && pollPausedFor===paymentId && canReconcile(paymentStatus,orderStatus)) };
 }

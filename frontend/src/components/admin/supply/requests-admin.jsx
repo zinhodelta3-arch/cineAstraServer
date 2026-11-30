@@ -10,6 +10,7 @@ import { useAdminVenues } from '@/hooks/admin/use-admin-venues';
 import { supplyRequest, useAdminSupply, useSupplyActions } from '@/hooks/admin/use-admin-supply';
 import SupplyLayout, { SupplyState, dateTime, statusName } from './supply-layout';
 import styles from '../catalog/catalog.module.css';
+import { FeedbackInlineAlert, FeedbackToast } from "@/components/ui/feedback";
 
 export default function RequestsAdmin() {
   const [localId, setLocalId] = useState('');
@@ -82,7 +83,7 @@ export default function RequestsAdmin() {
   }
 
   return <SupplyLayout title="Solicitações" description="Acompanhe pedidos de insumos e equipamentos para os cinemas." action={<button type="button" className={styles.primary} onClick={openForm}><Plus size={16} aria-hidden="true" />Nova solicitação</button>}>
-    {actions.notice && <p className={styles.notice} role="status">{actions.notice}</p>}
+    {actions.notice && <FeedbackToast message={actions.notice} />}
     <section className={styles.panel} aria-labelledby="requests-title"><header className={styles.panelHeader}><div><h2 id="requests-title">Pedidos de estoque</h2><p>Os pedidos aprovados podem seguir para a logística.</p></div><span className={styles.count}>{list.items.length} carregados</span></header>
       <div className={styles.toolbar}><label className={styles.filter}>Cinema<select value={localId} onChange={event => setLocalId(event.target.value)}><option value="">Todos</option>{locals.items.map(row => <option key={row.id_local} value={row.id_local}>{row.nome}</option>)}</select></label>{locals.nextCursor && <button type="button" className={styles.secondary} onClick={locals.loadMore} disabled={locals.loadingMore}>Mais cinemas</button>}</div>
       <SupplyState list={list} empty="Nenhuma solicitação encontrada." noun="solicitações" />
@@ -99,7 +100,7 @@ export default function RequestsAdmin() {
       {formOpen && <form className={styles.form} onSubmit={save}>
         <label>Cinema de destino<select name="localId" value={formLocalId} onChange={event => changeLocal(event.target.value)} required><option value="">Selecione</option>{locals.items.filter(row => row.status === 'ATIVO').map(row => <option key={row.id_local} value={row.id_local}>{row.nome}</option>)}</select></label>
         <label>Tipo de item<select value={kind} onChange={event => changeKind(event.target.value)}><option value="input">Insumo</option><option value="equipment">Equipamento</option></select></label>
-        {locals.error && <p className={`${styles.error} ${styles.wide}`} role="alert">{locals.error}</p>}
+        {locals.error && <FeedbackInlineAlert className={`${styles.error} ${styles.wide}`} message={locals.error} />}
         {locals.nextCursor && <button type="button" className={`${styles.secondary} ${styles.wide}`} onClick={locals.loadMore} disabled={locals.loadingMore}>{locals.loadingMore ? 'Carregando…' : 'Mais cinemas'}</button>}
         <div className={`${styles.wide} ${styles.requestPicker}`}>
           <label>Buscar item disponível<input type="search" value={itemQuery} onChange={event => setItemQuery(event.target.value)} placeholder="Nome ou cinema de origem" /></label>
@@ -140,7 +141,7 @@ export default function RequestsAdmin() {
         <div className={`${styles.dialogActions} ${styles.wide}`}><button type="button" className={styles.secondary} onClick={actions.close}>Voltar</button>
           <button type="submit" className={decision === 'approve' ? styles.primary : styles.danger} disabled={actions.pending}>{actions.pending ? 'Aguarde…' : `${verb[decision]} solicitação`}</button></div>
       </form>}
-      {actions.error && <p className={styles.error} role="alert">{actions.error}</p>}
+      {actions.error && <FeedbackInlineAlert className={styles.error} message={actions.error} />}
     </DialogContent></Dialog>
   </SupplyLayout>;
 }

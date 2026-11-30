@@ -8,6 +8,7 @@ import { supplyRequest, useAdminSupply, useSupplyActions } from '@/hooks/admin/u
 import { useAdminSnacks } from '@/hooks/admin/use-admin-snacks';
 import { SupplyState } from './supply-layout';
 import styles from '../catalog/catalog.module.css';
+import { FeedbackInlineAlert, FeedbackToast } from "@/components/ui/feedback";
 
 export default function ReplenishmentLinksAdmin({ locals }) {
   const [origin, setOrigin] = useState('');
@@ -41,7 +42,7 @@ export default function ReplenishmentLinksAdmin({ locals }) {
       <div><h2 id="replenishment-title">Vínculos de reposição</h2><p>Direcione entregas ao saldo de um insumo já cadastrado no cinema de destino.</p></div>
       <button type="button" className={styles.primary} onClick={openForm}><Plus size={16} aria-hidden="true" />Vincular insumos</button>
     </header>
-    {actions.notice && <p className={styles.notice} role="status">{actions.notice}</p>}
+    {actions.notice && <FeedbackToast message={actions.notice} />}
     <SupplyState list={list} empty="Nenhum vínculo de reposição cadastrado." noun="vínculos" />
     {list.items.length > 0 && <div className={styles.tableWrap} role="region" aria-label="Vínculos de reposição" tabIndex={0}>
       <table className={styles.table}>
@@ -76,7 +77,7 @@ export default function ReplenishmentLinksAdmin({ locals }) {
           <button type="button" className={styles.secondary} onClick={actions.close}>Cancelar</button>
           <button type="button" className={styles.danger} disabled={actions.pending} onClick={() => actions.run(() => supplyRequest(`input-links/${actions.dialog.item.id_vinculo}`, { method: 'DELETE' }), 'Vínculo removido.')}>Remover vínculo</button>
         </div>}
-        {actions.error && <p className={styles.error} role="alert">{actions.error}</p>}
+        {actions.error && <FeedbackInlineAlert className={styles.error} message={actions.error} />}
       </DialogContent>
     </Dialog>
   </section>;

@@ -142,9 +142,6 @@
 .sp-delete-profile strong { font-size: 14px; overflow-wrap: anywhere; }
 .sp-delete-profile span { font-size: 11px; color: var(--muted-foreground); }
 .sp-delete-profile > svg { color: var(--destructive); }
-.sp-toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; display: flex; align-items: center; gap: 12px; z-index: 110; width: max-content; max-width: calc(100vw - 32px); border-radius: var(--radius, 10px); background: var(--card); color: var(--card-foreground); border: 1px solid var(--sp-line); font-size: 12px; line-height: 1.6; box-shadow: 0 8px 32px #0004; transition: opacity .2s, transform .2s; }
-.sp-toast.is-visible { opacity: 1; transform: translate(-50%, 0); padding: 14px 16px; pointer-events: auto; }
-.sp-toast > svg { color: var(--primary); }
 .sp-load-error { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 24px auto 0; color: var(--destructive); font-size: 13px; text-align: center; }
 @keyframes sp-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media(min-width: 1500px) { .sp-main { padding-top: 65px; padding-bottom: 60px; } .sp-profiles { margin-top: 50px; } }
@@ -182,6 +179,5 @@
   .sp-actions-right { width: 100%; }
   .sp-actions-right .sp-btn { flex: 1; padding-inline: 10px; font-size: 11px; }
   .sp-dialog-small .sp-dialog-actions { flex-direction: column-reverse; align-items: stretch; }
-  .sp-toast { font-size: 11px; bottom: 15px; }
 }
 @media(prefers-reduced-motion: reduce) { .sp-root *, .sp-root *::before, .sp-root *::after { animation: none !important; transition: none !important; } }

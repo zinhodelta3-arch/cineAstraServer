@@ -9,6 +9,7 @@ import { usePricingList } from "@/hooks/admin/use-admin-pricing";
 import { venueTypes } from "@/lib/api/cinema-locations.mjs";
 import MarketingLayout, { MarketingFooter, MarketingState } from './marketing-layout';
 import styles from '../catalog/catalog.module.css';
+import { FeedbackInlineAlert, FeedbackToast } from "@/components/ui/feedback";
 
 const definitions = {
   banners: { title: 'Banners', noun: 'banners', description: 'Organize os destaques exibidos nas páginas do CineAstra.' },
@@ -42,7 +43,7 @@ export default function PromotionalAdmin({ kind }) {
   }
 
   return <MarketingLayout title={config.title} description={config.description} action={<button type="button" className={styles.primary} onClick={() => actions.open('form')}><Plus size={16} aria-hidden="true" />Novo registro</button>}>
-    {actions.notice && <p className={styles.notice} role="status">{actions.notice}</p>}
+    {actions.notice && <FeedbackToast message={actions.notice} />}
     <section className={styles.panel} aria-labelledby="promotional-title"><header className={styles.panelHeader}><div><h2 id="promotional-title">{config.title} cadastrados</h2><p>Ative apenas os registros prontos para aparecer no site.</p></div><span className={styles.count}>{list.items.length} carregados</span></header>
       <div className={styles.toolbar}><label className={styles.filter}>Status<select value={active} onChange={event => setActive(event.target.value)}><option value="">Todos</option><option value="true">Ativos</option><option value="false">Inativos</option></select></label>{kind === 'banners' && <label className={styles.filter}>Página<select value={placement} onChange={event => setPlacement(event.target.value)}><option value="">Todas</option>{Object.entries(placements).map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></label>}</div>
       <MarketingState list={list} empty={`Nenhum registro de ${config.title.toLowerCase()} encontrado.`} noun={config.noun} />
@@ -59,9 +60,9 @@ export default function PromotionalAdmin({ kind }) {
 <p className={styles.hint}>Com uma promoção vinculada, o site usa a página de compra da categoria. O banner aparece durante a vigência da promoção pública.</p>
 {promotions.loading && <p role="status">Carregando promoções…</p>}
 {promotions.nextCursor && <button type="button" className={styles.secondary} disabled={promotions.loadingMore} onClick={promotions.loadMore}>Mais promoções</button>}
-{promotions.error && <p role="alert" className={styles.error}>{promotions.error}</p>}
+{promotions.error && <FeedbackInlineAlert className={styles.error} message={promotions.error} />}
 </div>}<div className={`${styles.wide} ${styles.checks}`}><label><input type="checkbox" name="active" defaultChecked={item?.active ?? false} />Ativo no site</label></div><div className={`${styles.dialogActions} ${styles.wide}`}><button type="button" className={styles.secondary} onClick={actions.close}>Cancelar</button><button type="submit" className={styles.primary} disabled={actions.pending}>{actions.pending ? 'Salvando…' : 'Salvar conteúdo'}</button></div></form>}
-      {actions.dialog?.type === 'status' && <div className={styles.dialogActions}><button type="button" className={styles.secondary} onClick={actions.close}>Voltar</button><button type="button" className={styles.primary} disabled={actions.pending} onClick={() => actions.run(() => marketingRequest(`${kind}/${item.id}`, { method: 'PATCH', body: { active: !item.active } }), item.active ? 'Conteúdo desativado.' : 'Conteúdo ativado.')}>{actions.pending ? 'Aguarde…' : item?.active ? 'Desativar' : 'Ativar'}</button></div>}{actions.error && <p className={styles.error} role="alert">{actions.error}</p>}
+      {actions.dialog?.type === 'status' && <div className={styles.dialogActions}><button type="button" className={styles.secondary} onClick={actions.close}>Voltar</button><button type="button" className={styles.primary} disabled={actions.pending} onClick={() => actions.run(() => marketingRequest(`${kind}/${item.id}`, { method: 'PATCH', body: { active: !item.active } }), item.active ? 'Conteúdo desativado.' : 'Conteúdo ativado.')}>{actions.pending ? 'Aguarde…' : item?.active ? 'Desativar' : 'Ativar'}</button></div>}{actions.error && <FeedbackInlineAlert className={styles.error} message={actions.error} />}
     </DialogContent></Dialog>
   </MarketingLayout>;
 }

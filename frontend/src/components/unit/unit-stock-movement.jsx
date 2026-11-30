@@ -59,7 +59,7 @@ export default function UnitStockMovement({ inputs, equipment, reloadStock }) {
         <label>Justificativa<input name="reason" required maxLength={255} disabled={action.pending} /></label>
         <button type="submit" className={styles.button} disabled={action.pending || !item || max < 1}>{action.pending ? 'Registrando…' : 'Registrar'}</button>
       </form>
-      <UnitFeedback error={action.error} notice={action.notice} />
+      <UnitFeedback error={action.error} notice={action.notice} floating />
     </div>
   </section>;
 }

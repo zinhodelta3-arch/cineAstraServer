@@ -6,6 +6,7 @@ import { marketingRequest, useAdminMarketing, useMarketingActions } from '@/hook
 import { articlePath, newsCategories } from '@/lib/content/cineastra-news.mjs';
 import MarketingLayout, { dateTime, MarketingFooter, MarketingState } from './marketing-layout';
 import styles from '../catalog/catalog.module.css';
+import { FeedbackInlineAlert, FeedbackToast } from "@/components/ui/feedback";
 
 export default function NewsAdmin() {
   const list = useAdminMarketing('news?limit=20');
@@ -28,7 +29,7 @@ export default function NewsAdmin() {
   }
   return <MarketingLayout title="Notícias" description="Escreva e publique as matérias que aparecem no CineAstraNews e no badge do Cinema."
     action={<button type="button" className={styles.primary} onClick={() => actions.open('form')}><Plus size={16} aria-hidden="true" />Nova notícia</button>}>
-    {actions.notice && <p className={styles.notice} role="status">{actions.notice}</p>}
+    {actions.notice && <FeedbackToast message={actions.notice} />}
     <section className={styles.panel} aria-label="Notícias cadastradas">
       <MarketingState list={list} empty="Nenhuma notícia cadastrada." noun="notícias" />
       {list.items.length > 0 && <div className={styles.tableWrap} role="region" aria-label="Tabela de notícias" tabIndex={0}>
@@ -67,7 +68,7 @@ export default function NewsAdmin() {
             <button type="submit" className={styles.primary} disabled={actions.pending}>{actions.pending ? 'Salvando…' : 'Salvar notícia'}</button>
           </div>
         </form>}
-        {actions.error && <p className={styles.error} role="alert">{actions.error}</p>}
+        {actions.error && <FeedbackInlineAlert className={styles.error} message={actions.error} />}
       </DialogContent>
     </Dialog>
   </MarketingLayout>;

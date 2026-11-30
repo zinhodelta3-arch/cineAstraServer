@@ -9,6 +9,7 @@ import UnitLayout, { UnitFeedback, UnitListState, UnitMore, label } from './unit
 import UnitSessionForm from './unit-session-form';
 import SessionContext, { sessionHref, useSessionContext } from '@/components/session-context/session-context';
 import styles from './unit.module.css';
+import { FeedbackInlineAlert } from "@/components/ui/feedback";
 
 const statuses = ['AGENDADA','ATRASADA','EM_CARTAZ','EXPIRADA','INTERROMPIDA','ENCERRADA','CANCELADA'];
 const transitions = {
@@ -131,7 +132,7 @@ export default function UnitSessions({ canManage = false }) {
             </button>
           </div>
         </>}
-        {action.error && <p className={`${styles.message} ${styles.error}`} role="alert">{action.error}</p>}
+        {action.error && <FeedbackInlineAlert className={`${styles.message} ${styles.error}`} message={action.error} />}
       </DialogContent>
     </Dialog>
   </UnitLayout>;

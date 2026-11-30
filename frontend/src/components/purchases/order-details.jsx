@@ -186,7 +186,7 @@ export default function OrderDetails({order,onClose,onChanged}){
     <DialogDescription>{summary.createdAt ? `${purchaseDate(summary.createdAt)} (Brasília) · Total do pedido: ${purchaseMoney(summary.total)}` : 'Detalhes da compra'}</DialogDescription>
    </div>
   </DialogHeader>
-  <OperationFeedback success={s.notice} pending={s.pending||s.downloading} toast/>
+  <OperationFeedback success={s.notice} pending={s.pending||s.downloading}/>
   {s.error&&<p role="alert" className="text-sm text-destructive">{s.error}</p>}
   <ResourceState resource={s.detail} />
   {data&&<>

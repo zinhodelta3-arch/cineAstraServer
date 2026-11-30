@@ -15,6 +15,7 @@ import { SubscriptionCheckout } from './plans-subscription';
 import { SubscriptionInvitations, SubscriptionParticipants } from './subscription-sharing';
 import ticket from '../ticket.module.css';
 import '../perfil/cinema-profile.css';
+import { FeedbackInlineAlert } from "@/components/ui/feedback";
 
 const planName = (item, names) => item.planName ?? names[item.planId] ?? `Plano #${item.planId}`;
 
@@ -154,7 +155,7 @@ function SubscriptionList({ subscription: s, initialPaymentId }) {
       <DialogContent>
         <DialogTitle>Cancelar assinatura</DialogTitle>
         <DialogDescription>O cancelamento encerra a renovação. A elegibilidade para reembolso segue as condições da contratação.</DialogDescription>
-        {s.error && <p role="alert" className="text-destructive">{s.error}</p>}
+        {s.error && <FeedbackInlineAlert className="text-destructive" message={s.error} />}
         <div className="flex flex-wrap justify-end gap-2">
           <Button type="button" variant="outline" disabled={s.pending} onClick={() => setCancelId(null)}>Voltar</Button>
           <Button type="button" variant="destructive" disabled={s.pending} onClick={async () => { if (await s.cancel(cancelId)) setCancelId(null); }}>{s.pending ? 'Cancelando…' : 'Confirmar cancelamento'}</Button>

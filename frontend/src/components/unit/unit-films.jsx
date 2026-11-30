@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { unitOperation, useUnitAction, useUnitContext, useUnitList } from '@/hooks/unit/use-unit-data';
 import UnitLayout, { UnitFeedback, UnitListState, UnitMore } from './unit-layout';
 import styles from './unit.module.css';
+import { FeedbackInlineAlert } from "@/components/ui/feedback";
 
 const dialogCopy = {
   add: ['Adicionar filme', 'Busque um título no catálogo do CineAstra.'],
@@ -121,7 +122,7 @@ export default function UnitFilms({ canManage = false }) {
         <DialogTitle>{dialogCopy[dialog?.kind]?.[0]}</DialogTitle>
         <DialogDescription>{dialogCopy[dialog?.kind]?.[1]}</DialogDescription>
         {dialog && <OfferEditor key={`${dialog.kind}:${dialog.film?.id_filme ?? ''}`} dialog={dialog} action={action} onClose={close} />}
-        {action.error && <p role="alert" className={`${styles.message} ${styles.error}`}>{action.error}</p>}
+        {action.error && <FeedbackInlineAlert className={`${styles.message} ${styles.error}`} message={action.error} />}
       </DialogContent>
     </Dialog>
   </UnitLayout>;

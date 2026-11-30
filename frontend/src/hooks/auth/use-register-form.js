@@ -3,7 +3,7 @@
 import { maskCpf } from "@/lib/br-fields.mjs";
 import {useState,useEffect,useRef} from 'react';
 import {registrationDocuments} from '@/lib/auth/registration-documents.mjs';
-import {passwordValid} from '@/lib/auth/destination.mjs';
+import {passwordValid,registrationPasswordMinLength} from '@/lib/auth/destination.mjs';
 import {sessionRequest} from './use-auth-form';
 export function useRegisterForm(){
  const [form,setForm]=useState({name:'',email:'',cpf:'',dateOfBirth:'',password:'',confirmPassword:''});
@@ -19,7 +19,7 @@ export function useRegisterForm(){
  const handleSubmit=async event=>{
   event.preventDefault();if(busy.current||success)return;
   if(!documents||!accepted){setMessage('Leia e aceite os termos e a política de privacidade.');return;}
-  if(!passwordValid(form.password,form.confirmPassword)){setMessage('As senhas devem ser iguais e ter pelo menos 12 caracteres, maiúscula, minúscula, número e símbolo; máximo de 72 bytes.');return;}
+  if(!passwordValid(form.password,form.confirmPassword,registrationPasswordMinLength)){setMessage(`As senhas devem ser iguais e ter pelo menos ${registrationPasswordMinLength} caracteres, maiúscula, minúscula, número e símbolo (até 72 bytes).`);return;}
   busy.current=true;setPending(true);setMessage('');const abort=new AbortController();active.current=abort;
   try{await sessionRequest('register',{name:form.name.trim(),email:form.email.trim(),cpf:form.cpf.replace(/[.\-\s]/g,''),dateOfBirth:form.dateOfBirth,password:form.password,passwordConfirmation:form.confirmPassword,documentsSource:'LOCAL_TEST_PDF',termsVersion:documents.terms.version,privacyVersion:documents.privacy.version,acceptTerms:true,acceptPrivacy:true},abort.signal);if(!abort.signal.aborted){setSuccess(true);setForm(f=>({...f,password:'',confirmPassword:''}));window.location.replace('/auth/login');}}
   catch(e){if(!abort.signal.aborted)setMessage(e.message||'Não foi possível criar sua conta.');}

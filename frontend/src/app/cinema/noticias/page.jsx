@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { publicGet } from '@/lib/api/public-api.mjs';
 import { articlePath, newsCategories, newsParagraphs } from '@/lib/content/cineastra-news.mjs';
 import { copyText } from '@/lib/copy-text.mjs';
+import { FeedbackInlineAlert, showFeedbackToast } from '@/components/ui/feedback';
 import ticket from '@/components/cinema/ticket.module.css';
 
 const editionDate = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'America/Sao_Paulo' });
@@ -83,7 +84,8 @@ export default function NewsPage() {
   async function share() {
     try {
       await copyText(new URL(articlePath(id), window.location.origin).href);
-      setShareNotice('Link copiado.');
+      setShareNotice('');
+      showFeedbackToast('Link copiado.');
     } catch {
       setShareNotice('Não foi possível copiar o link.');
     }
@@ -134,7 +136,7 @@ export default function NewsPage() {
         <DialogDescription>{article ? `${article.categoria} · ${articleDate(article)}` : articleError ?? 'Carregando matéria…'}</DialogDescription>
         {article && <><div className={ticket.tear} aria-hidden="true" /><div className="space-y-4 whitespace-pre-line text-sm leading-7">
           {newsParagraphs(article.corpo).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-        </div><div className="flex flex-wrap items-center gap-3"><Button type="button" variant="outline" onClick={share}><Share2 size={16} aria-hidden="true" />Copiar link</Button><span role="status" className="text-sm text-muted-foreground">{shareNotice}</span></div></>}
+        </div><div className="flex flex-wrap items-center gap-3"><Button type="button" variant="outline" onClick={share}><Share2 size={16} aria-hidden="true" />Copiar link</Button><FeedbackInlineAlert message={shareNotice} /></div></>}
       </DialogContent>
     </Dialog>
   </main>;

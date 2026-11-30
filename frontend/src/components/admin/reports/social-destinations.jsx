@@ -9,6 +9,7 @@ import TablePagination from '@/components/ui/table-pagination';
 import { reportRequest, useAdminReport } from '@/hooks/admin/use-admin-reports';
 import { money, ReportState, utcDateTime } from './reports-layout';
 import styles from '../catalog/catalog.module.css';
+import { FeedbackInlineAlert } from "@/components/ui/feedback";
 
 const categories = {
   CARIDADE: 'Instituição de caridade',
@@ -77,7 +78,7 @@ function DestinationForm({ row, onClose, onSaved }) {
         <label>Recurso<input name="resource" maxLength={150} defaultValue={row?.resource ?? ''} /></label>
         <label>Valor em reais<MoneyInput name="amount" defaultValue={row?.amount} maxWholeDigits={10} /></label>
         <label className={styles.wide}>Referência contábil<input name="accountingReference" maxLength={150} defaultValue={row?.accountingReference ?? ''} /></label>
-        {error && <p className={`${styles.error} ${styles.wide}`} role="alert">{error}</p>}
+        {error && <FeedbackInlineAlert className={`${styles.error} ${styles.wide}`} message={error} />}
         <div className={`${styles.dialogActions} ${styles.wide}`}>
           <button type="button" className={styles.secondary} disabled={pending} onClick={onClose}>Cancelar</button>
           <button type="submit" className={styles.primary} disabled={pending}>{pending ? 'Salvando…' : 'Salvar destinação'}</button>
