@@ -9,6 +9,8 @@ var CFG = {
   MQTT_USER: 'cineastra',
   MQTT_PASS: "PREENCHA_A_SENHA_DO_MQTT", // Igual a MQTT_PASSWORD no iot/.env.
   DEVICE_ID: 'ESP32_CINEMA',
+  LOCATION_NAME: "CineAstra Shopping ABC",
+  LOCATION_ID: 900002, // Identificação do leitor; a unidade é validada pelo backend.
   LED_POWER: D2,
   LED: D14,
   US1_TRIGGER: D19,
@@ -223,7 +225,7 @@ function onInit() {
   mqtt = require('MQTT').create(CFG.MQTT_BROKER, { port: CFG.MQTT_PORT,
     client_id: CFG.DEVICE_ID, username: CFG.MQTT_USER, password: CFG.MQTT_PASS, keep_alive: 30 });
   mqtt.on('connected', function() { conectandoMqtt = false; mqtt.subscribe(prefixo + '/resultado', { qos: 1 }); });
-  mqtt.on('subscribed', function() { mqttPronto = true; console.log('MQTT pronto'); publicarEstado(); });
+  mqtt.on('subscribed', function() { mqttPronto = true; console.log('MQTT pronto - ' + CFG.LOCATION_NAME + ' (' + CFG.LOCATION_ID + ')'); publicarEstado(); });
   mqtt.on('publish', receberResultado);
   mqtt.on('disconnected', function() { mqttPronto = false; conectandoMqtt = false; tentativaMqtt = getTime(); });
   mqtt.on('error', function() { mqttPronto = false; conectandoMqtt = false; tentativaMqtt = getTime(); });
