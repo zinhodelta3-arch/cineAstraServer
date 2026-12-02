@@ -1,5 +1,6 @@
 -- Mostra CineAstra | 250 filmes já cadastrados, recuperados da carga das páginas 1 a 5.
--- Aplique depois do instalador/migração 71, dos inserts 01 e 04 do catálogo e do 01 desta pasta.
+-- Use o schema com a migração 71, o insert principal 01 e o 01 desta pasta.
+-- Para repor os títulos faltantes, aplique antes o 00_catalogo_mostra_faltantes.sql.
 -- Execute em uma única conexão MySQL, sem --force. A seleção usa os títulos e anos exatos.
 -- Se o catálogo foi instalado em outra ordem, os IDs locais podem ser diferentes.
 -- Cada filme recebe uma sessão em um dos 11 locais. As datas são relativas à importação.

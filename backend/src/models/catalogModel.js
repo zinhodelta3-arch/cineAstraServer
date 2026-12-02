@@ -29,7 +29,19 @@ export function createCatalogModel(database) {
         }
         if (q.classificacao) { where.push('f.classificacao = ?'); args.push(q.classificacao); }
         if (q.upcoming !== undefined) where.push(q.upcoming ? 'f.data_lancamento > UTC_DATE()' : '(f.data_lancamento IS NULL OR f.data_lancamento <= UTC_DATE())');
-        if (q.localId) { where.push(scheduledFilmAtLocation); args.push(q.localId); }
+        if (q.localId) {
+            if (q.upcoming === true) {
+                // A cinema can announce a film before it schedules any screenings.
+                where.push(`(${scheduledFilmAtLocation} OR EXISTS (
+                    SELECT 1 FROM ofertas_filmes_unidade o JOIN locais l ON l.id_local=o.id_local
+                    WHERE o.id_filme=f.id_filme AND o.id_local=? AND o.ativa=TRUE AND l.status='ATIVO'
+                ))`);
+                args.push(q.localId, q.localId);
+            } else {
+                where.push(scheduledFilmAtLocation);
+                args.push(q.localId);
+            }
+        }
         if (q.sale !== undefined) {
             const available = q.localId ? bookableFilmAtLocation : bookableFilm;
             where.push(q.sale === 'open' ? available : `NOT (${available})`);

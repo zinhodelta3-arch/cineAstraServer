@@ -1,12 +1,13 @@
 "use client";
 
-import { Film, Ticket, Clock3, ChevronLeft, ChevronRight, Sparkles, Play, Pause } from "lucide-react";
+import { Film, Ticket, Clock3, ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
 import { useState } from "react";
 import Image from "next/image";
-import { Badge, SmartImg, Button } from "./home-ui";
+import { SmartImg, Button } from "./home-ui";
 import { useHomeHero } from "@/hooks/cinema/home/use-home-hero";
 import TrailerButton from "./trailer-modal";
 import ResponsiveFilmBanner from "../filmes/responsive-film-banner";
+import styles from "./hero-section.module.css";
 
 export default function HeroSection({ movies, onSelectMovie }) {
   const [trailerOpen, setTrailerOpen] = useState(false);
@@ -43,11 +44,11 @@ export default function HeroSection({ movies, onSelectMovie }) {
       <div className="relative z-20 mx-auto w-full max-w-[1600px] px-5 pb-12 md:px-8">
         <div className="grid items-end gap-7 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div>
-            <div className="flex items-center gap-3 mb-5 flex-wrap">
-              <Badge className="bg-primary/15 border border-primary/40 text-primary">
-                <Sparkles className="w-3 h-3 mr-1" aria-hidden="true" /> {movie.label ?? "No catálogo"}
-              </Badge>
-
+            <div className="mb-5">
+              <span className={styles.status} data-on-sale={movie.onSale || undefined}>
+                <span className={styles.stub} aria-hidden="true"><Ticket size={13} /></span>
+                <span className={styles.label}>{movie.label ?? "No catálogo"}</span>
+              </span>
             </div>
             <p className="text-primary font-semibold text-sm mb-3 max-w-lg">{movie.subtitle}</p>
             <h1 className="f-display mb-5 max-w-[19ch] break-words text-[clamp(2.75rem,6.8vw,6rem)] font-black uppercase leading-[.94] text-foreground">{movie.title}</h1>
@@ -65,21 +66,21 @@ export default function HeroSection({ movies, onSelectMovie }) {
             </div>
           </div>
 
-          {movies.length > 1 && <div className="w-fit max-w-full rounded-lg border border-border bg-card/90 p-2.5">
-            <div className="flex max-w-full flex-wrap gap-1.5">
+          {movies.length > 1 && <div className={styles.selector} role="group" aria-label="Seletor de filmes em destaque">
+            <div className={styles.filmstrip}>
               {movies.map((m, i) => (
                 <button key={m.id} type="button" onClick={() => setCur(i)} aria-label={m.title} aria-pressed={i === cur}
-                  className={`h-16 w-11 overflow-hidden rounded border-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-safe:transition-opacity sm:h-[4.75rem] sm:w-[3.5rem] ${i === cur ? "border-primary" : "border-transparent opacity-60 hover:opacity-100"}`}>
+                  className={styles.frame}>
                   <SmartImg src={m.poster} title={m.title} icon={Film} />
                 </button>
               ))}
             </div>
-            <div className="mt-2 flex items-center justify-between gap-2 border-t border-dashed border-border pt-2">
-              <span className="ml-1 text-xs tabular-nums text-muted-foreground" aria-label={`Destaque ${cur + 1} de ${movies.length}`}>{cur + 1} / {movies.length}</span>
+            <div className={styles.selectorFooter}>
+              <span className={styles.counter} aria-label={`Destaque ${cur + 1} de ${movies.length}`}><strong>{cur + 1}</strong> / {movies.length}</span>
               <div className="flex items-center gap-1">
-                <Button size="icon" variant="outline" aria-label="Destaque anterior" onClick={() => setCur((p) => (p === 0 ? movies.length - 1 : p - 1))}><ChevronLeft className="size-5" aria-hidden="true" /></Button>
-                <Button size="icon" variant="outline" aria-label={autoplay ? "Pausar rotação dos destaques" : "Iniciar rotação dos destaques"} onClick={() => setAutoplay(value => !value)}>{autoplay ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}</Button>
-                <Button size="icon" variant="outline" aria-label="Próximo destaque" onClick={() => setCur((p) => (p + 1) % movies.length)}><ChevronRight className="size-5" aria-hidden="true" /></Button>
+                <Button size="icon" variant="outline" className={styles.control} aria-label="Destaque anterior" onClick={() => setCur((p) => (p === 0 ? movies.length - 1 : p - 1))}><ChevronLeft className="size-5" aria-hidden="true" /></Button>
+                <Button size="icon" variant="outline" className={styles.control} aria-label={autoplay ? "Pausar rotação dos destaques" : "Iniciar rotação dos destaques"} onClick={() => setAutoplay(value => !value)}>{autoplay ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}</Button>
+                <Button size="icon" variant="outline" className={styles.control} aria-label="Próximo destaque" onClick={() => setCur((p) => (p + 1) % movies.length)}><ChevronRight className="size-5" aria-hidden="true" /></Button>
               </div>
             </div>
           </div>}

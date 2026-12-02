@@ -37,9 +37,10 @@ CREATE TEMPORARY TABLE mostra_insumo_catalogo AS
 WITH referencias AS (
     SELECT i.id_insumo,i.id_fornecedor,i.nome,i.descricao,i.categoria,i.quantidade_minima,
            i.preco,i.custo_receita,i.custo_parceria,
-           GREATEST(1,i.quantidade-i.quantidade_reservada,i.quantidade_minima) AS saldo_inicial,
+           GREATEST(1,CAST(i.quantidade AS SIGNED)-CAST(i.quantidade_reservada AS SIGNED),i.quantidade_minima) AS saldo_inicial,
            ROW_NUMBER() OVER (
-               PARTITION BY LOWER(TRIM(i.nome)),LOWER(TRIM(COALESCE(i.categoria,'')))
+               PARTITION BY TRIM(REGEXP_REPLACE(i.nome,'[[:space:]]+',' ')) COLLATE utf8mb4_0900_ai_ci,
+                            TRIM(REGEXP_REPLACE(COALESCE(i.categoria,''),'[[:space:]]+',' ')) COLLATE utf8mb4_0900_ai_ci
                ORDER BY FIELD(l.nome,'CineAstra Paulista','CineAstra Shopping ABC','CineAstra Campinas'),i.id_insumo
            ) AS prioridade
     FROM insumos i
@@ -62,8 +63,10 @@ FROM mostra_insumo_destinos d JOIN locais l ON l.slug=d.slug
 CROSS JOIN mostra_insumo_catalogo c
 WHERE NOT EXISTS (
     SELECT 1 FROM insumos i WHERE i.id_local=l.id_local
-      AND LOWER(TRIM(i.nome))=LOWER(TRIM(c.nome))
-      AND LOWER(TRIM(COALESCE(i.categoria,'')))=LOWER(TRIM(COALESCE(c.categoria,'')))
+      AND TRIM(REGEXP_REPLACE(i.nome,'[[:space:]]+',' ')) COLLATE utf8mb4_0900_ai_ci
+          = TRIM(REGEXP_REPLACE(c.nome,'[[:space:]]+',' ')) COLLATE utf8mb4_0900_ai_ci
+      AND TRIM(REGEXP_REPLACE(COALESCE(i.categoria,''),'[[:space:]]+',' ')) COLLATE utf8mb4_0900_ai_ci
+          = TRIM(REGEXP_REPLACE(COALESCE(c.categoria,''),'[[:space:]]+',' ')) COLLATE utf8mb4_0900_ai_ci
 );
 
 INSERT INTO mostra_insumo_validacao
@@ -94,6 +97,21 @@ JOIN insumos destino ON destino.id_local=p.id_local AND destino.id_fornecedor=p.
     AND destino.nome=p.nome AND destino.categoria<=>p.categoria
 JOIN insumos_imagens im ON im.id_insumo=p.id_insumo
 ORDER BY destino.id_insumo,im.ordem,im.id_imagem;
+
+-- Repara capas ausentes também em insumos que já existiam no destino.
+INSERT INTO insumos_imagens (id_insumo,tipo,url,texto_alternativo,ordem)
+SELECT destino.id_insumo,'PRINCIPAL',im.url,im.texto_alternativo,im.ordem
+FROM mostra_insumo_destinos d JOIN locais l ON l.slug=d.slug
+JOIN insumos destino ON destino.id_local=l.id_local
+JOIN mostra_insumo_catalogo c
+  ON TRIM(REGEXP_REPLACE(destino.nome,'[[:space:]]+',' ')) COLLATE utf8mb4_0900_ai_ci
+     = TRIM(REGEXP_REPLACE(c.nome,'[[:space:]]+',' ')) COLLATE utf8mb4_0900_ai_ci
+ AND TRIM(REGEXP_REPLACE(COALESCE(destino.categoria,''),'[[:space:]]+',' ')) COLLATE utf8mb4_0900_ai_ci
+     = TRIM(REGEXP_REPLACE(COALESCE(c.categoria,''),'[[:space:]]+',' ')) COLLATE utf8mb4_0900_ai_ci
+JOIN insumos_imagens im ON im.id_insumo=c.id_insumo AND im.tipo='PRINCIPAL'
+WHERE NOT EXISTS (
+    SELECT 1 FROM insumos_imagens atual WHERE atual.id_insumo=destino.id_insumo AND atual.tipo='PRINCIPAL'
+);
 
 COMMIT;
 

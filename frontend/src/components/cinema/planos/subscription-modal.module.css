@@ -1,0 +1,151 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: color-mix(in oklab, var(--background) 42%, rgb(0 0 0 / 78%));
+  backdrop-filter: blur(4px);
+}
+
+.popup {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  z-index: 1101;
+  display: flex;
+  flex-direction: column;
+  width: min(880px, calc(100% - 28px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+  color: var(--card-foreground);
+  font-size: .875rem;
+}
+
+:global(body):has(.popup[data-open]) :global(.ca-a11y-trigger) {
+  visibility: hidden;
+}
+
+.header {
+  position: relative;
+  flex: none;
+  padding: 24px 26px 16px;
+  border-bottom: 1px dashed var(--ticket-rule);
+}
+
+.title, .heading, .planName { font-weight: 800; line-height: 1.05; }
+.title { padding-inline-end: 38px; font-size: clamp(2rem, 5vw, 3.5rem); }
+.heading { margin-bottom: 12px; font-size: clamp(1.55rem, 4vw, 2rem); }
+.heading:focus { outline: none; }
+
+.close {
+  position: absolute;
+  inset: 12px 12px auto auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+}
+
+.close:hover:not(:disabled) { background: color-mix(in oklab, var(--foreground) 8%, transparent); }
+
+.steps {
+  display: flex;
+  align-items: center;
+  margin-top: 14px;
+  color: var(--muted-foreground);
+  font-size: .8125rem;
+}
+
+.steps li { display: flex; align-items: center; }
+.steps li + li::before {
+  width: clamp(8px, 3vw, 34px);
+  margin-inline: clamp(4px, 1vw, 8px);
+  border-top: 1px dashed var(--ticket-rule);
+  content: "";
+}
+.steps li[data-complete] { color: var(--foreground); }
+.steps li[aria-current] { color: var(--primary); font-weight: 800; }
+
+.scroller { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.body { display: grid; grid-template-columns: minmax(0, 1fr) 238px; }
+.pane { min-width: 0; padding: 22px 26px; overflow-wrap: anywhere; }
+.pane :is(input[type="radio"], input[type="checkbox"]) { flex: none; accent-color: var(--primary); }
+.pane [role="alert"] { margin-bottom: 12px; }
+
+.options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.periods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 50px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--background);
+  cursor: pointer;
+}
+.option:has(:checked) {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 11%, var(--card));
+}
+.option:has(:disabled) { cursor: default; }
+
+.summary {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  min-width: 0;
+  padding: 22px 19px;
+  border-inline-start: 1px dashed var(--ticket-rule);
+}
+.summaryLabel { display: flex; align-items: center; gap: 7px; color: var(--primary); font-weight: 750; }
+.planName { font-size: 2.1rem; }
+.details { font-size: .8125rem; }
+.details > div { display: flex; justify-content: space-between; gap: 8px; padding-block: 4px; }
+.details dt { color: var(--muted-foreground); }
+.total { padding-top: 10px; border-top: 1px dashed var(--ticket-rule); }
+.total strong { color: var(--primary); font-size: 2.2rem; font-weight: 800; line-height: 1; }
+
+.actions {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 26px;
+  border-top: 1px dashed var(--ticket-rule);
+  background: color-mix(in oklab, var(--primary) 4%, var(--card));
+}
+.actions::before, .actions::after {
+  position: absolute;
+  top: -8px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--background);
+  pointer-events: none;
+  content: "";
+}
+.actions::before { left: -8px; }
+.actions::after { right: -8px; }
+.actions > :is(button, a) { min-height: 44px; max-width: 100%; height: auto; white-space: normal; text-align: center; }
+
+@media (max-width: 690px) {
+  .header { padding: 22px 16px 11px; }
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .pane { padding: 15px 16px; }
+  .option { gap: 4px; padding-inline: 5px; font-size: .8125rem; }
+  .summary { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; padding: 10px 16px; border-inline-start: 0; border-top: 1px dashed var(--ticket-rule); }
+  .summaryLabel { grid-column: 1 / -1; }
+  .planName { font-size: 1.55rem; }
+  .details { display: flex; grid-row: 3; flex-wrap: wrap; gap: 0 8px; }
+  .details > div { gap: 4px; padding: 0; }
+  .details > div:last-child { display: none; }
+  .total { grid-area: 2 / 2 / 4; border: 0; padding-top: 0; text-align: end; }
+  .total strong { font-size: 1.55rem; }
+  .actions { padding: 8px 12px; }
+}

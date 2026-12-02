@@ -37,9 +37,13 @@ export function createCommerceGalleryModel(database) {
         clearPrincipal(type, c, parentId) { const s = spec(type); return c.execute(`UPDATE ${s.table} SET tipo = 'ALTERNATIVA' WHERE ${s.id} = ? AND tipo = 'PRINCIPAL'`, [parentId]); },
         async lockMatchingProducts(type, c, id) {
             const { parent, id: column } = spec(type);
-            const group = type === 'inputs' ? 'categoria' : 'id_evento';
+            const normalized = field => `TRIM(REGEXP_REPLACE(COALESCE(${field},''), '[[:space:]]+', ' ')) COLLATE utf8mb4_0900_ai_ci`;
+            const match = type === 'inputs'
+                ? `${normalized('target.nome')} = ${normalized('source.nome')}
+                   AND ${normalized('target.categoria')} = ${normalized('source.categoria')}`
+                : 'target.nome = source.nome AND target.id_evento <=> source.id_evento';
             const [rows] = await c.execute(`SELECT target.${column} AS id FROM ${parent} source
-                JOIN ${parent} target ON target.nome = source.nome AND target.${group} <=> source.${group}
+                JOIN ${parent} target ON ${match}
                 WHERE source.${column} = ? AND (target.id_local IS NOT NULL OR target.${column} = ?)
                 ORDER BY target.${column} FOR UPDATE OF target`, [id,id]);
             return rows.map(row => idString(row.id));

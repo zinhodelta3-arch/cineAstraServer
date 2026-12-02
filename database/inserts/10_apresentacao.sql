@@ -6,6 +6,11 @@ SET SESSION time_zone = '+00:00';
 START TRANSACTION;
 SET @hoje_apresentacao = DATE(UTC_TIMESTAMP() - INTERVAL 3 HOUR);
 
+-- Serializa a carga com outros agendamentos das mesmas unidades.
+SELECT id_local FROM locais
+WHERE id_local IN (900001,900002,900003)
+ORDER BY id_local FOR UPDATE;
+
 CREATE TEMPORARY TABLE apresentacao_programacao (
     id_sala INT UNSIGNED NOT NULL,
     id_local INT UNSIGNED NOT NULL,
@@ -20,7 +25,8 @@ CREATE TEMPORARY TABLE apresentacao_programacao (
 INSERT INTO apresentacao_programacao (id_sala,id_local,id_filme,id_equipe_origem,dia,inicio,fim)
 SELECT r.id_sala,r.id_local,f.id_filme,r.id_equipe_origem,
        DATE_ADD(@hoje_apresentacao,INTERVAL dias.numero DAY),'19:30:00',
-       ADDTIME('19:30:00',SEC_TO_TIME((f.duracao + 30) * 60))
+       TIME(TIMESTAMP(DATE_ADD(@hoje_apresentacao,INTERVAL dias.numero DAY),'19:30:00')
+            + INTERVAL (f.duracao + 30) MINUTE)
 FROM (
     SELECT 900001 AS id_sala,900001 AS id_local,900001 AS id_equipe_origem,'Batman: O Cavaleiro das Trevas' AS titulo
     UNION ALL SELECT 900004,900002,900002,'A Viagem de Chihiro'
@@ -32,13 +38,19 @@ JOIN locais l ON l.id_local=sa.id_local AND l.status='ATIVO' AND l.tipo_local='C
 JOIN filmes f ON f.id_filme=(SELECT MIN(c.id_filme) FROM filmes c
     WHERE c.titulo=r.titulo AND c.status='ATIVO' AND c.disponivel_cinema=TRUE AND c.trailer IS NOT NULL AND c.imagem IS NOT NULL)
 WHERE EXISTS (SELECT 1 FROM assentos a WHERE a.id_sala=sa.id_sala AND a.status='ATIVA')
+  AND f.duracao > 0 AND f.duracao + 30 < 1440
   AND EXISTS (SELECT 1 FROM filmes_imagens g WHERE g.id_filme=f.id_filme AND g.tipo='BANNER')
   AND NOT EXISTS (SELECT 1 FROM ofertas_filmes_unidade o WHERE o.id_local=r.id_local AND o.id_filme=f.id_filme AND o.ativa=FALSE)
   AND NOT EXISTS (SELECT 1 FROM sessoes s
-    WHERE s.id_sala=r.id_sala AND s.data=DATE_ADD(@hoje_apresentacao,INTERVAL dias.numero DAY)
+    WHERE s.id_sala=r.id_sala
+      AND s.data BETWEEN DATE_ADD(@hoje_apresentacao,INTERVAL (dias.numero - 1) DAY)
+                     AND DATE_ADD(@hoje_apresentacao,INTERVAL (dias.numero + 1) DAY)
       AND s.status IN ('AGENDADA','EM_CARTAZ') AND s.arquivada_em IS NULL
-      AND s.horario_inicio<ADDTIME('19:30:00',SEC_TO_TIME((f.duracao + 30) * 60))
-      AND s.horario_fim>'19:30:00');
+      AND TIMESTAMP(s.data,s.horario_inicio) <
+          TIMESTAMP(DATE_ADD(@hoje_apresentacao,INTERVAL dias.numero DAY),'19:30:00')
+          + INTERVAL (f.duracao + 30) MINUTE
+      AND TIMESTAMP(DATE_ADD(s.data,INTERVAL (s.horario_fim<s.horario_inicio) DAY),s.horario_fim) >
+          TIMESTAMP(DATE_ADD(@hoje_apresentacao,INTERVAL dias.numero DAY),'19:30:00'));
 
 INSERT INTO sessoes (id_filme,id_sala,data,horario_inicio,horario_fim,idioma,preco_inteira,status,custo_local_dia,custo_exibicao)
 WITH custos AS (

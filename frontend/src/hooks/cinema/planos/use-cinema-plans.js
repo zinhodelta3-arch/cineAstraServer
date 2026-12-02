@@ -125,7 +125,7 @@ export default function useCinemaPlans({ management = false } = {}){
  return {
   hero:{showPlans:()=>document.getElementById('planos')?.scrollIntoView({behavior:'smooth'})},
   catalog:{list,plans,billing,setBilling:changeBilling,modality,setModality:changeModality,periodFor:billing==='monthly'?'/mês':'/ano',startSubscription:choose,pending},
-  subscription:{selectedPlanAvailable:Number(selectedPrice)>0,selectedPrice,selectedPlanName:selectedPlan?.name,planNames:Object.fromEntries(plans.map(plan=>[plan.id,plan.name])),selected,billing,modality,divisionMode,changeDivision:value=>{if(!lock.current){setDivisionMode(value);reset();}},autoRenew,changeAutoRenew:value=>{if(!lock.current){setAutoRenew(value);reset();}},offer,accepted,setAccepted,error,pending,result,review,subscribe,session,chooseDraft,
+  subscription:{selectedPlanAvailable:Number(selectedPrice)>0,selectedPrice,selectedPlanName:selectedPlan?.name,planNames:Object.fromEntries(plans.map(plan=>[plan.id,plan.name])),selected,billing,modality,changeBilling,changeModality,close:()=>choose(null),divisionMode,changeDivision:value=>{if(!lock.current){setDivisionMode(value);reset();}},autoRenew,changeAutoRenew:value=>{if(!lock.current){setAutoRenew(value);reset();}},offer,accepted,setAccepted,error,pending,result,review,subscribe,session,chooseDraft,
    cancel,cancelNotice,change,startChange,changeResult,editChoice:()=>{if(!lock.current)reset();},
    resetChange:()=>{if(!lock.current){setChange(null);setSelected(null);setChangeResult(null);reset();}},
    mine:management&&client?{...mine,loadMore,retry:()=>setRevision(v=>v+1)}:null}

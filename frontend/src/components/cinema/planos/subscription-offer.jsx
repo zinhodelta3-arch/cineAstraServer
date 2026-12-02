@@ -13,6 +13,6 @@ export default function SubscriptionOffer({ offer, accepted, setAccepted, pendin
       <input className="mt-1" type="checkbox" checked={accepted} onChange={event => setAccepted(event.target.checked)} disabled={pending} />
       Li e aceito a oferta, os termos e a política de privacidade.
     </label>
-    <Button type="button" onClick={subscribe} disabled={!accepted || pending}>{pending ? 'Registrando…' : actionLabel}</Button>
+    {actionLabel && <Button type="button" onClick={subscribe} disabled={!accepted || pending}>{pending ? 'Registrando…' : actionLabel}</Button>}
   </div>;
 }
