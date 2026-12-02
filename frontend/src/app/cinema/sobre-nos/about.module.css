@@ -54,15 +54,6 @@
   background: linear-gradient(90deg, var(--hero-shade) 29%, color-mix(in oklab, var(--hero-shade) 90%, transparent) 42%, transparent 80%);
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  font-size: .8125rem;
-}
-
-.brand svg,
 .feature h1 span { color: #fad241; }
 
 .feature h1 {

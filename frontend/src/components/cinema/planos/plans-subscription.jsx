@@ -9,7 +9,7 @@ import SubscriptionOffer from './subscription-offer';
 import SubscriptionPayment from './subscription-payment';
 import { FeedbackInlineAlert } from '@/components/ui/feedback';
 import styles from '../ticket.module.css';
-import modal from './subscription-modal.module.css';
+import modal from '../ticket-dialog.module.css';
 
 export function SubscriptionCheckout({ subscription: s }) {
   if (!s.selectedPlanAvailable) return <p role="status">Este plano está indisponível no período escolhido.</p>;

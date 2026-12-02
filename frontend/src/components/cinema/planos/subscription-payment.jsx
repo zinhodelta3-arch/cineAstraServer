@@ -7,7 +7,7 @@ import {sessionFetch,readSessionResponse} from '@/lib/auth/session-response.mjs'
 import {operationKey} from '@/lib/api/operation-key.mjs';
 import {planMoney} from '@/lib/api/plan-subscription.mjs';
 import {STREAMING_ACCESS_CHANGE_EVENT} from '@/hooks/cinema/use-streaming-access';
-import modal from './subscription-modal.module.css';
+import modal from '../ticket-dialog.module.css';
 
 const states={PENDENTE:'Aguardando pagamento',ATRASADO:'Cobrança em atraso',PAGO:'Pagamento confirmado',RECUSADO:'Pagamento recusado',
  CANCELADO:'Cobrança cancelada',EXPIRADA:'Assinatura expirada',ENVIADA:'Pagamento em processamento',ISENTO:'Isenta'};

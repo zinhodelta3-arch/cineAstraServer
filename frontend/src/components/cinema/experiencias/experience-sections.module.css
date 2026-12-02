@@ -1,0 +1,117 @@
+.custom, .reel, .benefitsTitle {
+  --experience-rule: color-mix(in oklab, var(--primary) 35%, var(--border));
+  --experience-perforation: color-mix(in oklab, var(--primary) 67%, var(--border));
+}
+
+.custom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  margin-top: clamp(28px, 3vw, 48px);
+  overflow: hidden;
+  border: 1px solid var(--experience-rule);
+  border-radius: var(--cinema-ticket-radius, 9px);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.copy {
+  position: relative;
+  display: grid;
+  place-content: center start;
+  justify-items: start;
+  min-width: 0;
+  min-height: 300px;
+  padding: clamp(26px, 5vw, 66px) clamp(24px, 4.6vw, 58px);
+}
+
+.copy::before {
+  position: absolute;
+  inset: 8px 18px auto;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--experience-perforation) 0 13px, transparent 13px 26px);
+  content: "";
+  pointer-events: none;
+}
+
+.customTitle {
+  max-width: 100%;
+  font-size: clamp(2.65rem, 6.5vw, 6rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -.018em;
+}
+
+.customTitle span { display: block; color: var(--primary); }
+.description { max-width: 38ch; margin-block: 16px 24px; color: var(--muted-foreground); }
+
+.picture {
+  position: relative;
+  min-width: 0;
+  border-inline-start: 1px dashed var(--experience-rule);
+  background: var(--muted);
+}
+
+.picture img { object-fit: cover; object-position: 52% 55%; }
+
+.picture::before, .picture::after {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: -11px;
+  width: 21px;
+  height: 21px;
+  border: 1px solid var(--experience-rule);
+  border-radius: 50%;
+  background: var(--background);
+  content: "";
+  pointer-events: none;
+}
+
+.picture::before { inset-block-start: -11px; }
+.picture::after { inset-block-end: -11px; }
+
+.benefitsTitle {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 13px;
+  font-size: clamp(1.7rem, 3.7vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.benefitsTitle::after { flex: 1; min-width: 18px; border-top: 1px dashed var(--experience-rule); content: ""; }
+
+.reel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-block: 17px;
+  border-block: 1px solid var(--experience-rule);
+  background:
+    repeating-linear-gradient(90deg, var(--experience-perforation) 0 9px, transparent 9px 20px) center top 5px / calc(100% - 24px) 5px no-repeat,
+    repeating-linear-gradient(90deg, var(--experience-perforation) 0 9px, transparent 9px 20px) center bottom 5px / calc(100% - 24px) 5px no-repeat,
+    color-mix(in oklab, var(--card) 62%, var(--background));
+}
+
+.reel li { min-width: 0; padding: 18px clamp(14px, 2vw, 29px); }
+.reel li + li { border-inline-start: 1px solid color-mix(in oklab, var(--experience-rule) 48%, transparent); }
+.reel h3 { font-size: clamp(1.25rem, 2.1vw, 1.72rem); font-weight: 800; line-height: 1.06; }
+.reel p { margin-top: 7px; color: var(--muted-foreground); font-size: .875rem; line-height: 1.55; overflow-wrap: anywhere; }
+
+@media (max-width: 820px) {
+  .reel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reel li:nth-child(3) { border-inline-start: 0; }
+  .reel li:nth-child(n + 3) { border-top: 1px solid color-mix(in oklab, var(--experience-rule) 48%, transparent); }
+}
+
+@media (max-width: 640px) {
+  .custom { grid-template-columns: minmax(0, 1fr); }
+  .copy { min-height: 0; padding: 29px 19px 20px; }
+  .customTitle { font-size: clamp(2.55rem, 11vw, 4rem); }
+  .description { margin-block: 10px 16px; font-size: .9375rem; }
+  .picture { min-height: 150px; aspect-ratio: 2.2; border-inline-start: 0; border-block-start: 1px dashed var(--experience-rule); }
+  .picture::before, .picture::after { inset-block-start: -10px; inset-block-end: auto; width: 18px; height: 18px; }
+  .picture::before { inset-inline-start: -10px; }
+  .picture::after { inset-inline: auto -10px; }
+  .reel li { padding: 13px 11px; }
+  .reel p { font-size: .8125rem; }
+}

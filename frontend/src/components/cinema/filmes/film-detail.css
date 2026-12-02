@@ -44,15 +44,8 @@
 .ca-film .cf-back:hover {
   color: var(--primary, #CF4D63);
 }
-.ca-film .cf-section-label {
-  margin: 28px 0 10px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  color: var(--primary, #CF4D63);
-}
 .ca-film .cf-heading {
-  margin: 0;
+  margin: 24px 0 0;
   font-family: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   font-size: clamp(38px, 4.2vw, 65px);
   font-weight: 900;
@@ -580,9 +573,6 @@
   }
   .ca-film .cf-program-head {
     padding: 28px 24px 0;
-  }
-  .ca-film .cf-section-label {
-    margin-top: 25px;
   }
   .ca-film .cf-heading {
     font-size: 44px;

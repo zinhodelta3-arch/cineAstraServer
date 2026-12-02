@@ -9,6 +9,7 @@ import { FeedbackAlert } from "@/components/ui/feedback";
 import PaymentDetails from "./payment-details";
 import PaymentSummary from "./payment-summary";
 import styles from "./payment.module.css";
+import layout from "@/components/checkout/checkout-layout.module.css";
 
 const methods = [
   { slug: "debito", label: "Débito", icon: CreditCard, type: "DEBITO" },
@@ -76,9 +77,11 @@ function AccountPayment({ method = null, draftId = null }) {
   const priority = methods.find(item => item.type === principalType);
   const sortedMethods = priority ? [priority, ...methods.filter(item => item !== priority)] : methods;
   return <main className={styles.page}>
-    <div className={styles.container}>
-      {(!method || payment.canChangeMethod) && <Link prefetch={false} href={method ? `/cinema/pagamento${draftQuery}` : returnHref} className={styles.back}><ArrowLeft size={16} aria-hidden="true" />{method ? "Trocar método de pagamento" : draftId ? "Voltar às compras" : "Voltar ao carrinho"}</Link>}
-      <div className={styles.layout}>
+    <div className={layout.shell}>
+      <div className={layout.topbar}>
+        {(!method || payment.canChangeMethod) && <Link prefetch={false} href={method ? `/cinema/pagamento${draftQuery}` : returnHref} className={styles.back}><ArrowLeft size={16} aria-hidden="true" />{method ? "Trocar método de pagamento" : draftId ? "Voltar às compras" : "Voltar ao carrinho"}</Link>}
+      </div>
+      <div className={`${layout.grid} ${styles.layout}`}>
         <div className={styles.primaryPanel}>
           {payment.walletError && <div role="alert" className={styles.error}>
             <p>{payment.walletError}</p>

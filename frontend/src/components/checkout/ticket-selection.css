@@ -5,15 +5,15 @@
   color: var(--foreground);
   font-synthesis: none;
 }
-.ca-checkout { background: var(--background); min-height: 100vh; padding-bottom: 38px; }
+.ca-checkout { position: relative; background: var(--background); min-height: 100vh; padding-bottom: 38px; }
 .ca-checkout *, .ca-checkout *::before, .ca-checkout *::after, .ca-checkout-modal * { box-sizing: border-box; }
 .ca-checkout h1, .ca-checkout h2, .ca-checkout h3, .ca-checkout p, .ca-checkout ol, .ca-checkout ul { margin: 0; }
 .ca-checkout button, .ca-checkout-modal button { font-family: inherit; cursor: pointer; }
 .ca-checkout button:disabled { cursor: not-allowed; }
 .ca-checkout button:focus-visible, .ca-checkout summary:focus-visible, .ca-checkout-modal button:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
 .ca-perf { height: 8px; background: repeating-linear-gradient(90deg, var(--primary) 0 16px, transparent 16px 32px); opacity: .65; }
-.ca-checkout-shell { max-width: 1480px; margin: auto; padding: 0 40px; }
-.ca-checkout-topbar { min-height: 95px; display: flex; justify-content: space-between; align-items: center; gap: 22px; }
+.ca-perf-top { position: absolute; inset: 0 0 auto; }
+.ca-checkout-topbar { justify-content: space-between; }
 .ca-checkout .ca-back { border: 0; box-shadow: none; padding: 10px 0; height: auto; background: transparent; color: var(--muted-foreground); font-size: 13px; font-weight: 650; display: inline-flex; gap: 9px; align-items: center; }
 .ca-checkout .ca-back:hover { color: var(--foreground); background: transparent; }
 .ca-steps { display: flex; list-style: none; gap: 28px; padding: 0; align-items: center; }
@@ -23,8 +23,6 @@
 .ca-steps .is-current { color: var(--foreground); font-weight: 800; }
 .ca-steps .is-current > span { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
 .ca-steps .is-done > span { border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, transparent); }
-.ca-checkout-grid { display: grid; grid-template-areas: "ingressos resumo"; grid-template-columns: minmax(0, 1fr) 322px; gap: 0; align-items: start; }
-.ca-checkout-grid > aside { grid-area: resumo; }
 .ca-eyebrow { display: inline-flex; align-items: center; gap: 7px; font-size: 10px; letter-spacing: .12em; font-weight: 800; line-height: 1.5; color: var(--primary); }
 .ca-period { color: var(--primary); }
 .ca-summary { grid-area: resumo; border: 1px solid var(--border); background: var(--card); position: sticky; top: 24px; border-radius: 12px; z-index: 2; overflow: hidden; }
@@ -73,7 +71,7 @@
 .ca-barcode i { background: currentColor; flex-shrink: 0; }
 .ca-summary-stub > span { text-align: right; font-size: 8px; letter-spacing: .12em; font-weight: 700; line-height: 1.8; opacity: .65; }
 .ca-checkout .ca-error { font-size: 12px; color: var(--secondary-foreground); margin-top: 12px; line-height: 1.6; }
-.ca-ticket-stage { grid-area: ingressos; position: relative; isolation: isolate; overflow: hidden; min-height: 940px; }
+.ca-ticket-stage { position: relative; isolation: isolate; overflow: hidden; min-height: 940px; }
 .ca-film-ribbon { position: absolute; width: 112%; height: 1100px; right: -16%; top: 70px; color: var(--foreground); opacity: .035; z-index: -1; pointer-events: none; }
 .ca-ticket-stage-content { padding: 14px 58px 0 0; }
 .ca-stage-heading .ca-eyebrow { gap: 12px; font-size: 9px; color: var(--muted-foreground); letter-spacing: .1em; }
@@ -161,8 +159,6 @@
 
 @media (min-width: 1500px) { .ca-ticket-stage-content { padding-right: 65px; } }
 @media (max-width: 1260px) {
-  .ca-checkout-shell { padding: 0 28px; }
-  .ca-checkout-grid { grid-template-columns: minmax(0, 1fr) 300px; }
   .ca-ticket-stage-content { padding-right: 35px; }
   .ca-summary-content { padding: 24px 20px 20px; }
   .ca-summary-footer { padding: 22px 20px 18px; }
@@ -194,10 +190,6 @@
   .ca-group-heading > span { font-size: 7px; }
 }
 @media (max-width: 880px) {
-  .ca-checkout-shell { padding: 0 22px; }
-  .ca-checkout-topbar { min-height: 84px; }
-  .ca-checkout-grid { grid-template-areas: "ingressos" "resumo"; grid-template-columns: minmax(0, 1fr); }
-  .ca-checkout-grid > aside { position: static; grid-row: 2; margin-top: 35px; }
   .ca-summary { position: static; grid-row: 2; margin-top: 35px; }
   .ca-ticket-stage { grid-row: 1; min-height: 0; }
   .ca-ticket-stage-content { padding: 14px 0 0; }
@@ -224,8 +216,7 @@
 }
 @media (max-width: 600px) {
   .ca-checkout { padding-bottom: 22px; }
-  .ca-checkout-shell { padding: 0 18px; }
-  .ca-checkout-topbar { align-items: start; flex-direction: column; justify-content: center; gap: 15px; padding: 16px 0 22px; }
+  .ca-checkout-topbar { align-items: start; flex-direction: column; justify-content: center; gap: 15px; padding: 24px 0 22px; }
   .ca-checkout .ca-back { font-size: 12px; }
   .ca-steps { gap: 14px; }
   .ca-steps li { font-size: 10px; gap: 6px; }

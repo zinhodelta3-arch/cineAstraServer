@@ -1,6 +1,6 @@
 "use client";
 import Link from 'next/link';
-import {ArrowLeft,CalendarDays,MapPin,Ticket} from 'lucide-react';
+import {ArrowLeft,CalendarDays,MapPin} from 'lucide-react';
 import {SessionAlternatives,sessionAvailability,useSessionClock} from './session-availability';
 import ListStatus from '@/components/cinema/home/list-status';
 const dateLabel=day=>new Date(`${day}T12:00:00Z`).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',timeZone:'UTC'});
@@ -12,7 +12,6 @@ export default function FilmProgram({film}){
  return <section className="cf-program" aria-labelledby="cf-sessions-title">
   <div className="cf-program-head">
    <Link href="/cinema/filmes" className="cf-back inline-flex items-center gap-2 text-sm"><ArrowLeft size={15}/> Voltar aos filmes</Link>
-   <div className="cf-section-label flex items-center gap-2"><Ticket size={15}/> PROGRAMAÇÃO</div>
    <h1 id="cf-sessions-title" className="cf-heading" tabIndex={-1}>Escolha sua sessão</h1>
    <p className="cf-showing">Consulte os horários e escolha onde assistir <strong>{film.movie.title}</strong>.</p>
    <label className="cf-field-label" htmlFor="cf-cinema">Cinema</label>

@@ -13,7 +13,7 @@ export default function ExperienceSection() {
   return (
     <section id="experiencia" className="grain edge-fade-top edge-fade-bottom relative py-28 bg-gradient-to-b from-background via-card/70 to-background overflow-hidden">
       <div className="max-w-[1600px] mx-auto px-5 md:px-8 relative z-10">
-        <SectionTitle eyebrow="Tecnologia de ponta" title="A experiência CineAstra" description="Transformamos o simples ato de ir ao cinema em uma jornada sensorial, com os mais elevados padrões mundiais." />
+        <SectionTitle title="A experiência CineAstra" description="Transformamos o simples ato de ir ao cinema em uma jornada sensorial, com os mais elevados padrões mundiais." />
 
         <div className="flex gap-2 mb-10 overflow-x-auto pb-2">
           {Object.entries(FEATURES).map(([key, f]) => (

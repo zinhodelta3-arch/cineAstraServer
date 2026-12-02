@@ -559,7 +559,6 @@ export default function SobreNosPagina() {
     <main className={styles.page}>
       <header className={styles.feature}>
         <div className={styles.wrap}>
-          <p className={styles.brand}><Film size={15} aria-hidden="true" /> CineAstra</p>
           <h1 className={ticketStyles.title}>Sobre <span>Nós</span></h1>
           <p className={styles.featureDescription}>Conheça a história, os valores e as iniciativas da CineAstra.</p>
         </div>

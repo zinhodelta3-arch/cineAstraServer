@@ -44,7 +44,6 @@ export default function CinemaMoviesPage() {
         <div className="mb-8 flex items-stretch gap-4">
           <div className={styles.verticalPerf} aria-hidden="true" />
           <div>
-            <p className="mb-2 flex items-center gap-2 text-xs font-semibold text-primary"><Film className="size-3.5" aria-hidden="true" /> Cinema</p>
             <h1 className={`${styles.display} text-5xl font-black uppercase leading-[0.95] sm:text-7xl`}>Filmes no cinema</h1>
           </div>
         </div>

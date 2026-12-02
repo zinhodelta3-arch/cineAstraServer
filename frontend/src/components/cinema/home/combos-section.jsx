@@ -8,7 +8,7 @@ import ListStatus from './list-status';
 export default function CombosSection() {
  const { ready, localId, locations, combos, snacks, products } = useHomeCombos();
  return <section id="combos" className="bg-card/40 py-20"><div className="mx-auto max-w-[1600px] px-5 md:px-8">
-  <SectionTitle eyebrow="Bomboniere" title="Combos e delícias" description="A disponibilidade dos insumos varia de acordo com a unidade." />
+  <SectionTitle title="Combos e delícias" description="A disponibilidade dos insumos varia de acordo com a unidade." />
   {ready && !localId && <ListStatus list={locations} empty="Escolha um cinema no cabeçalho para consultar produtos e combos." showMore={false} />}
   <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{products.map(p => <article key={p.id} className="ticket flex min-w-0 flex-col overflow-hidden border border-border bg-card" style={{'--n':'85%'}}>
    <div className="relative aspect-[4/3] overflow-hidden bg-muted"><ProductImage src={p.image} alternatives={[p.alternateImage]} className="h-full w-full" showMissing /><span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">{p.category}</span></div>

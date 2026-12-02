@@ -1,4 +1,4 @@
-import { CalendarDays, Film, Users, CarFront, Trees, Sparkles, Projector } from "lucide-react"
+import { CalendarDays, Film, Users, CarFront, Trees, Projector } from "lucide-react"
 
 export const U = (id, w = 1400, h = 900) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&crop=entropy&w=${w}&h=${h}&q=85`
@@ -52,7 +52,7 @@ export const BENEFITS = [
   { icon: Projector, title: "Imagem e som de cinema", text: "Estrutura audiovisual pensada para valorizar cada cena." },
   { icon: Users, title: "Feito para o seu grupo", text: "Planejamento de acordo com o público e o formato do evento." },
   { icon: CalendarDays, title: "Planejamento com você", text: "Alinhamos data, local, duração e necessidades antes da confirmação." },
-  { icon: Sparkles, title: "Uma experiência memorável", text: "Mais do que assistir a um filme: criar uma lembrança juntos." },
+  { icon: Film, title: "Uma experiência memorável", text: "Mais do que assistir a um filme: criar uma lembrança juntos." },
 ]
 
 export const TESTIMONIALS = [

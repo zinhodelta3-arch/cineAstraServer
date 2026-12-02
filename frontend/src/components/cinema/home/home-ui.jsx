@@ -2,7 +2,6 @@
 
 import LoadingImage from "@/components/ui/loading-image";
 
-import { Film } from "lucide-react";
 import { useImageFallback } from "@/hooks/cinema/home/use-image-fallback";
 
 export const Barcode = ({ seed = 7, className = "h-10" }) => (
@@ -53,14 +52,11 @@ export function Button({ children, variant = "default", size = "default", classN
   return <button type={type} className={`${base} ${className}`} {...props}>{children}</button>;
 }
 
-export function SectionTitle({ eyebrow, title, description }) {
+export function SectionTitle({ title, description }) {
   return (
     <div className="mb-10 flex items-start gap-4">
       <div className="hidden sm:block perf-v self-stretch rounded-sm" aria-hidden="true" />
       <div>
-        <div className="flex items-center gap-2 text-sm font-semibold text-primary mb-1">
-          <Film className="w-4 h-4" aria-hidden="true" /> {eyebrow}
-        </div>
         <h2 className="f-display text-5xl md:text-7xl font-black text-foreground leading-[0.95]">{title}</h2>
         {description && <p className="text-sm text-muted-foreground mt-3 max-w-xl leading-relaxed">{description}</p>}
       </div>

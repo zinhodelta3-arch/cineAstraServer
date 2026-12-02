@@ -1,12 +1,11 @@
-.page { min-height: 75vh; background: var(--background); color: var(--foreground); padding: 32px 24px 64px; }
-.container { max-width: 1200px; margin: auto; }
+.page { min-height: 75vh; background: var(--background); color: var(--foreground); padding-bottom: 64px; }
 .back { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted-foreground); text-underline-offset: 4px; }
 .back:hover, .editCart:hover { color: var(--primary); }
 .header { margin: 28px 0 30px; }
 .header h1 { font-size: clamp(30px, 3.5vw, 46px); font-weight: 800; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
 .header h1 span { color: var(--primary); }
 .header p { color: var(--muted-foreground); margin-top: 12px; font-size: 14px; }
-.layout { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, .8fr); align-items: start; gap: 34px; margin-top: 24px; }
+.layout { --checkout-column-gap: 34px; }
 .primaryPanel { min-width: 0; min-height: 560px; padding: 54px clamp(16px, 4vw, 54px); border-top: 2px dashed var(--border); border-bottom: 2px dashed var(--border); }
 .pageTitle { max-width: 20ch; font-size: clamp(30px, 3.4vw, 48px); font-weight: 850; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
 .pageTitle span { color: var(--primary); }
@@ -44,9 +43,6 @@
 .addCard { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; border-style: dashed; background: transparent; color: var(--foreground); font-size: 12px; }
 .addCard svg { color: var(--primary); }
 .addCard small { font-size: 10px; color: var(--muted-foreground); }
-.summary { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 30px 26px; position: sticky; top: 100px; min-width: 0; }
-.summary::before, .summary::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); width: 24px; height: 12px; border: 1px solid var(--border); background: var(--background); }
-.summary::before { top: -1px; border-top: 0; border-radius: 0 0 12px 12px; }.summary::after { bottom: -1px; border-bottom: 0; border-radius: 12px 12px 0 0; }
 .summaryHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 24px; }
 .summaryHeading h2 { font-size: 23px; font-weight: 750; letter-spacing: -.02em; }
 .summaryHeading > span { font-size: 12px; color: var(--muted-foreground); }
@@ -82,6 +78,6 @@
 .pixPanel { margin-top: 40px; max-width: 470px; }.qrFrame { display: grid; place-items: center; width: max-content; margin: 24px 0 18px; padding: 16px; border-radius: 14px; background: #fff; }.pixTimer { color: var(--primary); font-size: 17px; font-weight: 750; font-variant-numeric: tabular-nums; }.retryButton { margin-top: 14px; padding: 10px 16px; border: 1px solid var(--primary); border-radius: 999px; color: var(--primary); font-weight: 700; }
 .page :is(a, button, input, select, summary):focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 .page ::selection { background: var(--primary); color: var(--primary-foreground); }
-@media (max-width: 1050px) { .layout { grid-template-columns: minmax(0,1.3fr) minmax(280px,1fr); gap: 20px; } .primaryPanel { padding: 36px 18px; } .methodGrid { grid-template-columns: 1fr; margin-top: 40px; } .methodTicket { min-height: 112px; } .summary { padding: 22px; } .addressFields { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@media (max-width: 720px) { .page { padding: 24px 16px 40px; } .layout { grid-template-columns: 1fr; } .primaryPanel { min-height: auto; padding: 36px 8px 46px; } .methodGrid { gap: 12px; } .summary { position: static; } .fields, .addressFields { grid-template-columns: 1fr; gap: 18px; } }
+@media (max-width: 1050px) { .layout { --checkout-column-gap: 20px; } .primaryPanel { padding: 36px 18px; } .methodGrid { grid-template-columns: 1fr; margin-top: 40px; } .methodTicket { min-height: 112px; } .addressFields { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 720px) { .page { padding-bottom: 40px; } .primaryPanel { min-height: auto; padding: 36px 8px 46px; } .methodGrid { gap: 12px; } .fields, .addressFields { grid-template-columns: 1fr; gap: 18px; } }
 @media (prefers-reduced-motion: reduce) { .bankCard, .addCard { transition: none; } }

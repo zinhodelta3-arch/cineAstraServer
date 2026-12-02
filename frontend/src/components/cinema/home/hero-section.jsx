@@ -50,7 +50,6 @@ export default function HeroSection({ movies, onSelectMovie }) {
                 <span className={styles.label}>{movie.label ?? "No catálogo"}</span>
               </span>
             </div>
-            <p className="text-primary font-semibold text-sm mb-3 max-w-lg">{movie.subtitle}</p>
             <h1 className="f-display mb-5 max-w-[19ch] break-words text-[clamp(2.75rem,6.8vw,6rem)] font-black uppercase leading-[.94] text-foreground">{movie.title}</h1>
             <p className="text-sm md:text-base text-muted-foreground max-w-xl mb-6 line-clamp-3 leading-relaxed">{movie.synopsis}</p>
             <div className="flex items-center gap-4 text-sm text-muted-foreground mb-8 flex-wrap">

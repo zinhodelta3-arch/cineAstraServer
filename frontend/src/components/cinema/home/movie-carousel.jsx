@@ -1,6 +1,6 @@
 "use client";
 
-import { Film, ChevronLeft, ChevronRight, Flame } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "./home-ui";
 import PosterCard from "./poster-card";
 import { useMovieCarousel } from "@/hooks/cinema/home/use-movie-carousel";
@@ -14,13 +14,7 @@ export default function MovieCarousel({ id, title, movies, soon = false, onSelec
         <div className="flex items-center justify-between mb-5">
           <div className="flex items-stretch gap-3">
             <div className="perf-v rounded-sm" aria-hidden="true" />
-            <div>
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-primary mb-0.5">
-                {soon ? <Flame className="w-3.5 h-3.5" aria-hidden="true" /> : <Film className="w-3.5 h-3.5" aria-hidden="true" />}
-                {soon ? "Próximos lançamentos" : "Catálogo de cinema"}
-              </div>
-              <h2 className="f-display uppercase text-3xl md:text-4xl font-black leading-[0.95] text-foreground">{title}</h2>
-            </div>
+            <h2 className="f-display uppercase text-3xl md:text-4xl font-black leading-[0.95] text-foreground">{title}</h2>
           </div>
           <div className="flex min-h-10 min-w-[88px] items-center justify-end gap-2">
             {controlsReady && (

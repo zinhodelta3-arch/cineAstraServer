@@ -1,5 +1,5 @@
 import LoadingImage from "@/components/ui/loading-image";
-import { CheckCircle2, ChevronRight, Sparkles } from "lucide-react"
+import { CheckCircle2, ChevronRight } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { U } from "./data"
 import styles from "../ticket.module.css"
@@ -10,9 +10,6 @@ export default function ExperienceHero() {
         <div className={`${styles.ticket} overflow-hidden`}>
           <div className="grid lg:grid-cols-[1fr_.85fr]">
             <div className="px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
-              <div className="mb-5 flex items-center gap-2 text-[10px] font-black tracking-[.3em] text-primary uppercase">
-                <Sparkles className="size-4" aria-hidden="true" /> Experiências CineAstra
-              </div>
               <h1 className={`${styles.title} text-[clamp(2.75rem,6vw,5.5rem)] font-black leading-[.95] tracking-tight`}>
                 O cinema vai muito <span className="text-primary">além</span> da sessão.
               </h1>

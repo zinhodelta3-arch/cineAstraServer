@@ -30,13 +30,17 @@ export function useCartSnacks(session, coupon, enabled) {
 
   useEffect(() => () => operation.current?.abort(), [contextKey]);
 
+  function findExisting(product) {
+    return cart.items.find(item => item.purchaseKind === product.purchaseKind && item.sourceId === product.sourceId && item.localId === product.localId);
+  }
+
   async function add(product) {
     if (!localId || session.user?.role !== 'CLIENTE' || operation.current || product.localId !== localId) return;
     const abort = new AbortController();
     operation.current = abort;
     setState({ contextKey, pending: product.id });
     try {
-      const existing = cart.items.find(item => item.purchaseKind === product.purchaseKind && item.sourceId === product.sourceId && item.localId === localId);
+      const existing = findExisting(product);
       const input = cartOrder([...cart.items, { ...product, quantity: 1 }], coupon);
       const response = await sessionFetch('/api/cart/quote', {
         method: 'POST', credentials: 'same-origin', cache: 'no-store', signal: abort.signal,
@@ -60,7 +64,7 @@ export function useCartSnacks(session, coupon, enabled) {
   }
 
   return {
-    localId, products, catalog:{ inputs, combos:comboProducts, themed:eventProducts }, add, snacks, combos, themed, tickets, selectedSession:ticket?.sourceId, setSelectedSession,
+    localId, products, catalog:{ inputs, combos:comboProducts, themed:eventProducts }, add, findExisting, snacks, combos, themed, tickets, selectedSession:ticket?.sourceId, setSelectedSession,
     pending: state?.contextKey === contextKey ? state.pending : null,
     error: state?.contextKey === contextKey ? state.error : null,
     notice: state && state.localId === localId ? state.notice : null

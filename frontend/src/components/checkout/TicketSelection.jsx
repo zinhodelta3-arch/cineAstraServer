@@ -2,6 +2,7 @@
 
 import useTicketSelection from "@/hooks/cinema/sessao/use-ticket-selection";
 import "./ticket-selection.css";
+import layout from "./checkout-layout.module.css";
 import { ArrowLeft, Armchair, Check, Info, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import FilmRibbon from "./film-ribbon";
@@ -14,13 +15,13 @@ export default function TicketSelection({ session, onBack, onContinue }) {
   return (
     <div className="ca-checkout min-h-screen bg-background text-foreground">
       <div className="ca-perf ca-perf-top" aria-hidden="true" />
-      <div className="ca-checkout-shell">
-        <div className="ca-checkout-topbar">
+      <div className={layout.shell}>
+        <div className={`ca-checkout-topbar ${layout.topbar}`}>
           <Button variant="ghost" className="ca-back" onClick={onBack}><ArrowLeft size={17} aria-hidden="true" /> Voltar aos assentos</Button>
           <nav aria-label="Etapas da compra"><ol className="ca-steps"><li className="is-done"><span><Check size={13} aria-hidden="true" /></span>Assentos</li><li className="is-current" aria-current="step"><span>02</span>Ingressos</li><li><span>03</span>Pedido</li></ol></nav>
         </div>
 
-        <div className="ca-checkout-grid">
+        <div className={layout.grid}>
           <main className="ca-ticket-stage" id="escolher-ingressos">
             <FilmRibbon />
             <div className="ca-ticket-stage-content">

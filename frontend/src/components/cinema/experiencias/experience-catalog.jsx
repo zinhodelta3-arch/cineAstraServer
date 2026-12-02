@@ -1,16 +1,28 @@
 import ExperienceImage from "./experience-image";
+import ExperienceInquiry from "./experience-inquiry";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import Link from "next/link"
 import { venueTypes, eventSeatingLabels } from "@/lib/api/cinema-locations.mjs"
 import styles from "../ticket.module.css"
+import sections from "./experience-sections.module.css"
 
-export default function ExperienceCatalog({ experiences, list }) {
+export default function ExperienceCatalog({ experiences, list, initialFormat = null }) {
+  const router = useRouter();
+  const [request, setRequest] = useState(initialFormat === null ? null : { format: initialFormat });
+
+  function closeInquiry() {
+    setRequest(null);
+    if (initialFormat !== null) router.replace('/cinema/experiencias', { scroll: false });
+  }
+
   return (
-      <section id="experiencias" className="mx-auto max-w-[1600px] scroll-mt-24 px-5 py-14 md:px-10 md:py-20">
+      <section id="experiencias" className="mx-auto max-w-[1600px] scroll-mt-24 px-5 pt-14 pb-8 md:px-10 md:pt-20 md:pb-9">
         <div className="mb-9 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-[10px] font-black tracking-[.25em] text-primary uppercase"><span className="h-px w-7 bg-primary" /> Escolha seu formato</div>
             <h2 className={`${styles.title} text-5xl font-black leading-none sm:text-6xl md:text-7xl`}>Experiências<br className="sm:hidden" /> extraordinárias<span className="text-primary">.</span></h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-muted-foreground">De uma comemoração intimista a um evento para muita gente: encontre o cenário perfeito para sua próxima história.</p>
@@ -47,7 +59,7 @@ export default function ExperienceCatalog({ experiences, list }) {
                 <div className={styles.tear} aria-hidden="true" />
                 <div className={`${styles.stub} grid gap-2 px-5 py-4 md:px-6`}>
                   <Link className={buttonVariants({ variant: "outline", className: "min-h-11" })} href={`/cinema/experiencias/${experience.id}`} aria-label={`Ver detalhes de ${experience.title}`}>Ver detalhes</Link>
-                  <Link className={buttonVariants({ className: "min-h-11" })} href={`/cinema/experiencias/solicitar?experiencia=${experience.id}`} aria-label={`Solicitar orçamento para ${experience.title}`}>Solicitar orçamento <ArrowRight className="size-4" aria-hidden="true" /></Link>
+                  <Button className="min-h-11" onClick={event => setRequest({ format: experience.id, trigger: event.currentTarget })} aria-label={`Solicitar orçamento para ${experience.title}`}>Solicitar orçamento <ArrowRight className="size-4" aria-hidden="true" /></Button>
                   {experience.targetUrl && <Button variant="outline" nativeButton={false} render={<Link href={experience.targetUrl} />}>{experience.ctaLabel ?? "Ver página da experiência"}</Button>}
                 </div>
               </article>
@@ -55,13 +67,23 @@ export default function ExperienceCatalog({ experiences, list }) {
           })}
         </div>
         {list.cursor && <Button className="mt-5" variant="outline" disabled={list.loading} onClick={list.loadMore}>Carregar mais experiências</Button>}
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-dashed border-border pt-6 sm:flex-row sm:items-center">
-          <div>
-            <h3 className={`${styles.title} text-3xl font-bold`}>Espaço personalizado</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Descreva o espaço e a estrutura que você tem em mente para o evento.</p>
+        <section className={sections.custom} aria-labelledby="experience-custom-title">
+          <div className={sections.copy}>
+            <h3 id="experience-custom-title" className={`${styles.title} ${sections.customTitle}`}>Espaço <span>personalizado</span></h3>
+            <p className={sections.description}>Conte como você imagina seu evento e qual espaço ou estrutura vai precisar.</p>
+            <Button className="h-auto min-h-11 max-w-full whitespace-normal py-2.5 text-left font-bold"
+              onClick={event => setRequest({ format: 'personalizado', trigger: event.currentTarget })}>
+              Solicitar espaço personalizado <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+            </Button>
           </div>
-          <Link className={buttonVariants({ className: "min-h-11" })} href="/cinema/experiencias/solicitar?experiencia=personalizado">Solicitar espaço personalizado <ArrowRight className="size-4" aria-hidden="true" /></Link>
-        </div>
+          <figure className={sections.picture}>
+            <Image src="/parcerias/tela-cinema.jpg" alt="Público reunido em uma sessão de cinema" fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1600px) 50vw, 760px" />
+          </figure>
+        </section>
+        {request && <ExperienceInquiry initialFormat={request.format}
+          initialExperience={experiences.find(experience => experience.id === request.format)}
+          finalFocus={request.trigger} onClose={closeInquiry} catalog={list} />}
       </section>
   )
 }

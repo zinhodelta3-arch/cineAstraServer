@@ -49,7 +49,7 @@ export default function PurchaseHistory({orderId}){
  const session=useSession();
  return <main className="cp-root cp-page"><div className="cp-grain" aria-hidden="true" /><div className="cp-container">
   <nav className="cp-breadcrumb" aria-label="Você está em"><Link href="/cinema/perfil">Minha conta</Link><PurchaseIcon name="chevron" /><span aria-current="page">Minhas compras</span></nav>
-  <header className="cp-page-heading"><div><p className="cp-eyebrow"><PurchaseIcon name="film" />O SEU ARQUIVO DE BOAS HISTÓRIAS</p><h1>Minhas <em>compras.</em></h1><p className="cp-page-description">Acompanhe seus pedidos, ingressos e contratos.</p></div></header>
+  <header className="cp-page-heading"><div><h1>Minhas <em>compras.</em></h1><p className="cp-page-description">Acompanhe seus pedidos, ingressos e contratos.</p></div></header>
   {session.loading?<p role="status">Verificando sua conta…</p>:session.user?.role==='CLIENTE'?<History key={`${session.user.id}:${orderId??''}`} orderId={orderId} />:<section className="rounded-xl border border-border bg-card p-6"><h2 className="text-xl font-bold">Compras da sua conta</h2><p className="my-4">{session.user?'Esta área é destinada às contas de cliente.':'Entre para consultar suas compras.'}</p>{!session.user&&<Link href="/auth/login" className="text-primary underline">Entrar para ver minhas compras</Link>}</section>}
   <footer className="cp-page-footer"><span>CINEASTRA <b>✦</b> ALÉM DA TELA</span><Perforation /><span>SEU ARQUIVO. SUAS HISTÓRIAS.</span></footer>
  </div></main>;

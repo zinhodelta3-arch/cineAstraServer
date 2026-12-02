@@ -1,141 +1,181 @@
+.layout { --checkout-column-gap: 24px; }
+
 .title {
-  font-size: clamp(2.5rem, 5.5vw, 4rem);
+  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
   font-weight: 900;
-  line-height: 1.04;
-  letter-spacing: -.015em;
+  line-height: 1.05;
+  letter-spacing: -.025em;
+}
+
+.cartColumn {
+  display: grid;
+  min-width: 0;
+  gap: 1.625rem;
+  container-type: inline-size;
+}
+
+.sectionTitle {
+  composes: title from "../ticket.module.css";
+  font-size: clamp(1.625rem, 3vw, 2.0625rem);
+  font-weight: 850;
+  line-height: 1.05;
+}
+
+.manifest {
+  position: relative;
+  overflow: hidden;
+  padding-top: 5px;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--card);
+}
+
+.manifest::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--primary) 0 11px, transparent 11px 24px);
+  opacity: .6;
+  content: "";
+}
+
+.manifestHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .625rem;
+  padding: .875rem 1.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
 }
 
 .ticket {
-  --stub-width: 9.75rem;
-  --seam: calc(100% - var(--stub-width));
-  --cutout: 8px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--stub-width);
-  border: 1px solid var(--border);
-  border-radius: .625rem;
-  background: var(--card);
-  mask-image:
-    radial-gradient(circle at var(--seam) top, transparent var(--cutout), black calc(var(--cutout) + 1px)),
-    radial-gradient(circle at var(--seam) bottom, transparent var(--cutout), black calc(var(--cutout) + 1px));
-  mask-composite: intersect;
+  grid-template-columns: minmax(0, 1fr) 14rem;
+  align-items: stretch;
 }
+
+.ticket + .ticket,
+.product + .product { border-top: 1px dashed var(--border); }
 
 .ticketMain {
-  position: relative;
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
+  grid-template-columns: 3.3125rem minmax(0, 1fr);
   gap: .875rem;
-  padding: 1.25rem 1rem 1rem;
-}
-
-.ticketMain::before {
-  position: absolute;
-  inset: 6px 13px auto;
-  height: 4px;
-  background: repeating-linear-gradient(90deg, var(--primary) 0 10px, transparent 10px 22px);
-  opacity: .6;
-  content: "";
+  align-items: center;
+  padding: .625rem 1.25rem;
 }
 
 .poster {
   width: 100%;
   aspect-ratio: 12 / 17;
-  align-self: center;
-  border-radius: .375rem;
+  border-radius: .25rem;
 }
 
 .film {
-  font-size: clamp(1.45rem, 2.45vw, 1.95rem);
-  font-weight: 800;
-  line-height: 1.1;
+  font-size: clamp(1.0625rem, 1.65vw, 1.375rem);
+  font-weight: 760;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
+.stub,
+.snackStub { background: color-mix(in srgb, var(--secondary) 26%, var(--card)); }
+
 .stub {
   display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: .25rem;
-  padding: .75rem .875rem;
-  border-inline-start: 1px dashed var(--border);
-  border-radius: 0 .625rem .625rem 0;
-  background: color-mix(in oklab, var(--card) 93%, var(--primary));
-}
-
-.ticketPrice strong {
-  color: var(--primary);
-  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.product,
-.snackRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content auto;
+  grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+  gap: .5rem;
   align-items: center;
-  gap: .75rem;
+  padding: .5rem .875rem;
+  border-inline-start: 1px dashed var(--border);
+  mask: radial-gradient(circle 6px at 0 0, transparent 97%, black) top / 100% 51% no-repeat,
+        radial-gradient(circle 6px at 0 100%, transparent 97%, black) bottom / 100% 51% no-repeat;
 }
 
-.product,
-.snacks {
-  border: 1px solid var(--border);
-  border-radius: .625rem;
-  background: var(--card);
+.seat {
+  display: grid;
+  gap: .125rem;
+  color: var(--muted-foreground);
+  font-size: .6875rem;
+}
+
+.seat strong { color: var(--primary); font-size: 1.375rem; line-height: 1.15; overflow-wrap: anywhere; }
+
+.ticketPrice {
+  display: grid;
+  justify-items: end;
+  grid-column: 2;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.ticketPrice strong,
+.productPrice strong { font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+
+.removeTicket,
+.removeProduct { color: var(--muted-foreground); }
+
+.removeTicket:hover,
+.removeProduct:hover { color: var(--destructive); }
+
+.products {
+  margin-block-start: .625rem;
+  border-block: 1px solid var(--border);
 }
 
 .product {
-  padding: .75rem 1rem;
-}
-
-.snacksHead {
-  padding: .875rem 1rem;
-  border-bottom: 1px dashed var(--border);
-}
-
-.snacksTitle {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: .5rem;
-  font-size: 1.625rem;
-  line-height: 1.15;
-  font-weight: 800;
+  gap: .75rem;
+  padding-block: .75rem;
 }
 
-.snacksBody {
-  padding: .75rem 1rem 1rem;
-  border-radius: 0 0 .625rem .625rem;
-  background: color-mix(in oklab, var(--card) 50%, var(--background));
-}
+.productActions,
+.stepper { display: flex; align-items: center; gap: .75rem; }
+
+.stepper { flex: none; gap: .375rem; }
+.productPrice { min-width: 0; max-width: 10.5rem; text-align: end; }
+.productPrice strong { white-space: nowrap; }
 
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: .375rem;
-  margin-block: .25rem;
+  width: fit-content;
+  gap: .1875rem;
+  margin-block: .75rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .filters button {
   min-height: 2.5rem;
+  border-color: transparent;
+  border-bottom-width: 2px;
+  border-radius: .25rem .25rem 0 0;
+  background: transparent;
 }
 
 .filters button[aria-pressed="true"] {
-  border-color: var(--primary);
-  background: color-mix(in oklab, var(--card) 87%, var(--primary));
-  color: var(--foreground);
+  border-bottom-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 9%, var(--background));
+  color: var(--primary);
 }
 
 .snackList {
-  margin-top: .5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .625rem;
+  margin-top: .75rem;
 }
 
 .snackRow {
-  padding-block: .625rem;
-}
-
-.snackRow + .snackRow {
-  border-top: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: .625rem;
+  background: var(--card);
 }
 
 .snackItem {
@@ -143,74 +183,77 @@
   min-width: 0;
   align-items: center;
   gap: .625rem;
+  padding: .75rem;
 }
 
-.snackPrice {
-  font-size: .875rem;
+.snackPrice { margin-top: .25rem; font-size: .875rem; }
+.snackPrice > span { display: flex; flex-wrap: wrap; align-items: baseline; gap: .125rem .375rem; }
+.snackPrice > span > * { margin: 0; }
+
+.snackStub {
+  display: flex;
+  position: relative;
+  align-items: center;
+  padding: .375rem .6875rem;
+  border-block-start: 1px dashed var(--border);
 }
 
-.snackPrice strong {
-  white-space: nowrap;
+.snackStub::before,
+.snackStub::after {
+  position: absolute;
+  inset-block-start: -6px;
+  width: 5px;
+  height: 11px;
+  background: var(--background);
+  content: "";
+  pointer-events: none;
 }
 
-@media (max-width: 36rem) {
-  .ticket {
-    grid-template-columns: minmax(0, 1fr);
-    mask-image: none;
-  }
+.snackStub::before { inset-inline-start: 0; border-radius: 0 6px 6px 0; }
+.snackStub::after { inset-inline-end: 0; border-radius: 6px 0 0 6px; }
 
-  .ticketMain {
-    grid-template-columns: 3.5rem minmax(0, 1fr);
-  }
+.snackAdd { min-height: 2.125rem; height: auto; color: var(--primary); }
 
+@container (width <= 800px) {
+  .snackList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container (width <= 560px) {
+  .snackList { grid-template-columns: minmax(0, 1fr); }
+  .snackRow { grid-template-columns: minmax(0, 1fr) 8.125rem; grid-template-rows: auto; }
+  .snackRow:not(:has(.snackStub)) { grid-template-columns: minmax(0, 1fr); }
+  .snackStub { justify-content: center; padding-inline: .3125rem; border-block-start: 0; border-inline-start: 1px dashed var(--border); }
+  .snackStub::before, .snackStub::after { inset-inline: -6px auto; width: 11px; height: 5px; }
+  .snackStub::before { inset-block: 0 auto; border-radius: 0 0 6px 6px; }
+  .snackStub::after { inset-block: auto 0; border-radius: 6px 6px 0 0; }
+  .snackAdd { max-width: 100%; min-height: 44px; padding-inline: .375rem; white-space: normal; font-size: .75rem; }
+  .snackAdd svg { width: .875rem; height: .875rem; }
+  .ticket { grid-template-columns: minmax(0, 1fr); }
+  .ticketMain { grid-template-columns: 3rem minmax(0, 1fr); padding: .625rem .75rem; }
+  .manifestHead { padding-inline: .75rem; }
   .stub {
-    position: relative;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    border: 0;
-    border-top: 1px dashed var(--border);
-    border-radius: 0 0 .625rem .625rem;
+    border-inline-start: 0;
+    border-block-start: 1px dashed var(--border);
+    padding: .375rem .5rem .375rem .75rem;
+    mask: radial-gradient(circle 6px at 0 0, transparent 97%, black) left / 51% 100% no-repeat,
+          radial-gradient(circle 6px at 100% 0, transparent 97%, black) right / 51% 100% no-repeat;
   }
+  .seat { display: flex; flex-wrap: wrap; align-items: baseline; }
+  .seat strong { margin-inline-start: .375rem; }
+  .ticketPrice { display: flex; justify-content: flex-end; align-items: center; gap: .25rem; }
+  .removeTicket, .removeProduct, .stepper button { flex: none; width: 44px; min-height: 44px; }
+  .removeTicket > span { display: none; }
+  .product { grid-template-columns: minmax(0, 1fr); }
+  .productPrice { text-align: start; }
+  .productActions { justify-content: flex-start; }
+  .removeProduct { margin-inline-start: auto; }
+}
 
-  .stub::before,
-  .stub::after {
-    position: absolute;
-    top: 0;
-    width: var(--cutout);
-    height: calc(2 * var(--cutout));
-    transform: translateY(-50%);
-    background: var(--background);
-    content: "";
-  }
-
-  .stub::before {
-    left: -1px;
-    border-radius: 0 var(--cutout) var(--cutout) 0;
-  }
-
-  .stub::after {
-    right: -1px;
-    border-radius: var(--cutout) 0 0 var(--cutout);
-  }
-
-  .product,
-  .snackRow {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: .375rem .625rem;
-  }
-
-  .product > :first-child {
-    grid-column: 1 / -1;
-  }
-
-  .snackPrice {
-    grid-column: 1;
-    padding-inline-start: 3.625rem;
-  }
-
-  .snackRow > button {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    min-height: 2.5rem;
-  }
+@container (width <= 320px) {
+  .snackRow { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .snackStub { justify-content: flex-start; padding-inline: .6875rem; border-inline-start: 0; border-block-start: 1px dashed var(--border); }
+  .snackStub::before, .snackStub::after { inset-block: -6px auto; width: 5px; height: 11px; }
+  .snackStub::before { inset-inline: 0 auto; border-radius: 0 6px 6px 0; }
+  .snackStub::after { inset-inline: auto 0; border-radius: 6px 0 0 6px; }
+  .productActions { gap: .375rem; }
 }

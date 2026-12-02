@@ -7,7 +7,7 @@ export default function GallerySection() {
   return (
     <section id="galeria" className="relative py-24 bg-background">
       <div className="max-w-[1600px] mx-auto px-5 md:px-8">
-        <SectionTitle eyebrow="Conheça o espaço" title="Dentro do CineAstra" description="Salas, poltronas, projeção e bomboniere: cada detalhe pensado para a sua sessão." />
+        <SectionTitle title="Dentro do CineAstra" description="Salas, poltronas, projeção e bomboniere: cada detalhe pensado para a sua sessão." />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {GALLERY.map((g) => (
             <figure key={g.id} style={{ "--n": "50%" }} className="ticket ticket-v group relative overflow-hidden border border-border bg-card aspect-[4/5]">

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ShoppingBag, Ticket } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import styles from "../ticket.module.css";
 import snackStyles from "./astra-snack.module.css";
 
@@ -13,10 +13,6 @@ export default function SnackHeader({ cartCount, showCart }) {
           <div className={`${styles.ticket} overflow-hidden`}>
             <div className={snackStyles.headerIntro}>
               <div className="px-5 py-6 sm:px-8 md:py-9">
-                <div className="mb-2 flex items-center gap-2 text-[10px] font-bold tracking-[.3em] text-primary uppercase">
-                  <Ticket className="size-3.5" aria-hidden="true" />
-                  Bomboniere CineAstra
-                </div>
                 <h1 className={`${styles.title} text-[clamp(2.5rem,8vw,5rem)] leading-none font-black tracking-tight`}>
                   ASTRASNACK<span className="text-primary">.</span>
                 </h1>

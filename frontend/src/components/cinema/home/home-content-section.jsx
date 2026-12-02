@@ -33,7 +33,7 @@ export default function HomeContentSection({ kind = 'experiences', placement }) 
  const list = useHomeContent(kind, placement), banners = kind === 'banners';
  if (banners && !list.items.length) return null;
  return <section className="max-w-[1600px] mx-auto px-5 md:px-8 py-16" aria-label={banners ? 'Destaques' : 'Experiências'}>
-  {banners ? <SectionTitle eyebrow="CineAstra" title="Campanhas" /> : (
+  {banners ? <SectionTitle title="Campanhas" /> : (
    <div className="mb-8 flex gap-4">
     <div className="perf-v self-stretch rounded-sm" aria-hidden="true" />
     <h2 className="f-display text-5xl leading-none font-black md:text-7xl">Experiências</h2>

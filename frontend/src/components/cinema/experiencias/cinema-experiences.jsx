@@ -8,7 +8,7 @@ import ExperienceBenefits from "./experience-benefits"
 import ExperienceSupport from "./experience-support"
 import { useSession } from "@/hooks/auth/use-session"
 
-export default function CinemaExperiences() {
+export default function CinemaExperiences({ initialFormat }) {
   const catalog = useCinemaExperiences()
   const session = useSession()
 
@@ -18,7 +18,7 @@ export default function CinemaExperiences() {
       {session.user?.role === "CLIENTE" && <nav aria-label="Minhas experiências" className="mx-auto max-w-[1600px] px-5 pt-6 md:px-10">
         <Link className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4" href="/cinema/experiencias/solicitacoes">Acompanhar minhas solicitações</Link>
       </nav>}
-      <ExperienceCatalog {...catalog} />
+      <ExperienceCatalog {...catalog} initialFormat={initialFormat} />
       <ExperienceBenefits />
       <ExperienceSupport />
     </main>
