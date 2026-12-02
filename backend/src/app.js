@@ -234,7 +234,6 @@ export function createApp({ config, database, logQueue, retention, sessionProvid
         cb(null, originAllowed(origin));
     }, methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key'], exposedHeaders: ['X-Request-Id', 'Retry-After'], credentials: false, maxAge: 600, preflightContinue: true }));
-    app.use(limits.general);
     app.use((req, res, next) => {
         if (!originAllowed(req.get('Origin'))) return next(new ApiError('Origem não permitida', 403, null, 'CORS_DENIED'));
         if (req.method === 'OPTIONS') return res.status(204).end();

@@ -8,16 +8,18 @@ import ListStatus from '@/components/cinema/home/list-status';
 import {orderStatuses,itemTypes,ticketStatuses,purchaseMoney,purchaseDate} from '@/lib/api/purchases.mjs';
 import OrderRefunds from './order-refunds';
 import SocialImpact from '@/components/cinema/pagamento/social-impact';
+import ticket from '@/components/cinema/ticket.module.css';
 const orderStyles = `
-.cine-order-dialog { --order-surface: color-mix(in srgb, var(--card) 70%, var(--background)); --order-line: color-mix(in srgb, var(--border) 65%, var(--order-surface)); gap: 1rem; background: var(--order-surface); color: var(--card-foreground, var(--foreground)); border-color: var(--order-line); }
-.cine-order-header { display: grid; gap: .5rem; padding: .25rem 2.4rem 1rem 0; border-bottom: 1px dashed var(--border); }
-.cine-order-brand { display: flex; align-items: center; gap: .55rem; color: var(--primary); font-weight: 800; font-size: .69rem; letter-spacing: .18em; }
-.cine-order-title { font-family: var(--theme-font-serif, Georgia, serif); font-size: clamp(1.65rem, 4vw, 2.35rem); font-weight: 700; line-height: 1.13; overflow-wrap: anywhere; }
+.cine-order-dialog[data-slot="dialog-content"] { position: fixed; padding-block-start: 1.75rem; gap: 1rem; background-color: var(--card); color: var(--card-foreground); }
+body:has(.cine-order-dialog[data-open]) .ca-a11y-trigger { visibility: hidden; }
+.cine-order-header { display: grid; gap: .45rem; padding: .25rem 2.4rem 1rem 0; border-bottom: 1px dashed var(--ticket-rule); }
+.cine-order-title { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; line-height: 1.04; }
 .cine-order-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
-.cine-order-pill { border: 1px solid var(--order-line); border-radius: 999px; padding: .25rem .65rem; font-size: .75rem; }
+.cine-order-pill { border: 1px solid var(--ticket-rule); border-radius: 4px; padding: .25rem .6rem; font-size: .75rem; }
 .cine-order-pill--primary { background: var(--primary); color: var(--primary-foreground); border-color: transparent; }
-.cine-order-panel { min-width: 0; border: 1px solid var(--order-line); border-radius: var(--radius-xl, 1rem); background: color-mix(in srgb, var(--background) 42%, var(--order-surface)); padding: clamp(.8rem, 3vw, 1.15rem); }
-.cine-order-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cine-order-panel { min-width: 0; border: 1px solid var(--ticket-rule); border-radius: 6px; background: color-mix(in srgb,var(--background) 52%,var(--card)); padding: clamp(.8rem,3vw,1.15rem); }
+.cine-order-panel > ul > li { border: 0; border-top: 1px dashed var(--ticket-rule); border-radius: 0; padding-inline: 0; }
+.cine-order-actions { display: flex; flex-wrap: wrap; gap: .6rem; padding: .8rem .85rem; border-block: 1px dashed var(--ticket-rule); }
 .order-ticket-preview { --ticket-width: min(76%, 17.5rem); --ticket-paper: var(--primary); --ticket-ink: var(--primary-foreground); width: 100%; max-width: 30rem; min-width: 0; margin-inline: auto; }
 .order-ticket-stack { display: grid; position: relative; isolation: isolate; overflow: hidden; padding-block: 1rem 1.6rem; touch-action: pan-y; }
 .order-ticket-stack[data-swipeable="true"] { cursor: grab; user-select: none; }
@@ -177,12 +179,11 @@ export default function OrderDetails({order,onClose,onChanged}){
   return()=>clearTimeout(timer);
  },[tickets,now]);
  const qrTickets=tickets.filter(ticket=>ticket.code&&(ticket.status==='GERADO'||ticket.presence==='FORA'&&Date.parse(ticket.expiresAt)>now));
- return <Dialog open onOpenChange={open=>{if(!open&&!s.pending)onClose();}}><DialogContent className="cine-order-dialog max-h-[90dvh] overflow-y-auto sm:max-w-3xl">
+ return <Dialog open onOpenChange={open=>{if(!open&&!s.pending)onClose();}}><DialogContent className={`${ticket.ticket} cine-order-dialog max-h-[90dvh] overflow-y-auto sm:max-w-3xl`}>
   <style>{orderStyles}</style>
   <DialogHeader>
    <div className="cine-order-header">
-    <p className="cine-order-brand text-primary"><span aria-hidden="true">✦</span> CINEASTRA</p>
-    <DialogTitle className="cine-order-title">Pedido #{order.orderId}</DialogTitle>
+    <DialogTitle className={`${ticket.title} cine-order-title`}>Pedido #{order.orderId}</DialogTitle>
     <DialogDescription>{summary.createdAt ? `${purchaseDate(summary.createdAt)} (Brasília) · Total do pedido: ${purchaseMoney(summary.total)}` : 'Detalhes da compra'}</DialogDescription>
    </div>
   </DialogHeader>
@@ -195,20 +196,20 @@ export default function OrderDetails({order,onClose,onChanged}){
     {data.operationalStatus&&<span className="cine-order-pill">Operação: {data.operationalStatus.replaceAll('_',' ').toLowerCase()}</span>}
    </div>
    {qrTickets.length>0&&['PAGO','FINALIZADO'].includes(data.financialStatus)&&<OrderTicketPreview order={order} tickets={qrTickets} />}
-   <div className="cine-order-actions"><Button variant="outline" onClick={s.refresh} disabled={s.pending||s.detail.loading}>Atualizar pedido</Button><Button onClick={s.download} disabled={s.pending||s.downloading} aria-busy={s.downloading}>{s.downloading?'Preparando PDF…':'Baixar comprovante em PDF'}</Button></div>
-   {data.items?.length>0&&<section className="cine-order-panel"><h3 className="mb-3 text-lg font-bold">Andamento dos itens</h3><ul className="space-y-2">{data.items.map((item,index)=><li key={item.itemId+':'+index} className="rounded-lg border border-border p-3 text-sm">{ticketLabel(item)} · item #{item.itemId}{item.status?' · '+item.status.replaceAll('_',' ').toLowerCase():''}</li>)}</ul></section>}
+   <div className={`${ticket.stub} cine-order-actions`}><Button variant="outline" onClick={s.refresh} disabled={s.pending||s.detail.loading}>Atualizar pedido</Button><Button onClick={s.download} disabled={s.pending||s.downloading} aria-busy={s.downloading}>{s.downloading?'Preparando PDF…':'Baixar comprovante em PDF'}</Button></div>
+   {data.items?.length>0&&<section className="cine-order-panel"><h3 className={`${ticket.title} mb-3 text-xl font-bold`}>Andamento dos itens</h3><ul>{data.items.map((item,index)=><li key={item.itemId+':'+index} className="py-3 text-sm">{ticketLabel(item)} · item #{item.itemId}{item.status?' · '+item.status.replaceAll('_',' ').toLowerCase():''}</li>)}</ul></section>}
    {data.financialStatus==='AGUARDANDO_PAGAMENTO'&&!s.confirm&&<Button variant="outline" disabled={s.pending} onClick={()=>s.setConfirm(true)}>Cancelar pedido pendente</Button>}
    {s.confirm&&<section className="rounded-xl border border-destructive/30 p-4" aria-label="Confirmar cancelamento"><h3 className="font-bold">Cancelar este pedido?</h3><p className="my-3 text-sm">As reservas serão liberadas se o backend permitir o cancelamento. Isso não solicita reembolso de um pagamento.</p><div className="flex flex-wrap gap-3"><Button variant="outline" disabled={s.pending} onClick={()=>s.setConfirm(false)}>Manter pedido</Button><Button disabled={s.pending} onClick={s.cancel}>Confirmar cancelamento</Button></div></section>}
   </>}
-  <section className="cine-order-panel"><h3 className="text-lg font-bold">Ingressos e códigos de retirada</h3><p className="my-3 text-xs text-muted-foreground">Os códigos pertencem à sua compra. A validação de uso ocorre no atendimento; não compartilhe publicamente.</p>
-   <ul className="space-y-3">{tickets.map(ticket=><li key={ticket.id} className="rounded-xl border border-border p-4">
+  <section className="cine-order-panel"><h3 className={`${ticket.title} text-xl font-bold`}>Ingressos e códigos de retirada</h3><p className="my-3 text-xs text-muted-foreground">Os códigos pertencem à sua compra. A validação de uso ocorre no atendimento; não compartilhe publicamente.</p>
+   <ul>{tickets.map(ticket=><li key={ticket.id} className="py-4">
     <p className="font-semibold">{ticketLabel(ticket)} #{ticket.id}</p><p className="mt-1 text-sm">{ticketStatuses[ticket.status]||ticket.status}</p>
     {ticket.expiresAt&&<p className="mt-1 text-xs">Validade: {purchaseDate(ticket.expiresAt)} (Brasília)</p>}
     {ticket.code&&<div className="mt-3"><code className="block select-all break-all text-sm">{ticket.code}</code><Button variant="outline" size="sm" className="mt-2" onClick={()=>s.copy(ticket.code)}>Copiar código #{ticket.id}</Button></div>}
    </li>)}</ul>
    <ListStatus list={s.tickets} empty="Nenhum ingresso ou código emitido para este pedido." more="Carregar mais ingressos" />
   </section>
-  <section className="cine-order-panel"><h3 className="text-lg font-bold">Contrato da compra</h3><p className="my-3 text-xs text-muted-foreground">O contrato registra a oferta aceita. Ele e o resumo baixado não são nota fiscal nem comprovante de estorno.</p>
+  <section className="cine-order-panel"><h3 className={`${ticket.title} text-xl font-bold`}>Contrato da compra</h3><p className="my-3 text-xs text-muted-foreground">O contrato registra a oferta aceita. Ele e o resumo baixado não são nota fiscal nem comprovante de estorno.</p>
    {!s.showReceipt?<Button variant="outline" onClick={()=>s.setShowReceipt(true)}>Consultar contrato</Button>:<ResourceState resource={s.receipt} />}
    {receipt&&<div className="mt-4 space-y-4">
     <p className="text-sm">Aceito em {purchaseDate(receipt.acceptedAt)} (Brasília)</p>

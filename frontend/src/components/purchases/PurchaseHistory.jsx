@@ -10,6 +10,7 @@ import {orderStatuses,purchaseDate,purchaseMoney} from '@/lib/api/purchases.mjs'
 import PurchaseIcon from './purchase-icon';
 import Perforation from './perforation';
 import OrderDetails from './order-details';
+import ticket from '@/components/cinema/ticket.module.css';
 import './purchases.css';
 function History({orderId}){
  const s=usePurchaseHistory();
@@ -23,9 +24,20 @@ function History({orderId}){
     <label className="text-sm">Estado do pedido<select aria-label="Estado do pedido" value={s.status} onChange={e=>s.setStatus(e.target.value)} className="mt-2 block w-full rounded-lg border border-border bg-card p-3"><option value="all">Todos</option>{Object.entries(orderStatuses).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
    </div>
    <p className="mb-4 text-xs text-muted-foreground">{s.matching.length} de {s.list.items.length} pedidos carregados · filtros aplicados aos itens carregados.</p>
-   <ul className="space-y-4">{s.matching.map(order=><li key={order.orderId} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-5">
-    <div><h3 className="text-lg font-bold">{purchaseDate(order.createdAt)}</h3><p className="mt-2 text-sm font-semibold text-primary">{orderStatuses[order.financialStatus]||order.financialStatus}</p></div>
-    <div className="flex flex-wrap items-center gap-4">{order.administrativeDraft ? <Button nativeButton={false} render={<Link href={`/cinema/pagamento?draft=${order.orderId}`} />}>Revisar proposta</Button> : <><p className="font-bold">{purchaseMoney(order.total)}</p><Button variant="outline" onClick={()=>s.setSelection(order)}>Ver detalhes</Button></>}</div>
+   <ul className="space-y-4">{s.matching.map(order=><li key={order.orderId} className={`${ticket.ticket} grid overflow-hidden min-[761px]:grid-cols-[minmax(0,1fr)_minmax(16rem,auto)]`}>
+    <div className="min-w-0 px-4 py-3 sm:px-6">
+     <h3 className={`${ticket.title} flex items-center gap-2 text-2xl font-extrabold`}><PurchaseIcon name="ticket" className="text-primary" /> Pedido #{order.orderId}</h3>
+     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <p className="text-sm text-muted-foreground">{purchaseDate(order.createdAt)}</p>
+      <span className={`cp-status ${order.financialStatus==='CANCELADO'?'cp-status-canceled':'cp-status-confirmed'} text-xs!`}><span aria-hidden="true" />{orderStatuses[order.financialStatus]||order.financialStatus}</span>
+     </div>
+    </div>
+    <div className="cp-ticket-stub flex-row! flex-wrap justify-end! sm:gap-4">
+     {order.administrativeDraft ? <Button nativeButton={false} render={<Link href={`/cinema/pagamento?draft=${order.orderId}`} />}>Revisar proposta</Button> : <>
+      <p aria-label={`Total ${purchaseMoney(order.total)}`} className={`${ticket.title} text-2xl leading-none font-extrabold text-primary`}>{purchaseMoney(order.total)}</p>
+      <Button variant="outline" onClick={()=>s.setSelection(order)}>Ver detalhes <PurchaseIcon name="chevron" className="size-4" /></Button>
+     </>}
+    </div>
    </li>)}</ul>
    {!s.list.loading&&!s.list.error&&s.list.items.length>0&&!s.matching.length&&<p>Nenhum pedido carregado corresponde aos filtros.</p>}
    <ListStatus list={s.list} empty="Você ainda não possui pedidos." more="Carregar mais pedidos" />
