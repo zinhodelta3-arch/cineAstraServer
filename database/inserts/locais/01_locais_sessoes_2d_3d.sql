@@ -1,6 +1,8 @@
 -- Mostra CineAstra: locais de exibição, salas, assentos e modelos 3D.
 -- Execute com o cliente MySQL sem --force e com a migração 71 aplicada.
--- Em seguida, aplique 02_programacao_250_filmes.sql para agendar os filmes do catálogo.
+-- Em base já instalada, faça backup antes e mantenha o agendamento administrativo pausado durante a carga.
+-- Ordem da recuperação: 00_catalogo_mostra_faltantes.sql, este 01 e 02_programacao_250_filmes.sql.
+-- Cada arquivo tem sua própria transação. Se um arquivo falhar, pare antes de executar o próximo.
 SET NAMES utf8mb4;
 SET SESSION time_zone = '+00:00';
 
@@ -479,10 +481,47 @@ INSERT INTO mostra_local_cenas VALUES
 
 START TRANSACTION;
 
+-- Trava os locais existentes na mesma ordem do agendamento administrativo.
+SELECT l.id_local AS local_conferido
+FROM locais l JOIN mostra_local_config c ON l.slug=c.slug
+ OR (l.slug IS NULL AND l.nome=c.nome AND l.cidade=c.cidade AND l.estado='SP'
+     AND l.logradouro=c.logradouro AND l.numero=c.numero)
+ORDER BY l.id_local FOR UPDATE OF l;
+
+-- Reaproveita o cadastro anterior apenas se o endereço completo coincidir
+-- e houver um único candidato. O homônimo da carga 05 tem outro endereço.
+CREATE TEMPORARY TABLE mostra_local_adocao AS
+SELECT c.slug, MIN(l.id_local) AS id_local
+FROM mostra_local_config c
+JOIN locais l ON l.slug IS NULL AND l.nome=c.nome AND l.cidade=c.cidade AND l.estado='SP'
+ AND l.logradouro=c.logradouro AND l.numero=c.numero
+LEFT JOIN locais oficial ON oficial.slug=c.slug
+WHERE oficial.id_local IS NULL
+GROUP BY c.slug HAVING COUNT(*)=1;
+
+UPDATE locais l JOIN mostra_local_adocao a ON a.id_local=l.id_local
+SET l.slug=a.slug;
+
 INSERT INTO locais (slug,nome,tipo_local,cidade,estado,bairro,logradouro,numero,status,lotacao_eventos,acesso_eventos)
 SELECT c.slug,c.nome,c.tipo,c.cidade,'SP',c.bairro,c.logradouro,c.numero,'ATIVO',c.capacidade,'NUMERADO'
 FROM mostra_local_config c LEFT JOIN locais l ON l.slug=c.slug
 WHERE l.id_local IS NULL;
+
+UPDATE locais l JOIN mostra_local_config c ON c.slug=l.slug
+SET l.tipo_local=c.tipo,
+    l.lotacao_eventos=COALESCE(l.lotacao_eventos,c.capacidade),
+    l.acesso_eventos=COALESCE(l.acesso_eventos,'NUMERADO')
+WHERE l.tipo_local='CINEMA' AND c.tipo<>'CINEMA';
+
+-- Uma sala genérica sem sessões pode sair da programação. Quando ocupava
+-- o nome da sala oficial, libera o nome preservando o registro e os assentos.
+UPDATE salas s JOIN locais l ON l.id_local=s.id_local
+JOIN mostra_local_config c ON c.slug=l.slug
+SET s.status='INATIVA',
+    s.nome=CASE WHEN s.nome=c.sala THEN CONCAT('Sala antiga #',s.id_sala) ELSE s.nome END
+WHERE s.capacidade=80
+  AND (s.nome=c.sala OR (s.status<>'INATIVA' AND s.nome IN ('Sala 1','Sala 2','Sala 3')))
+  AND NOT EXISTS (SELECT 1 FROM sessoes se WHERE se.id_sala=s.id_sala);
 
 INSERT INTO salas (id_local,nome,capacidade,tipo,status)
 SELECT l.id_local,c.sala,c.capacidade,c.formato,'ATIVA'
@@ -493,7 +532,10 @@ WHERE s.id_sala IS NULL;
 INSERT INTO mostra_local_validacao
 SELECT 'Tipos, capacidade e formato dos locais da mostra', COUNT(*)=11
 FROM mostra_local_config c JOIN locais l ON l.slug=c.slug AND l.tipo_local=c.tipo
-JOIN salas s ON s.id_local=l.id_local AND s.nome=c.sala AND s.capacidade=c.capacidade AND s.tipo=c.formato;
+JOIN salas s ON s.id_local=l.id_local AND s.nome=c.sala AND s.capacidade=c.capacidade AND s.tipo=c.formato
+JOIN mostra_local_cenas cena ON cena.slug=c.slug
+WHERE l.status='ATIVO' AND s.status='ATIVA'
+  AND (s.cena_3d IS NULL OR JSON_EXTRACT(s.cena_3d,'$.environment')=JSON_EXTRACT(cena.cabecalho,'$.environment'));
 
 INSERT INTO assentos (id_sala,fileira,numero,tipo,status,posicao_visual)
 SELECT s.id_sala,p.fileira,p.numero,p.tipo,'ATIVA',p.posicao
@@ -529,11 +571,27 @@ UPDATE salas s JOIN mostra_local_cenas_publicadas c ON c.id_sala=s.id_sala
 SET s.cena_3d=c.cena
 WHERE s.cena_3d IS NULL;
 
+-- Identidade exata do homônimo criado por 05_operacao_1000.sql.
+-- Os IDs, os assentos, as sessões e o histórico do cadastro são preservados.
+UPDATE locais legado JOIN locais oficial ON oficial.slug='mostra-cineastra-parque-celso-daniel'
+SET legado.nome='CineAstra Parque Celso Daniel - Unidade simulada'
+WHERE legado.id_local=20010001 AND legado.id_local<>oficial.id_local
+  AND legado.tipo_local='CINEMA' AND legado.nome='CineAstra Parque Celso Daniel Santo André'
+  AND legado.cidade='Santo André' AND legado.estado='SP' AND legado.cep='09000-000'
+  AND legado.logradouro='Rua das Figueiras' AND legado.numero='120';
+
 COMMIT;
 
 SELECT l.nome, s.nome AS sala, s.capacidade
 FROM mostra_local_config c JOIN locais l ON l.slug=c.slug
 JOIN salas s ON s.id_local=l.id_local AND s.nome=c.sala ORDER BY l.nome;
 
-DROP TEMPORARY TABLE mostra_local_cenas_publicadas, mostra_local_validacao,
+SELECT l.nome AS local, s.id_sala, s.nome AS sala_generica_preservada, COUNT(se.id_sessao) AS sessoes_vinculadas
+FROM mostra_local_config c JOIN locais l ON l.slug=c.slug
+JOIN salas s ON s.id_local=l.id_local JOIN sessoes se ON se.id_sala=s.id_sala
+WHERE s.capacidade=80 AND s.nome IN ('Sala 1','Sala 2','Sala 3')
+GROUP BY l.nome,s.id_sala,s.nome
+ORDER BY l.nome,s.id_sala;
+
+DROP TEMPORARY TABLE mostra_local_cenas_publicadas, mostra_local_validacao, mostra_local_adocao,
     mostra_local_cenas, mostra_local_lugares, mostra_local_config;
